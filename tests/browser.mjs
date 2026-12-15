@@ -20,7 +20,7 @@ async function launch(engine) {
       env: { ...process.env, LANG: locale + '.UTF-8', LANGUAGE: locale, LC_ALL: locale + '.UTF-8' },
       args: ['--lang=' + locale.replace('_', '-'), '--disable-extensions-except=' + dir, '--load-extension=' + dir],
     });
-    return { context, url: 'chrome-extension://' + id };
+    return { context, url: 'chrome-extension://' + id, version: manifest.version };
   }
   const port = await findFreeTcpPort();
   const context = await firefox.launchPersistentContext('', {
@@ -37,7 +37,7 @@ async function launch(engine) {
     try {
       await remote.installTemporaryAddon(dir, false);
       const addon = await remote.getInstalledAddon(manifest.browser_specific_settings.gecko.id);
-      return { context, url: addon.manifestURL.split('/manifest.json')[0] };
+      return { context, url: addon.manifestURL.split('/manifest.json')[0], version: manifest.version };
     } finally {
       remote.disconnect();
     }
@@ -48,7 +48,7 @@ async function launch(engine) {
 }
 
 async function check(engine) {
-  const { context, url } = await launch(engine);
+  const { context, url, version } = await launch(engine);
   try {
     context.setDefaultTimeout(4000);
     const page = await context.newPage();
@@ -136,6 +136,7 @@ async function check(engine) {
       await preview.evaluate(words => {
         globalThis.browser = {
           i18n: { getMessage: (key, value) => words[key].message.replace('$count$', value) },
+          runtime: { getManifest: () => ({ version: '0' }) },
           storage: { local: { get: async () => ({ activation: 'schedule' }) }, onChanged: { addListener() {} } },
           tabs: { query: async () => [], sendMessage: async () => null },
         };
@@ -185,6 +186,10 @@ async function check(engine) {
     await popup.goto(url + '/ui/index.html?popup');
     await popup.waitForFunction(() => document.querySelector('#status').dataset.state === 'active');
     assert.equal(await popup.locator('html').getAttribute('lang'), language);
+    assert.equal(await popup.locator('#title-icon').evaluate(img => img.naturalWidth), 32);
+    assert.equal(await popup.locator('#identity').innerText(), messages.extensionName.message + ' ' + version);
+    assert.equal(await popup.locator('#repository').getAttribute('href'), 'https://github.com/hanaretamae/dark-site-force');
+    assert.equal(await popup.locator('#repository').innerText(), messages.repository.message);
     assert.equal(await popup.locator('#status').innerText(), messages.status_active.message);
     assert.equal(await popup.locator('#options').innerText(), messages.settingsButton.message);
     assert.equal(await popup.locator('#help').innerText(), messages.helpLink.message);
@@ -291,8 +296,11 @@ async function check(engine) {
     const options = await opened;
     await options.setViewportSize({ width: 1280, height: 800 });
     options.on('pageerror', error => errors.push(error));
-    await options.locator('#shortcut:not(:empty)').waitFor();
+    await options.waitForFunction(() => document.querySelector('#shortcut-entry')?.value);
     assert.equal(await options.title(), messages.settingsTitle.message);
+    assert.equal(await options.locator('#title-icon').evaluate(img => img.naturalWidth), 32);
+    assert.equal(await options.locator('#identity').innerText(), messages.extensionName.message + ' ' + version);
+    assert.equal(await options.locator('#repository').getAttribute('href'), 'https://github.com/hanaretamae/dark-site-force');
     assert.equal(await options.locator('#hosts').getAttribute('aria-label'), messages.siteInput.message);
     const hosts = options.locator('#hosts');
     await hosts.fill('/^.*\\.test$/');
@@ -335,9 +343,11 @@ async function check(engine) {
       (await globalThis.chrome.commands.getAll()).find(item => item.name === 'settings'));
     assert.equal(command.description, messages.openSettings.message);
     assert.ok(command.shortcut);
-    assert.equal(await options.locator('#shortcut').innerText(), command.shortcut);
+    assert.equal(await options.locator('#shortcut-entry').inputValue(), command.shortcut);
+    assert.ok(await options.locator('#shortcut-entry').isVisible());
+    assert.equal(await options.locator('#shortcut-entry').evaluate(el => el.readOnly), true);
     assert.equal(await options.locator('#shortcut-edit').isVisible(), false);
-    assert.equal(await options.locator('#shortcut-entry').isVisible(), false);
+    assert.equal(await options.locator('#shortcut-reset').isVisible(), false);
     assert.equal(await options.locator('#shortcut-hint').innerText(), messages.shortcutHint.message);
     const helpOpened = context.waitForEvent('page');
     await options.locator('#help').click();
@@ -362,7 +372,7 @@ async function check(engine) {
     await active.waitFor();
     if (process.env.SNAPSHOT) {
       await options.reload();
-      await options.locator('#shortcut:not(:empty)').waitFor();
+      await options.waitForFunction(() => document.querySelector('#shortcut-entry')?.value);
       await options.selectOption('#activation', 'schedule');
       await options.locator('#start').waitFor();
       await checkSchedule(options);
@@ -424,7 +434,7 @@ async function check(engine) {
     await sync.uncheck();
     await waitSync(false);
     await options.reload();
-    await options.locator('#shortcut:not(:empty)').waitFor();
+    await options.waitForFunction(() => document.querySelector('#shortcut-entry')?.value);
     assert.equal(await sync.isChecked(), false);
     assert.equal(await options.locator('[value="browser"]').isChecked(), true);
     await options.evaluate(() => globalThis.chrome.storage.sync.set({ enabled: false }));

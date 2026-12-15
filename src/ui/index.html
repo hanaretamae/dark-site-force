@@ -12,6 +12,7 @@
 </head>
 <body>
   <header class="row">
+    <img id="title-icon" src="../icons/32.png" alt="">
     <h1></h1>
     <button id="help" data-i18n="helpLink"></button>
     <button id="options" class="popup-only" data-i18n="settingsButton"></button>
@@ -85,6 +86,12 @@
       <small data-i18n="hostHint"></small>
     </fieldset>
     <fieldset class="options-only">
+      <legend data-i18n="shortcut"></legend>
+      <div class="row"><input id="shortcut-entry" type="text" data-i18n-placeholder="shortcutExample" autocomplete="off"> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button> <button id="shortcut-reset" hidden data-i18n="resetShortcut"></button></div>
+      <small id="shortcut-hint" hidden data-i18n="shortcutHint"></small>
+      <small id="shortcut-notice" role="status"></small>
+    </fieldset>
+    <fieldset class="options-only">
       <legend data-i18n="manage"></legend>
       <label><input id="sync" type="checkbox"> <span data-i18n="sync"></span></label>
       <div class="choices">
@@ -95,13 +102,12 @@
       </div>
       <p id="notice" role="status"></p>
     </fieldset>
-    <fieldset class="options-only">
-      <legend data-i18n="shortcut"></legend>
-      <div class="row"><kbd id="shortcut"></kbd> <input id="shortcut-entry" type="text" hidden data-i18n-placeholder="shortcutExample" autocomplete="off"> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
-      <small id="shortcut-hint" hidden data-i18n="shortcutHint"></small>
-    </fieldset>
     <div id="error" role="alert" hidden></div>
   </main>
+  <footer class="row">
+    <span id="identity"></span>
+    <a id="repository" href="https://github.com/hanaretamae/dark-site-force" target="_blank" rel="noreferrer" data-i18n="repository"></a>
+  </footer>
   <dialog id="conflict" aria-labelledby="question">
     <form method="dialog">
       <p id="question" data-i18n="conflictQuestion"></p>

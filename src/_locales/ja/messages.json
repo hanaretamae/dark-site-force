@@ -85,7 +85,7 @@
     "message": "現地時刻で指定します。開始と終了が同じ場合は終日有効です。"
   },
   "detect": {
-    "message": "サイト側がダークモードの場合は適用しない"
+    "message": "既にダークモードの場合は適用しない"
   },
   "palette": {
     "message": "配色"
@@ -148,7 +148,7 @@
     "message": "ホスト名または URL"
   },
   "hostHint": {
-    "message": "ホスト名は完全一致です。/ で囲むと正規表現として扱えます。"
+    "message": "ホスト名は完全一致です。 / で囲むと正規表現として扱えます。"
   },
   "manage": {
     "message": "設定の管理"
@@ -176,6 +176,12 @@
   },
   "changeShortcut": {
     "message": "変更"
+  },
+  "resetShortcut": {
+    "message": "初期値に戻す"
+  },
+  "repository": {
+    "message": "リポジトリ"
   },
   "shortcutExample": {
     "message": "Ctrl+Alt+K"
@@ -280,7 +286,7 @@
     "message": "動作"
   },
   "helpBehaviorText": {
-    "message": "常に有効、システムに連動、時間指定のスケジュールから選べます。サイト側がダークモードの場合は適用しない設定が有効な間は、暗いサイトの配色を優先します。"
+    "message": "常に有効、システムに連動、時間指定のスケジュールから選べます。既にダークモードの場合は適用しない設定が有効な間は、暗いサイトの配色を優先します。"
   },
   "helpSync": {
     "message": "同期と移行"

@@ -10,8 +10,11 @@ body { width: 336px; margin: 0; padding: 14px; font: inherit; }
 [hidden] { display: none !important; }
 h1 { margin: 0; font-size: 1.2rem; flex: 1; }
 .options h1 { font-size: 1.5rem; }
+#title-icon { width: 1.2rem; height: 1.2rem; }
+.options #title-icon { width: 1.5rem; height: 1.5rem; }
 main, fieldset { display: grid; gap: .8rem; }
 main { margin-top: 1rem; }
+footer { margin-top: 1rem; }
 fieldset { margin: 0; padding: .8rem 1rem 1rem; min-width: 0; }
 legend { font-weight: bold; }
 button, input, select, textarea { font: inherit; }

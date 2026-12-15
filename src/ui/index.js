@@ -195,28 +195,37 @@ function parseCombo(text) {
 
 function manageSettings() {
   input('sync').onchange = changeSync;
+  const entry = /** @type {HTMLInputElement} */ (byId('shortcut-entry'));
+  const defaultShortcut = () =>
+    /** @type {{ default?: string }} */ (api.runtime.getManifest().commands.settings.suggested_key).default;
   const showShortcut = commands => {
-    byId('shortcut').textContent = commands.find(c => c.name === 'settings')?.shortcut || message('unassigned');
+    const shortcut = commands.find(c => c.name === 'settings')?.shortcut;
+    entry.value = shortcut || '';
+    entry.placeholder = message(shortcut ? 'shortcutExample' : 'unassigned');
   };
   api.commands.getAll().then(showShortcut);
-  // Chrome has no commands.update. Point to the browser page instead of an editor.
+  // Chrome has no commands.update. Keep the key visible but read-only there.
   const edit = /** @type {HTMLButtonElement} */ (byId('shortcut-edit'));
-  const entry = /** @type {HTMLInputElement} */ (byId('shortcut-entry'));
   const update = /** @type {any} */ (api.commands).update;
   if (update) {
     edit.hidden = false;
-    entry.hidden = false;
-  } else byId('shortcut-hint').hidden = false;
+    byId('shortcut-reset').hidden = false;
+  } else {
+    entry.readOnly = true;
+    byId('shortcut-hint').hidden = false;
+  }
   const applyShortcut = combo => {
     if (!combo) return showError(message('invalidShortcut'));
     update({ name: 'settings', shortcut: combo }).then(() => {
       showError();
-      byId('notice').textContent = message('shortcutSaved');
+      byId('shortcut-notice').textContent = message('shortcutSaved');
       api.commands.getAll().then(showShortcut);
     }, () => showError(message('invalidShortcut')));
   };
   entry.onchange = () => applyShortcut(parseCombo(entry.value));
+  byId('shortcut-reset').onclick = () => applyShortcut(defaultShortcut());
   edit.onclick = () => {
+    byId('shortcut-notice').textContent = '';
     edit.disabled = true;
     edit.textContent = message('shortcutListening');
     const once = event => {
@@ -254,9 +263,7 @@ function manageSettings() {
     byId('notice').textContent = message('resetSuccess');
     if (update) {
       // The command belongs to the browser, not to the stored settings.
-      const suggested = /** @type {{ default?: string }} */ (
-        api.runtime.getManifest().commands.settings.suggested_key).default;
-      update({ name: 'settings', shortcut: suggested }).then(
+      update({ name: 'settings', shortcut: defaultShortcut() }).then(
         () => api.commands.getAll().then(showShortcut),
         () => showError(message('invalidShortcut')));
     }
@@ -289,6 +296,7 @@ function manageSettings() {
 
 async function init() {
   localize(optionsPage);
+  byId('identity').textContent = message('extensionName') + ' ' + api.runtime.getManifest().version;
   for (const [key, colors] of Object.entries(palettes)) {
     setColors(document.querySelector(`[name=palette][value=${key}] ~ .sample`), colors);
   }

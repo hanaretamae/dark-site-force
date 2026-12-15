@@ -177,6 +177,12 @@
   "changeShortcut": {
     "message": "Change"
   },
+  "resetShortcut": {
+    "message": "Restore default"
+  },
+  "repository": {
+    "message": "Repository"
+  },
   "shortcutExample": {
     "message": "Ctrl+Alt+K"
   },
