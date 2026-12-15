@@ -2,6 +2,6 @@
   <rect x="1" y="1" width="126" height="126" rx="32" fill="#000000"/>
   <path fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"
     d="M26 46h8V34q0-6 6-6h32q6 0 6 6v12h24v48q0 6-6 6H32q-6 0-6-6z"/>
-  <circle cx="60" cy="76" r="17" fill="#ffffff"/>
-  <circle cx="69" cy="69" r="14" fill="#000000"/>
+  <circle cx="60" cy="74" r="21" fill="#ffffff"/>
+  <circle cx="70" cy="66" r="17" fill="#000000"/>
 </svg>
