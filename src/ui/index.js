@@ -105,6 +105,8 @@ function render() {
   byId('schedule-note').hidden = !optionsPage || config.activation !== 'schedule';
   for (const key of ['start', 'end']) input(key).value = config[key];
   input('detect').checked = config.detect;
+  input('separateWww').checked = config.separateWww;
+  input('separateSubdomains').checked = config.separateSubdomains;
   byId('custom').hidden = config.palette !== 'custom';
   byId('swatches').hidden = config.palette === 'custom';
   if (config.palette !== 'custom') setColors(byId('swatches'), palettes[config.palette]);
@@ -167,6 +169,8 @@ function importConfig(json) {
     if (!Object.hasOwn(data.custom, 'surface')) data.custom.surface = defaults.custom.surface;
     if (!Object.hasOwn(data.custom, 'visited')) data.custom.visited = defaults.custom.visited;
   }
+  if (data.separateWww === undefined) data.separateWww = defaults.separateWww;
+  if (data.separateSubdomains === undefined) data.separateSubdomains = defaults.separateSubdomains;
   const clean = settings(data);
   for (const [key, value] of Object.entries(clean)) {
     if (key === 'custom') {
@@ -296,7 +300,7 @@ async function init() {
       else input(key).value = config[key];
     };
   }
-  for (const key of ['enabled', 'detect']) {
+  for (const key of ['enabled', 'detect', 'separateWww', 'separateSubdomains']) {
     input(key).onchange = () => save({ [key]: input(key).checked });
   }
   for (const choice of choices) {

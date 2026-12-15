@@ -120,6 +120,12 @@
   "allowMode": {
     "message": "許可リストのみ"
   },
+  "separateWww": {
+    "message": "www を別に扱う"
+  },
+  "separateSubdomains": {
+    "message": "サブドメインを別に扱う"
+  },
   "excludeList": {
     "message": "除外リスト（$count$ 件）",
     "placeholders": {
@@ -274,7 +280,7 @@
     "message": "対象になるサイト"
   },
   "helpSitesText": {
-    "message": "サイトはホスト名の完全一致で判断します。項目を / で囲むと正規表現として扱います。例: /^www\\..*\\.example$/。それ以外の入力は小文字に正規化し、URL を貼り付けるとホスト名だけを取り出します。example.com と www.example.com は別々に扱います。"
+    "message": "サイトはホスト名の完全一致で判断します。項目を / で囲むと正規表現として扱います。例: /^www\\..*\\.example$/。それ以外の入力は小文字に正規化し、URL を貼り付けるとホスト名だけを取り出します。既定では www.example.com は example.com と同じサイトとして扱い、sub.example.com は別として扱います。いずれも設定画面で切り替えられます。"
   },
   "helpPalette": {
     "message": "配色"

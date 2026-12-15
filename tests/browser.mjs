@@ -315,6 +315,23 @@ async function check(engine) {
     await entry.dispatchEvent('change');
     await options.waitForFunction(() => document.querySelector('li input')?.value === 'sample.test');
     assert.deepEqual(await options.evaluate(() => globalThis.chrome.storage.local.get('allow')), { allow: ['sample.test'] });
+    // Leading www is the same site by default; subdomains stay separate by default.
+    await page.goto('https://www.sample.test/');
+    await active.waitFor();
+    assert.equal(await options.locator('#separateWww').isChecked(), false);
+    await options.locator('#separateWww').click();
+    await active.waitFor({ state: 'detached' });
+    await options.locator('#separateWww').click();
+    await active.waitFor();
+    await page.goto('https://sub.sample.test/');
+    await active.waitFor({ state: 'detached' });
+    assert.equal(await options.locator('#separateSubdomains').isChecked(), true);
+    await options.locator('#separateSubdomains').click();
+    await active.waitFor();
+    await options.locator('#separateSubdomains').click();
+    await active.waitFor({ state: 'detached' });
+    await page.goto('https://another.test/');
+    await active.waitFor({ state: 'detached' });
     assert.notDeepEqual(await uiColors(options, 'light'), await uiColors(options, 'dark'));
     assert.equal(await options.locator('#sync').isChecked(), false);
     const command = await options.evaluate(async () =>

@@ -99,6 +99,20 @@ test('list entries match hosts exactly or by regular expression', () => {
   assert.deepEqual(settings({ exclude: ['Foo.Bar', '/(/', 'ok.test'] }).exclude, ['ok.test']);
 });
 
+test('www and subdomain handling follow the settings', () => {
+  const config = settings({ exclude: ['a.test'] });
+  assert.equal(config.separateWww, false);
+  assert.equal(config.separateSubdomains, true);
+  assert.equal(siteEnabled(config, 'www.a.test'), false);
+  assert.equal(siteEnabled(config, 'sub.a.test'), true);
+  const www = settings({ exclude: ['a.test'], separateWww: true });
+  assert.equal(siteEnabled(www, 'www.a.test'), true);
+  const sub = settings({ exclude: ['a.test'], separateSubdomains: false });
+  assert.equal(siteEnabled(sub, 'sub.a.test'), false);
+  assert.equal(siteEnabled(sub, 'www.a.test'), false);
+  assert.equal(siteEnabled(sub, 'nota.test'), true);
+});
+
 test('malformed synchronized data cannot inject colors or invalid times', () => {
   const config = settings({ enabled: 'yes', detect: null, palette: '__proto__',
     custom: { text: 'url(test)', link: '#aAbb00' }, start: '24:01', end: '9:00' });

@@ -11,6 +11,7 @@ const defaults = {
   enabled: true, detect: true, mode: 'exclude', exclude: [], allow: [],
   activation: 'always', start: '18:00', end: '07:00',
   palette: 'browser',
+  separateWww: false, separateSubdomains: true,
   custom: { background: '#191c20', surface: '#2b3038', text: '#e1e5ed', link: '#8ab4f8', visited: '#8f9be8' },
 };
 
@@ -24,7 +25,7 @@ async function loadSettings() {
 
 function settings(raw) {
   const result = { ...defaults, custom: { ...defaults.custom } };
-  for (const key of ['enabled', 'detect']) {
+  for (const key of ['enabled', 'detect', 'separateWww', 'separateSubdomains']) {
     if (typeof raw[key] === 'boolean') result[key] = raw[key];
   }
   for (const key of ['exclude', 'allow']) {
@@ -71,14 +72,20 @@ function siteEntry(input) {
   return siteHost(value);
 }
 
-function entryMatches(entry, host) {
+// A list entry is a whole hostname or a slash-delimited regular expression.
+// Leading www. counts as the same site unless separateWww is on, and an entry
+// also matches its subdomains when separateSubdomains is off.
+function entryMatches(entry, host, config) {
   const pattern = /^\/(.+)\/$/.exec(entry);
-  return pattern ? new RegExp(pattern[1]).test(host) : entry === host;
+  if (pattern) return new RegExp(pattern[1]).test(host);
+  const name = config.separateWww ? entry : entry.replace(/^www\./, '');
+  const site = config.separateWww ? host : host.replace(/^www\./, '');
+  return name === site || (!config.separateSubdomains && site.endsWith('.' + name));
 }
 
 function siteEnabled(config, host) {
   const hit = (config.mode === 'allow' ? config.allow : config.exclude)
-    .some(entry => entryMatches(entry, host));
+    .some(entry => entryMatches(entry, host, config));
   return config.mode === 'allow' ? hit : !hit;
 }
 

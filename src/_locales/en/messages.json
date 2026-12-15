@@ -120,6 +120,12 @@
   "allowMode": {
     "message": "Allowed only"
   },
+  "separateWww": {
+    "message": "Treat www separately"
+  },
+  "separateSubdomains": {
+    "message": "Treat subdomains separately"
+  },
   "excludeList": {
     "message": "Excluded sites ($count$)",
     "placeholders": {
@@ -274,7 +280,7 @@
     "message": "Which sites are affected"
   },
   "helpSitesText": {
-    "message": "Sites match by exact hostname. Entries wrapped in / slashes work as regular expressions, for example /^www\\..*\\.example$/. Other entries are normalized to lowercase, and pasting a URL keeps only the hostname. example.com and www.example.com are separate entries."
+    "message": "Sites match by exact hostname. Entries wrapped in / slashes work as regular expressions, for example /^www\\..*\\.example$/. Other entries are normalized to lowercase, and pasting a URL keeps only the hostname. By default www.example.com and example.com are the same site, and sub.example.com is a separate site. Both can be changed on the settings page."
   },
   "helpPalette": {
     "message": "Colors"
