@@ -56,6 +56,7 @@ small { display: block; }
 summary { cursor: pointer; }
 #host, li { overflow-wrap: anywhere; }
 #domain { flex: 1; min-width: 0; }
+li input { flex: 1; min-width: 0; }
 details form { margin: .8rem 0 .4rem; }
 ul { list-style: none; padding: 0; margin: 0; max-height: 12rem; overflow-y: auto; }
 li { margin-top: .5rem; }

@@ -77,6 +77,21 @@ function updateList(site, add) {
   save({ [key]: add ? [site, ...list] : list.filter(entry => entry !== site) });
 }
 
+function renameSite(before, value) {
+  const site = siteHost(value);
+  if (!site) {
+    showError(message('invalidSite'));
+    render();
+  } else if (site !== before && config[config.mode].includes(site)) {
+    showError(message('duplicateSite'));
+    render();
+  } else if (site !== before) {
+    save({ [config.mode]: config[config.mode].map(entry => entry === before ? site : entry) });
+  } else {
+    render();
+  }
+}
+
 function setColors(element, colors) {
   for (const [key, value] of Object.entries(colors)) element.style.setProperty('--' + key, value);
 }
@@ -102,11 +117,16 @@ function render() {
   ul.replaceChildren();
   for (const site of list) {
     const li = document.createElement('li');
+    const field = document.createElement('input');
+    field.type = 'text';
+    field.value = site;
+    field.setAttribute('aria-label', message('siteInput'));
+    field.onchange = () => renameSite(site, field.value);
     const remove = document.createElement('button');
     remove.textContent = message('remove');
     remove.setAttribute('aria-label', message('removeSite', site));
     remove.onclick = () => updateList(site, false);
-    li.append(site, remove);
+    li.append(field, remove);
     ul.append(li);
   }
   byId('host').textContent = host || message('currentSite');
@@ -165,9 +185,41 @@ function importConfig(json) {
 
 function manageSettings() {
   input('sync').onchange = changeSync;
-  api.commands.getAll().then(commands => {
+  const showShortcut = commands => {
     byId('shortcut').textContent = commands.find(c => c.name === 'settings')?.shortcut || message('unassigned');
-  });
+  };
+  api.commands.getAll().then(showShortcut);
+  // Chrome has no commands.update. Point to the browser page instead of an editor.
+  const edit = /** @type {HTMLButtonElement} */ (byId('shortcut-edit'));
+  const update = /** @type {any} */ (api.commands).update;
+  if (update) edit.hidden = false;
+  else byId('shortcut-hint').hidden = false;
+  edit.onclick = () => {
+    edit.disabled = true;
+    const once = event => {
+      event.preventDefault();
+      document.removeEventListener('keydown', once, true);
+      edit.disabled = false;
+      if (event.key === 'Escape') return;
+      const key = /^[a-z0-9]$/i.test(event.key) ? event.key.toUpperCase() : '';
+      const combo = [
+        ...(event.ctrlKey ? ['Ctrl'] : []),
+        ...(event.altKey ? ['Alt'] : []),
+        ...(event.shiftKey ? ['Shift'] : []),
+        ...(key ? [key] : []),
+      ].join('+');
+      if (!key || (!event.ctrlKey && !event.altKey)) {
+        showError(message('invalidShortcut'));
+        return;
+      }
+      update({ name: 'settings', shortcut: combo }).then(() => {
+        showError();
+        byId('notice').textContent = message('shortcutSaved');
+        api.commands.getAll().then(showShortcut);
+      }, () => showError(message('invalidShortcut')));
+    };
+    document.addEventListener('keydown', once, true);
+  };
   byId('reset').onclick = async () => {
     const synced = storageArea === 'sync';
     if (!confirm(synced ? message('resetSyncConfirm') : message('resetConfirm'))) return;

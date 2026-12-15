@@ -9,7 +9,7 @@ const locales = readdirSync('src/_locales', { withFileTypes: true })
 const files = [
   ...base.background.scripts,
   ...base.content_scripts.flatMap(script => [...script.js, ...script.css]),
-  'ui/index.html', 'ui/index.js', 'ui/styles.css', 'ui/i18n.js',
+  'ui/index.html', 'ui/index.js', 'ui/styles.css', 'ui/i18n.js', 'ui/help.html', 'ui/help.js',
   ...Object.values(base.icons), ...locales,
 ];
 

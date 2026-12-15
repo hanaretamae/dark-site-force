@@ -61,7 +61,7 @@
     "message": "動作"
   },
   "enabled": {
-    "message": "有効にする"
+    "message": "サイトに適用"
   },
   "activationMode": {
     "message": "動作モード"
@@ -85,7 +85,7 @@
     "message": "現地時刻で指定します。開始と終了が同じ場合は終日有効です。"
   },
   "detect": {
-    "message": "すでに暗いページは変更しない"
+    "message": "サイト側がダークモードの場合は変更しない"
   },
   "palette": {
     "message": "配色"
@@ -183,6 +183,18 @@
   "unassigned": {
     "message": "未割り当て"
   },
+  "changeShortcut": {
+    "message": "変更"
+  },
+  "shortcutSaved": {
+    "message": "ショートカットを更新しました。"
+  },
+  "invalidShortcut": {
+    "message": "Ctrl または Alt と、文字か数字を組み合わせたショートカットを指定してください。"
+  },
+  "shortcutHint": {
+    "message": "Chrome では chrome://extensions/shortcuts で変更します。"
+  },
   "conflictQuestion": {
     "message": "この端末と同期先に異なる設定があります。どちらを使いますか？"
   },
@@ -243,7 +255,52 @@
   "text": {
     "message": "文字色"
   },
-  "surfaceHint": {
-    "message": "前景色は記事やカード、ダイアログなどの面に使います。"
+  "helpLink": {
+    "message": "使い方"
+  },
+  "helpTitle": {
+    "message": "Dark Site Force の使い方"
+  },
+  "helpOverview": {
+    "message": "概要"
+  },
+  "helpOverviewText": {
+    "message": "Dark Site Force は明るい Web ページの背景と文字を CSS で暗い配色に変えます。画像や動画の色は変えません。すでに暗いサイトはそのまま使います。"
+  },
+  "helpSites": {
+    "message": "対象になるサイト"
+  },
+  "helpSitesText": {
+    "message": "サイトはホスト名の完全一致で判断します。正規表現やワイルドカードは使えません。入力は小文字に正規化し、URL を貼り付けるとホスト名だけを取り出します。example.com と www.example.com は別々に扱います。"
+  },
+  "helpPalette": {
+    "message": "配色"
+  },
+  "helpPaletteText": {
+    "message": "ブラウザ、OLED、カスタムから選べます。ブラウザはブラウザが定めたダーク配色、OLED は黒背景に濃いグレーの面、カスタムは背景・前景・文字・リンク・訪問済みリンクの色を個別に指定します。"
+  },
+  "helpBehavior": {
+    "message": "動作"
+  },
+  "helpBehaviorText": {
+    "message": "常に有効、システムに連動、時間指定のスケジュールから選べます。サイト側がダークモードの場合は変更しない設定が有効な間は、暗いサイトの配色を優先します。"
+  },
+  "helpSync": {
+    "message": "同期と移行"
+  },
+  "helpSyncText": {
+    "message": "初期状態では設定を端末内に保存します。同じ種類のブラウザの端末間では同期をオンにできます。別のブラウザやバックアップへの移行には、設定画面の JSON のエクスポートとインポートを使います。"
+  },
+  "helpShortcut": {
+    "message": "ショートカット"
+  },
+  "helpShortcutText": {
+    "message": "初期値は Alt + Shift + K です。Firefox では設定画面から変更できます。Chrome では chrome://extensions/shortcuts で変更します。"
+  },
+  "helpLimits": {
+    "message": "制約"
+  },
+  "helpLimitsText": {
+    "message": "背景画像やグラデーションは残ります。名前を持たないポップアウトでは背景が透過することがあります。印刷ではサイト本来の配色を使います。"
   }
 }

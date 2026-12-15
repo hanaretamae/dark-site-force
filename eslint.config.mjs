@@ -23,7 +23,7 @@ export default [
     languageOptions: { globals: globals('api palettes defaults settings loadSettings siteHost siteEnabled schedule') },
   },
   {
-    files: ['src/ui/index.js'],
+    files: ['src/ui/index.js', 'src/ui/help.js'],
     languageOptions: { globals: globals('message localize') },
   },
   {

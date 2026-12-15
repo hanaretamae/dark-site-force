@@ -159,6 +159,19 @@ async function check(engine) {
         items.map(item => getComputedStyle(item).backgroundColor));
       assert.equal(fixtureChips.length, 5);
       assert.ok(fixtureChips[4] !== 'rgba(0, 0, 0, 0)', 'visited swatch is painted');
+      const help = await context.newPage();
+      await help.goto('about:blank');
+      await help.setContent(readFileSync('dist/firefox/ui/help.html', 'utf8'));
+      await help.addStyleTag({ path: 'dist/firefox/ui/styles.css' });
+      await help.evaluate(words => {
+        globalThis.browser = { i18n: { getMessage: key => words[key].message } };
+      }, messages);
+      await help.addScriptTag({ path: 'dist/firefox/shared/settings.js' });
+      await help.addScriptTag({ path: 'dist/firefox/ui/i18n.js' });
+      await help.addScriptTag({ path: 'dist/firefox/ui/help.js' });
+      assert.equal(await help.locator('html').getAttribute('lang'), language);
+      assert.equal(await help.locator('h1').innerText(), messages.helpTitle.message);
+      await help.close();
       console.log('firefox UI colors OK');
       return;
     }
@@ -281,6 +294,20 @@ async function check(engine) {
     assert.equal(await options.locator('#domain').getAttribute('aria-label'), messages.siteInput.message);
     assert.equal(await options.locator('li button').getAttribute('aria-label'),
       messages.removeSite.message.replace('$host$', 'sample.test'));
+    await options.locator('summary').click();
+    const entry = options.locator('li input').first();
+    await entry.fill('https://EDITED.test/path');
+    await entry.dispatchEvent('change');
+    await options.waitForFunction(() => document.querySelector('li input')?.value === 'edited.test');
+    assert.deepEqual(await options.evaluate(() => globalThis.chrome.storage.local.get('allow')), { allow: ['edited.test'] });
+    await entry.fill('not a host');
+    await entry.dispatchEvent('change');
+    await options.waitForFunction(() => document.querySelector('li input')?.value === 'edited.test');
+    assert.equal(await options.locator('#error').innerText(), messages.invalidSite.message);
+    await entry.fill('sample.test');
+    await entry.dispatchEvent('change');
+    await options.waitForFunction(() => document.querySelector('li input')?.value === 'sample.test');
+    assert.deepEqual(await options.evaluate(() => globalThis.chrome.storage.local.get('allow')), { allow: ['sample.test'] });
     assert.notDeepEqual(await uiColors(options, 'light'), await uiColors(options, 'dark'));
     assert.equal(await options.locator('#sync').isChecked(), false);
     const command = await options.evaluate(async () =>
@@ -288,6 +315,15 @@ async function check(engine) {
     assert.equal(command.description, messages.openSettings.message);
     assert.ok(command.shortcut);
     assert.equal(await options.locator('#shortcut').innerText(), command.shortcut);
+    assert.equal(await options.locator('#shortcut-edit').isVisible(), false);
+    assert.equal(await options.locator('#shortcut-hint').innerText(), messages.shortcutHint.message);
+    const helpOpened = context.waitForEvent('page');
+    await options.locator('#help').click();
+    const help = await helpOpened;
+    assert.equal(await help.locator('html').getAttribute('lang'), language);
+    assert.equal(await help.locator('h1').innerText(), messages.helpTitle.message);
+    assert.ok((await help.locator('p').first().innerText()).length > 20);
+    await help.close();
     const exported = options.waitForEvent('download');
     await options.locator('#export').click();
     const backup = await (await exported).path();

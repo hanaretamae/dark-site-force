@@ -70,7 +70,6 @@
         <label><span data-i18n="link"></span><input type="color" id="link"></label>
         <label><span data-i18n="visited"></span><input type="color" id="visited"></label>
       </div>
-      <small data-i18n="surfaceHint"></small>
     </fieldset>
     <fieldset>
       <legend data-i18n="sites"></legend>
@@ -101,7 +100,9 @@
       <p id="notice" role="status"></p>
     </fieldset>
     <div id="error" role="alert" hidden></div>
-    <div class="options-only"><span data-i18n="shortcut"></span> <kbd id="shortcut"></kbd></div>
+    <div class="options-only"><span data-i18n="shortcut"></span> <kbd id="shortcut"></kbd> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
+    <div class="options-only"><small id="shortcut-hint" hidden data-i18n="shortcutHint"></small></div>
+    <div class="options-only"><a id="help" href="help.html" target="_blank" data-i18n="helpLink"></a></div>
   </main>
   <dialog id="conflict" aria-labelledby="question">
     <form method="dialog">

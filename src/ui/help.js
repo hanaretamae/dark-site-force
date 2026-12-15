@@ -1,0 +1,8 @@
+// The help page reuses the settings-page layout without running its logic.
+document.documentElement.classList.add('options');
+document.documentElement.lang = message('languageCode');
+document.title = message('helpTitle');
+document.querySelector('h1').textContent = document.title;
+for (const node of document.querySelectorAll('[data-i18n]')) {
+  node.textContent = message(node.getAttribute('data-i18n'));
+}

@@ -61,7 +61,7 @@
     "message": "Activation"
   },
   "enabled": {
-    "message": "Enabled"
+    "message": "Apply to sites"
   },
   "activationMode": {
     "message": "Activation mode"
@@ -85,7 +85,7 @@
     "message": "Times are local. Use the same start and end time for all-day activation."
   },
   "detect": {
-    "message": "Skip pages that are already dark"
+    "message": "Skip sites that already use dark mode"
   },
   "palette": {
     "message": "Colors"
@@ -183,6 +183,18 @@
   "unassigned": {
     "message": "Not assigned"
   },
+  "changeShortcut": {
+    "message": "Change"
+  },
+  "shortcutSaved": {
+    "message": "Shortcut updated."
+  },
+  "invalidShortcut": {
+    "message": "Combine Ctrl or Alt with a letter or a number."
+  },
+  "shortcutHint": {
+    "message": "On Chrome, change it at chrome://extensions/shortcuts."
+  },
   "conflictQuestion": {
     "message": "Settings on this device differ from your synced settings. Which do you want to keep?"
   },
@@ -243,7 +255,52 @@
   "text": {
     "message": "Text"
   },
-  "surfaceHint": {
-    "message": "Surface color applies to articles, cards, and dialogs."
+  "helpLink": {
+    "message": "Help"
+  },
+  "helpTitle": {
+    "message": "How to use Dark Site Force"
+  },
+  "helpOverview": {
+    "message": "Overview"
+  },
+  "helpOverviewText": {
+    "message": "Dark Site Force turns bright pages dark with CSS. Images and videos keep their colors. Sites that are already dark are left as they are."
+  },
+  "helpSites": {
+    "message": "Which sites are affected"
+  },
+  "helpSitesText": {
+    "message": "Sites match by exact hostname. Regular expressions and wildcards are not supported. Entries are normalized to lowercase, and pasting a URL keeps only the hostname. example.com and www.example.com are separate entries."
+  },
+  "helpPalette": {
+    "message": "Colors"
+  },
+  "helpPaletteText": {
+    "message": "Choose Browser, OLED, or Custom. Browser follows the colors the browser defines for dark pages, OLED uses a black background with dark gray surfaces, and Custom sets the background, surface, text, link, and visited colors individually."
+  },
+  "helpBehavior": {
+    "message": "When it runs"
+  },
+  "helpBehaviorText": {
+    "message": "Choose Always on, Follow system, or a daily schedule. While the option to skip sites that already use dark mode is on, those sites keep their own colors."
+  },
+  "helpSync": {
+    "message": "Sync and migration"
+  },
+  "helpSyncText": {
+    "message": "Settings are stored on this device by default. Devices using the same browser can sync them. To move between browsers or keep a backup, use the JSON export and import on the settings page."
+  },
+  "helpShortcut": {
+    "message": "Shortcut"
+  },
+  "helpShortcutText": {
+    "message": "The default is Alt + Shift + K. On Firefox you can change it on the settings page. On Chrome, change it at chrome://extensions/shortcuts."
+  },
+  "helpLimits": {
+    "message": "Limitations"
+  },
+  "helpLimitsText": {
+    "message": "Background images and gradients remain. Popouts without recognizable names may lose their backdrop. Printing keeps the site's own colors."
   }
 }

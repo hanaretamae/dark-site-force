@@ -31,8 +31,10 @@ test('all locales have matching messages and placeholder definitions', () => {
 test('manifest, static labels, dialogs, and content statuses all have translations', () => {
   const keys = new Set();
   for (const [, key] of manifest.matchAll(/__MSG_(\w+?)__/g)) keys.add(key);
-  for (const [, key] of read('ui/index.html').matchAll(/data-i18n(?:-label)?="(\w+)"/g)) keys.add(key);
-  for (const file of ['ui/index.js', 'ui/i18n.js']) {
+  for (const file of ['ui/index.html', 'ui/help.html']) {
+    for (const [, key] of read(file).matchAll(/data-i18n(?:-label)?="(\w+)"/g)) keys.add(key);
+  }
+  for (const file of ['ui/index.js', 'ui/i18n.js', 'ui/help.js']) {
     for (const [, key] of read(file).matchAll(/message\('(\w+)'\)/g)) keys.add(key);
   }
   for (const [, state] of read('content/content.js').matchAll(/state = '(\w+)'/g)) keys.add('status_' + state);
