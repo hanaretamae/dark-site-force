@@ -16,3 +16,7 @@ The interface follows the browser language and supports Japanese and English. A 
 
 - [AGENTS.md](AGENTS.md) is the common instruction set every AI agent follows while working in this repository.
 - [AI development guidelines](docs/AI_DEVELOPMENT.md) collects the per-task procedures and judgment criteria for document management, test design, and related topics.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
