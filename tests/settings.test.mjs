@@ -13,13 +13,23 @@ test('browser colors and OLED are separate presets', () => {
   assert.equal(palettes.browser.background, 'Canvas');
   assert.equal(palettes.browser.text, 'CanvasText');
   assert.equal(palettes.browser.link, 'LinkText');
+  assert.equal(palettes.browser.visited, 'VisitedText');
   assert.equal(palettes.oled.background, '#000000');
   assert.equal(settings({ palette: 'pure' }).palette, 'oled');
   assert.deepEqual(Object.keys(palettes), ['browser', 'oled']);
   assert.equal(settings({}).custom.link, '#8ab4f8');
+  assert.equal(settings({}).custom.visited, '#8f9be8');
   for (const palette of ['night', 'coffee']) {
     assert.equal(settings({ palette }).palette, 'browser');
   }
+});
+
+test('visited links keep a palette color of their own', () => {
+  const css = readFileSync('src/content/dark.css', 'utf8');
+  assert.match(css, /:visited\s*\{/);
+  assert.match(css, /var\(--dsf-visited\)/);
+  assert.equal(settings({ custom: { link: '#aabbcc' } }).custom.visited, '#8f9be8');
+  assert.equal(settings({ custom: { visited: 'url(x)' } }).custom.visited, '#8f9be8');
 });
 
 test('sync requires a local opt-in and cannot activate itself', async () => {

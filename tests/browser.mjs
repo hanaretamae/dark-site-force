@@ -62,6 +62,7 @@ async function check(engine) {
         a{color:blue} span{color:#111}
         </style><header>Header</header><main><article><p>Test</p><a href="/"><span>Link</span></a></article>
         <div class="card">Card</div><a class="btn" href="/"><span>Link button</span></a><div class="dropdown">Popout</div>
+        <div class="ghost" style="position:fixed;right:0;bottom:0;box-shadow:0 8px 12px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08)">Ghost card</div>
         <dialog>Dialog</dialog><button>Send</button><img alt="photo" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='orange'/%3E%3C/svg%3E"></main>`,
     }));
     await page.bringToFront();
@@ -78,6 +79,8 @@ async function check(engine) {
       await css('p', 'color'), await css('a:not([class])', 'color'));
     assert.notEqual(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');
     assert.equal(await css('a:not([class])', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
+    assert.equal(await css('.ghost', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
+    assert.equal(await css('.ghost', 'boxShadow'), 'none');
     await page.evaluate(() => document.documentElement.className = 'dark');
     await active.waitFor({ state: 'detached' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(18, 18, 18)');
@@ -109,8 +112,11 @@ async function check(engine) {
       assert.equal(await css('dialog', 'backgroundColor'), actual[1]);
       assert.deepEqual(await previewColors(view, name), actual);
       if (name !== 'custom') {
-        assert.deepEqual(await view.locator('#swatches i').evaluateAll(items =>
-          items.map(item => getComputedStyle(item).backgroundColor)), actual);
+        const chips = await view.locator('#swatches i').evaluateAll(items =>
+          items.map(item => getComputedStyle(item).backgroundColor));
+        assert.deepEqual(chips.slice(0, 4), actual);
+        assert.ok(chips[4] && chips[4] !== 'rgba(0, 0, 0, 0)', 'visited swatch is painted');
+        if (name === 'oled') assert.equal(chips[4], 'rgb(143, 155, 232)');
       }
     };
     const checkSchedule = async view => {
@@ -143,6 +149,7 @@ async function check(engine) {
       assert.equal(await preview.locator('#options').innerText(), messages.settingsButton.message);
       await checkSchedule(preview);
       await checkPreview(preview, 'browser');
+      assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), 'VisitedText');
       assert.notDeepEqual(await uiColors(preview, 'light'), await uiColors(preview, 'dark'));
       assert.equal(await preview.locator('#sync').isVisible(), false);
       await preview.evaluate(() => document.documentElement.classList.add('options'));
@@ -173,11 +180,13 @@ async function check(engine) {
     assert.equal(await popup.locator('#custom').isVisible(), false);
     assert.notDeepEqual(await uiColors(popup, 'dark'), await uiColors(popup, 'light'));
     await checkPreview(popup, 'browser');
+    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), 'VisitedText');
     if (process.env.SNAPSHOT) await popup.locator('body').screenshot({ path: process.env.SNAPSHOT + engine + '.png' });
     assert.equal(await popup.locator('#host').textContent(), 'sample.test');
     await popup.locator('[value="oled"] ~ .sample').click();
     await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(0, 0, 0)');
     await checkPreview(popup, 'oled');
+    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), '#8f9be8');
     await page.emulateMedia({ colorScheme: 'light' });
     await popup.selectOption('#activation', 'system');
     await active.waitFor({ state: 'detached' });
@@ -194,6 +203,7 @@ async function check(engine) {
     assert.equal(await css('a:not([class]) span', 'color'), 'rgb(138, 180, 248)');
     await checkPreview(popup, 'custom');
     assert.equal(await popup.locator('#swatches').isVisible(), false);
+    assert.equal(await popup.locator('#visited').inputValue(), '#8f9be8');
     await popup.locator('#text').evaluate(el => {
       el.value = '#ffeedd';
       el.dispatchEvent(new Event('input'));
@@ -205,6 +215,11 @@ async function check(engine) {
     await page.waitForFunction(() => getComputedStyle(document.body).color === 'rgb(255, 238, 221)');
     assert.deepEqual(await popup.evaluate(() => globalThis.chrome.storage.sync.get(null)), {});
     assert.equal(await popup.evaluate(async () => (await globalThis.chrome.storage.local.get('palette')).palette), 'custom');
+    await popup.locator('#visited').evaluate(el => {
+      el.value = '#a0a0f0';
+      el.dispatchEvent(new Event('change'));
+    });
+    await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--dsf-visited') === '#a0a0f0');
     await popup.locator('#toggle').click();
     await active.waitFor({ state: 'detached' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');
@@ -306,6 +321,7 @@ async function check(engine) {
     legacy.settings.palette = 'pure';
     legacy.settings.mode = 'exclude';
     delete legacy.settings.custom.surface;
+    delete legacy.settings.custom.visited;
     options.once('dialog', d => d.accept());
     await options.locator('#file').setInputFiles({
       name: 'previous.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(legacy)),
@@ -313,12 +329,14 @@ async function check(engine) {
     await options.locator('[value="oled"]:checked').waitFor();
     assert.equal(await options.locator('#surface').inputValue(), '#2b3038');
     assert.equal(await options.locator('#text').inputValue(), '#ffeedd');
+    assert.equal(await options.locator('#visited').inputValue(), '#8f9be8');
     options.once('dialog', d => d.accept());
     await options.locator('#file').setInputFiles(backup);
     await active.waitFor({ state: 'detached' });
     await options.locator('[value="custom"]:checked').waitFor();
     assert.equal(await options.locator('#surface').inputValue(), '#223344');
     assert.equal(await options.locator('#background').inputValue(), '#122334');
+    assert.equal(await options.locator('#visited').inputValue(), '#a0a0f0');
     const sync = options.locator('#sync');
     const waitSync = async enabled => {
       await options.waitForFunction(expected => {

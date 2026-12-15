@@ -16,12 +16,20 @@ html[data-dark-site-force] :is(main, section, div,
   figcaption, small, strong, em, b, time, span, font, hr) {
   color: inherit !important;
   background-color: transparent !important;
+  /* A shadow without its fill floats as a phantom rectangle over the page. */
+  box-shadow: none !important;
   border-color: var(--dsf-line) !important;
 }
 
 html[data-dark-site-force] :is(a:any-link, [role="link"]) {
   color: var(--dsf-link) !important;
   background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Browsers resolve VisitedText in the active scheme, so the link rule never wins here. */
+html[data-dark-site-force] a:any-link:visited {
+  color: var(--dsf-visited) !important;
 }
 
 /* Keep the canvas visible between distinct content surfaces. */

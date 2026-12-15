@@ -108,6 +108,9 @@
   "link": {
     "message": "Link"
   },
+  "visited": {
+    "message": "Visited"
+  },
   "sites": {
     "message": "Sites"
   },

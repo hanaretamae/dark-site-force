@@ -43,13 +43,14 @@ input { vertical-align: middle; }
   background-color: var(--surface);
 }
 .sample u { color: var(--link); font-size: .9rem; }
-.colors { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.colors { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
 .colors > * { display: grid; justify-items: start; gap: .25rem; font-size: .87rem; }
 .colors i { color-scheme: dark; width: 2.5rem; height: 1rem; border: 1px solid GrayText; }
 .background { background-color: var(--background); }
 .surface { background-color: var(--surface); }
 .text { background-color: var(--text); }
 .link { background-color: var(--link); }
+.visited { background-color: var(--visited); }
 button, label { flex-shrink: 0; }
 small { display: block; }
 summary { cursor: pointer; }

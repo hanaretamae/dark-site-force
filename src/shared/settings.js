@@ -3,15 +3,15 @@ const api = globalThis.browser ?? chrome;
 const palettes = {
   browser: {
     background: 'Canvas', surface: 'color-mix(in srgb, CanvasText 7%, Canvas)',
-    text: 'CanvasText', link: 'LinkText',
+    text: 'CanvasText', link: 'LinkText', visited: 'VisitedText',
   },
-  oled: { background: '#000000', surface: '#101010', text: '#e8e8e8', link: '#94c4ff' },
+  oled: { background: '#000000', surface: '#101010', text: '#e8e8e8', link: '#94c4ff', visited: '#8f9be8' },
 };
 const defaults = {
   enabled: true, detect: true, mode: 'exclude', exclude: [], allow: [],
   activation: 'always', start: '18:00', end: '07:00',
   palette: 'browser',
-  custom: { background: '#191c20', surface: '#2b3038', text: '#e1e5ed', link: '#8ab4f8' },
+  custom: { background: '#191c20', surface: '#2b3038', text: '#e1e5ed', link: '#8ab4f8', visited: '#8f9be8' },
 };
 
 // The choice of storage is private to this installation, including after an import.

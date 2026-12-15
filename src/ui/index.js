@@ -143,8 +143,9 @@ function importConfig(json) {
   // Retired presets in v1.0 backups fall back to browser colors.
   if (data.palette === 'night' || data.palette === 'coffee') data.palette = 'browser';
   if (data.palette === 'pure') data.palette = 'oled';
-  if (data.custom && typeof data.custom === 'object' && !Object.hasOwn(data.custom, 'surface')) {
-    data.custom.surface = defaults.custom.surface;
+  if (data.custom && typeof data.custom === 'object') {
+    if (!Object.hasOwn(data.custom, 'surface')) data.custom.surface = defaults.custom.surface;
+    if (!Object.hasOwn(data.custom, 'visited')) data.custom.visited = defaults.custom.visited;
   }
   const clean = settings(data);
   for (const [key, value] of Object.entries(clean)) {

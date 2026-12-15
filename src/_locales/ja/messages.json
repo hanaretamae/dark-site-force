@@ -108,6 +108,9 @@
   "link": {
     "message": "リンク色"
   },
+  "visited": {
+    "message": "訪問済み"
+  },
   "sites": {
     "message": "適用するサイト"
   },
