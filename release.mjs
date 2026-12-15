@@ -58,7 +58,7 @@ function readSecrets() {
 const secrets = readSecrets();
 if (!secrets) {
   console.log('AMO submission skipped. Set WEB_EXT_API_KEY and WEB_EXT_API_SECRET,');
-  console.log('or KEEPASSXC_DATABASE and KEEPASSXC_KEY_FILE to read them from KeePassXC.');
+  console.log('or KEEPASSXC_DATABASE (and KEEPASSXC_KEY_FILE if the database uses one).');
 } else {
   console.log('$ npx web-ext sign --source-dir dist/firefox --channel', channel);
   execFileSync('npx', ['web-ext', 'sign', '--source-dir', 'dist/firefox', '--channel', channel],
