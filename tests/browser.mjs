@@ -81,6 +81,12 @@ async function check(engine) {
     assert.equal(await css('a:not([class])', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
     assert.equal(await css('.ghost', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
     assert.equal(await css('.ghost', 'boxShadow'), 'none');
+    // Printing keeps the site palette; browsers drop dark backgrounds by default.
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');
+    assert.equal(await css('p', 'color'), 'rgb(0, 0, 0)');
+    await page.emulateMedia({ media: 'screen' });
+    assert.notEqual(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');
     await page.evaluate(() => document.documentElement.className = 'dark');
     await active.waitFor({ state: 'detached' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(18, 18, 18)');
