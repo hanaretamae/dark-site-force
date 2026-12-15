@@ -47,4 +47,4 @@ export KEEPASSXC_DATABASE=/path/to/password.kdbx
 node release.mjs listed
 ```
 
-KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` でエントリ名を変更できる）。データベースが鍵ファイルを使う場合のみ `KEEPASSXC_KEY_FILE` も渡す。鍵ファイルは省略できる。`listed` はAMO掲載として審査へ提出する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。
+KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` でエントリ名を変更できる）。データベースが鍵ファイルを使う場合のみ `KEEPASSXC_KEY_FILE` も渡す。鍵ファイルは省略できる。`listed` はAMO掲載として審査へ提出する。この場合の承認は人が行うため数時間から数日かかり、スクリプトはアップロードの受付だけで終わる。結果は Developer Hub とメールで確認する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。

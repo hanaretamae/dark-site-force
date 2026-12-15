@@ -64,7 +64,10 @@ if (!secrets) {
   console.log('or KEEPASSXC_DATABASE (and KEEPASSXC_KEY_FILE if the database uses one).');
 } else {
   console.log('$ npx web-ext sign --source-dir dist/firefox --channel', channel);
-  execFileSync('npx', ['web-ext', 'sign', '--source-dir', 'dist/firefox', '--channel', channel],
+  // A listed submission waits for a human review that takes hours or days.
+  // Approval timeout 0 returns as soon as AMO accepts the upload.
+  execFileSync('npx',
+    ['web-ext', 'sign', '--source-dir', 'dist/firefox', '--channel', channel, '--approval-timeout=0'],
     { env: { ...process.env, WEB_EXT_API_KEY: secrets.key, WEB_EXT_API_SECRET: secrets.secret },
       stdio: 'inherit' });
 }
