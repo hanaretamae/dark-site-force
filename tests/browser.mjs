@@ -386,6 +386,11 @@ async function check(engine) {
     assert.equal(await options.locator('#shortcut-edit').isVisible(), false);
     assert.equal(await options.locator('#shortcut-reset').isVisible(), false);
     assert.equal(await options.locator('#shortcut-hint').innerText(), messages.shortcutHint.message);
+    const shortcutsOpened = context.waitForEvent('page');
+    await options.locator('#shortcut-open').click();
+    const shortcutsPage = await shortcutsOpened;
+    await shortcutsPage.waitForURL('chrome://extensions/shortcuts');
+    await shortcutsPage.close();
     const helpOpened = context.waitForEvent('page');
     await options.locator('#help').click();
     const help = await helpOpened;

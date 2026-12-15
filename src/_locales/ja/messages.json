@@ -204,6 +204,9 @@
   "shortcutHint": {
     "message": "Chrome では chrome://extensions/shortcuts で変更します。"
   },
+  "openShortcutsPage": {
+    "message": "ショートカット設定を開く"
+  },
   "conflictQuestion": {
     "message": "この端末と同期先に異なる設定があります。どちらを使いますか？"
   },

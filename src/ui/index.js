@@ -260,6 +260,14 @@ function manageSettings() {
     } else {
       entry.readOnly = true;
       byId('shortcut-hint').hidden = false;
+      byId('shortcut-open').hidden = false;
+      // Chromium forks rename the chrome scheme; pick from the user agent.
+      const scheme = navigator.userAgent.includes('Edg/') ? 'edge'
+        : navigator.userAgent.includes('OPR/') ? 'opera'
+        : navigator.userAgent.includes('Vivaldi') ? 'vivaldi'
+        : 'chrome';
+      byId('shortcut-open').onclick = () =>
+        api.tabs.create({ url: scheme + '://extensions/shortcuts', active: true }).catch(() => {});
     }
   }
   byId('reset').onclick = async () => {

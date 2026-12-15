@@ -204,6 +204,9 @@
   "shortcutHint": {
     "message": "On Chrome, change it at chrome://extensions/shortcuts."
   },
+  "openShortcutsPage": {
+    "message": "Open shortcut settings"
+  },
   "conflictQuestion": {
     "message": "Settings on this device differ from your synced settings. Which do you want to keep?"
   },
