@@ -2,14 +2,14 @@
 
 A lightweight dark-mode extension for Firefox and Chrome. It detects pages that are already dark and applies a CSS palette to bright ones, so images and video keep their colors.
 
-The interface follows the browser language and supports Japanese and English. A Japanese version of this README is available at [README.ja.md](README.ja.md). The linked documents below are written in Japanese.
+The interface follows the browser language and supports Japanese and English. A Japanese version of this README is available at [README.ja.md](README.ja.md). The linked guides and specs below are written in Japanese; the privacy policy is in English with a Japanese version alongside.
 
 - [Setup and usage](docs/GUIDE.md) covers temporary installation, colors, lists, and sync.
 - [Development guide](docs/DEVELOPMENT.md) explains how to build and verify. The basic commands are `node build.mjs` and `node --test tests/*.test.mjs`.
 - [Requirements](docs/REQUIREMENTS.md) lists what users asked for and the acceptance criteria.
 - [Specification](docs/SPEC.md) defines behavior priorities and constraints.
 - [Design decisions](docs/ADR-001.md) records why rendering and sync work the way they do.
-- [Privacy policy](store/PRIVACY.md) describes what is stored and where.
+- [Privacy policy](store/PRIVACY.md) describes what is stored and where. A Japanese version is available at [store/PRIVACY.ja.md](store/PRIVACY.ja.md).
 - [Store listing and release](store/RELEASE.md) holds the listing copy and the pre-submission checklist.
 
 ## Development policy

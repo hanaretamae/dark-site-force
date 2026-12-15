@@ -1,15 +1,15 @@
-# Dark Site Force プライバシーポリシー
+# Dark Site Force Privacy Policy
 
-Dark Site Force は、Web ページの配色を変更するため、閲覧中のページのホスト名、要素の背景色、テーマ設定をブラウザ内で確認します。閲覧履歴やページ本文を記録しません。利用状況の分析、広告配信、開発者のサーバーへの送信は行いません。
+Dark Site Force reads the hostname of the page you are viewing, the background colors of its elements, and the page's theme setting, inside your browser, in order to recolor pages. It does not record browsing history or page content. It performs no usage analytics, shows no advertising, and sends nothing to the developer's servers.
 
-## 保存と同期
+## Storage and sync
 
-ブラウザの拡張機能用ストレージに、動作モード、時間帯、自動判定、配色、利用者が登録した許可・除外リストのホスト名を保存します。リストに登録した URL のパスやクエリは保存しません。
+The extension stores your behavior mode, schedule, dark detection, colors, and the hostnames you register in the exclusion and allow lists, using the browser's extension storage. Paths and queries of URLs you add to a list are not kept.
 
-初期状態では端末内に保存します。拡張の「ブラウザで設定を同期する」とブラウザ側の同期が両方有効な場合は、設定とリストがブラウザ提供元の同期サービスを通じて、同じアカウントで利用する同種のブラウザに同期されることがあります。拡張の同期設定は端末ごとに管理できます。同期をオフにするとその時点の設定を端末に保存し、以降の変更を同期先に書き込みません。同期先のデータは残ります。1.0.0 からの更新時には以前の設定を一度だけ同期領域から端末に引き継ぎます。開発者が同期用のアカウント情報や保存データを受け取ることはありません。
+By default, everything stays on your device. If you turn on "Sync settings through the browser" and browser sync itself is enabled, your settings and lists may sync to other browsers of the same kind that use the same account, through the browser vendor's sync service. The extension's sync setting is managed per device. Turning sync off keeps the current settings on the device and stops writing further changes to the sync storage; the synced data remains there. When updating from version 1.0.0, previous settings are copied from the sync storage to the device exactly once. The developer never receives your account information or stored data.
 
-## ファイルと削除
+## Files and deletion
 
-エクスポートを選ぶと設定と登録済みホスト名を含む JSON ファイルを端末に保存します。インポートでは選択したファイルを端末上で読み取り、確認後に設定を置き換えます。
+Export saves a JSON file with your settings and registered hostnames to your device. Import reads the file you choose on your device and replaces the settings after you confirm.
 
-登録したホストはリストから個別に削除できます。「初期設定に戻す」を確認すると、両方のサイトリストが空になり設定が初期値に戻ります。同期がオンの場合は同期先も初期化し、この端末の同期をオフにします。エクスポート済みファイルは端末で別途削除してください。
+Registered hosts can be removed from the lists individually. Confirming "Reset" empties both site lists and restores the default settings. With sync on, the synced storage is reset as well, and sync turns off for this device. Delete exported files yourself on your device.

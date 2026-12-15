@@ -9,7 +9,7 @@ Firefox と Chrome 向けの軽量なダークモード拡張です。既存の�
 - [要求](docs/REQUIREMENTS.md) に利用者の要求と受け入れ条件をまとめています。
 - [仕様](docs/SPEC.md) に動作の優先順位と制約を定義しています。
 - [設計判断](docs/ADR-001.md) に描画方式と同期方式の選定理由を記録しています。
-- [プライバシーポリシー](store/PRIVACY.md) に扱う情報と保存先を記載しています。
+- [プライバシーポリシー](store/PRIVACY.ja.md) に扱う情報と保存先を記載しています。英語版は [store/PRIVACY.md](store/PRIVACY.md) です。
 - [ストア掲載と公開手順](store/RELEASE.md) に掲載文、提出物、審査前の確認事項があります。
 
 ## 開発方針
