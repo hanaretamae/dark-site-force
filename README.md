@@ -1,16 +1,18 @@
 # Dark Site Force
 
-Firefox と Chrome 向けの軽量なダークモード拡張です。既存のダークサイトを自動判定し、明るいページに CSS で配色を適用します。ブラウザの表示言語に合わせて日本語と英語に対応します。
+A lightweight dark-mode extension for Firefox and Chrome. It detects pages that are already dark and applies a CSS palette to bright ones, so images and video keep their colors.
 
-- [導入と使い方](docs/GUIDE.md) に一時インストール、配色、リスト、同期の手順があります。
-- [開発ガイド](docs/DEVELOPMENT.md) にビルドと検証の手順があります。基本コマンドは `node build.mjs` と `node --test tests/*.test.mjs` です。
-- [要求](docs/REQUIREMENTS.md) に利用者の要求と受け入れ条件をまとめています。
-- [仕様](docs/SPEC.md) に動作の優先順位と制約を定義しています。
-- [設計判断](docs/ADR-001.md) に描画方式と同期方式の選定理由を記録しています。
-- [プライバシーポリシー](store/PRIVACY.md) に扱う情報と保存先を記載しています。
-- [ストア掲載と公開手順](store/RELEASE.md) に掲載文、提出物、審査前の確認事項があります。
+The interface follows the browser language and supports Japanese and English. A Japanese version of this README is available at [README.ja.md](README.ja.md). The linked documents below are written in Japanese.
 
-## 開発方針
+- [Setup and usage](docs/GUIDE.md) covers temporary installation, colors, lists, and sync.
+- [Development guide](docs/DEVELOPMENT.md) explains how to build and verify. The basic commands are `node build.mjs` and `node --test tests/*.test.mjs`.
+- [Requirements](docs/REQUIREMENTS.md) lists what users asked for and the acceptance criteria.
+- [Specification](docs/SPEC.md) defines behavior priorities and constraints.
+- [Design decisions](docs/ADR-001.md) records why rendering and sync work the way they do.
+- [Privacy policy](store/PRIVACY.md) describes what is stored and where.
+- [Store listing and release](store/RELEASE.md) holds the listing copy and the pre-submission checklist.
 
-- [AGENTS.md](AGENTS.md) は、すべての開発作業で AI エージェントが守る共通指示です。
-- [AI 開発の詳細方針](docs/AI_DEVELOPMENT.md) には、文書管理やテスト設計など、作業ごとに参照する手順と判断基準をまとめています。
+## Development policy
+
+- [AGENTS.md](AGENTS.md) is the common instruction set every AI agent follows while working in this repository.
+- [AI development guidelines](docs/AI_DEVELOPMENT.md) collects the per-task procedures and judgment criteria for document management, test design, and related topics.

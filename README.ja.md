@@ -1,0 +1,18 @@
+# Dark Site Force
+
+Firefox と Chrome 向けの軽量なダークモード拡張です。既存のダークサイトを自動判定し、明るいページに CSS で配色を適用します。ブラウザの表示言語に合わせて日本語と英語に対応します。
+
+英語版の README は [README.md](README.md) にあります。
+
+- [導入と使い方](docs/GUIDE.md) に一時インストール、配色、リスト、同期の手順があります。
+- [開発ガイド](docs/DEVELOPMENT.md) にビルドと検証の手順があります。基本コマンドは `node build.mjs` と `node --test tests/*.test.mjs` です。
+- [要求](docs/REQUIREMENTS.md) に利用者の要求と受け入れ条件をまとめています。
+- [仕様](docs/SPEC.md) に動作の優先順位と制約を定義しています。
+- [設計判断](docs/ADR-001.md) に描画方式と同期方式の選定理由を記録しています。
+- [プライバシーポリシー](store/PRIVACY.md) に扱う情報と保存先を記載しています。
+- [ストア掲載と公開手順](store/RELEASE.md) に掲載文、提出物、審査前の確認事項があります。
+
+## 開発方針
+
+- [AGENTS.md](AGENTS.md) は、すべての開発作業で AI エージェントが守る共通指示です。
+- [AI 開発の詳細方針](docs/AI_DEVELOPMENT.md) には、文書管理やテスト設計など、作業ごとに参照する手順と判断基準をまとめています。
