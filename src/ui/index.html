@@ -13,7 +13,7 @@
 <body>
   <header class="row">
     <h1></h1>
-    <a id="help" href="help.html" target="_blank" data-i18n="helpLink"></a>
+    <button id="help" data-i18n="helpLink"></button>
     <button id="options" class="popup-only" data-i18n="settingsButton"></button>
   </header>
   <main>
@@ -99,9 +99,12 @@
       </div>
       <p id="notice" role="status"></p>
     </fieldset>
+    <fieldset class="options-only">
+      <legend data-i18n="shortcut"></legend>
+      <div class="row"><kbd id="shortcut"></kbd> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
+      <small id="shortcut-hint" hidden data-i18n="shortcutHint"></small>
+    </fieldset>
     <div id="error" role="alert" hidden></div>
-    <div class="options-only"><span data-i18n="shortcut"></span> <kbd id="shortcut"></kbd> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
-    <div class="options-only"><small id="shortcut-hint" hidden data-i18n="shortcutHint"></small></div>
   </main>
   <dialog id="conflict" aria-labelledby="question">
     <form method="dialog">

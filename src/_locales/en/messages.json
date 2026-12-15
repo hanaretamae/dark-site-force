@@ -145,7 +145,7 @@
     "message": "Add"
   },
   "hostHint": {
-    "message": "Only exact hostnames match."
+    "message": "Hostnames match exactly. Wrap an entry in / to use a regular expression."
   },
   "remove": {
     "message": "Remove"

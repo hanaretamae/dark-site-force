@@ -277,6 +277,7 @@ async function init() {
   await refresh();
   if (optionsPage) manageSettings();
   byId('options').onclick = () => api.runtime.openOptionsPage();
+  byId('help').onclick = () => api.tabs.create({ url: api.runtime.getURL('ui/help.html') });
   activation.onchange = () => save({ activation: activation.value });
   for (const key of ['start', 'end']) {
     input(key).onchange = () => {
