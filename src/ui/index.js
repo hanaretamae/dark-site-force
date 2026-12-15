@@ -122,7 +122,10 @@ function render() {
   byId('swatches').hidden = config.palette === 'custom';
   if (config.palette !== 'custom') setColors(byId('swatches'), palettes[config.palette]);
   setColors(customSample, config.custom);
-  for (const [key, color] of Object.entries(config.custom)) input(key).value = color;
+  for (const [key, color] of Object.entries(config.custom)) {
+    input(key).value = color;
+    /** @type {HTMLInputElement} */ (byId(key + '-code')).value = color;
+  }
   for (const choice of choices) choice.checked = config[choice.name] === choice.value;
   const list = config[config.mode];
   byId('list-name').textContent = message(config.mode === 'allow' ? 'allowList' : 'excludeList', String(list.length));
@@ -305,6 +308,14 @@ function manageSettings() {
   };
 }
 
+// Accepts #abc or #aabbcc and returns #aabbcc, or '' if the text is not a color.
+function colorCode(text) {
+  const value = text.trim();
+  const short = /^#([a-f\d])([a-f\d])([a-f\d])$/i.exec(value);
+  if (short) return '#' + short.slice(1).map(digit => digit + digit).join('');
+  return /^#[a-f\d]{6}$/i.test(value) ? value.toLowerCase() : '';
+}
+
 async function init() {
   localize(optionsPage);
   byId('identity').textContent = message('extensionName') + ' ' + api.runtime.getManifest().version;
@@ -322,13 +333,6 @@ async function init() {
   });
   await refresh();
   if (optionsPage) manageSettings();
-  // Android opens created tabs in the background; ask for the foreground again.
-  const openInForeground = async path => {
-    const page = await api.tabs.create({ url: api.runtime.getURL(path), active: true });
-    if (page && !page.active) await api.tabs.update(page.id, { active: true }).catch(() => {});
-  };
-  byId('options').onclick = () => openInForeground('ui/index.html');
-  byId('help').onclick = () => openInForeground('ui/help.html');
   activation.onchange = () => save({ activation: activation.value });
   language.onchange = () => save({ language: language.value });
   for (const key of ['start', 'end']) {
@@ -344,7 +348,27 @@ async function init() {
     choice.onchange = () => save({ [choice.name]: choice.value });
   }
   for (const key of Object.keys(defaults.custom)) {
-    input(key).oninput = () => setColors(customSample, { [key]: input(key).value });
+    const code = /** @type {HTMLInputElement} */ (byId(key + '-code'));
+    code.oninput = () => {
+      const value = colorCode(code.value);
+      if (value) {
+        input(key).value = value;
+        setColors(customSample, { [key]: value });
+      }
+    };
+    code.onchange = () => {
+      const value = colorCode(code.value);
+      if (value) {
+        code.value = value;
+        save({ custom: { ...config.custom, [key]: value } });
+      } else {
+        code.value = config.custom[key];
+      }
+    };
+    input(key).oninput = () => {
+      code.value = input(key).value;
+      setColors(customSample, { [key]: input(key).value });
+    };
     input(key).onchange = () => save({ custom: { ...config.custom, [key]: input(key).value } });
   }
   toggle.onclick = () => updateList(host, !config[config.mode].includes(host));

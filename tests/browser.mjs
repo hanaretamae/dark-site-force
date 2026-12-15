@@ -268,6 +268,14 @@ async function check(engine) {
       el.dispatchEvent(new Event('change'));
     });
     await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--dsf-visited') === '#a0a0f0');
+    // The text field accepts color codes beside the picker.
+    await popup.locator('#link-code').fill('#90c0f0');
+    await popup.locator('#link-code').dispatchEvent('change');
+    await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--dsf-link') === '#90c0f0');
+    assert.equal(await popup.locator('#link').inputValue(), '#90c0f0');
+    await popup.locator('#link-code').fill('not a color');
+    await popup.locator('#link-code').dispatchEvent('change');
+    assert.equal(await popup.locator('#link-code').inputValue(), '#90c0f0');
     await popup.locator('#toggle').click();
     await active.waitFor({ state: 'detached' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');

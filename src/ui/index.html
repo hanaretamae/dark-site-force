@@ -14,8 +14,8 @@
   <header class="row">
     <img id="title-icon" src="../icons/32.png" alt="">
     <h1></h1>
-    <button id="help" data-i18n="helpLink"></button>
-    <button id="options" class="popup-only" data-i18n="settingsButton"></button>
+    <a id="help" href="help.html" target="_blank" data-i18n="helpLink"></a>
+    <a id="options" class="popup-only" href="index.html" target="_blank" data-i18n="settingsButton"></a>
   </header>
   <main>
     <section class="row popup-only">
@@ -74,11 +74,11 @@
         <span><span data-i18n="visited"></span><i class="visited"></i></span>
       </div>
       <div id="custom" class="colors" hidden>
-        <label><span data-i18n="background"></span><input type="color" id="background"></label>
-        <label><span data-i18n="surface"></span><input type="color" id="surface"></label>
-        <label><span data-i18n="text"></span><input type="color" id="text"></label>
-        <label><span data-i18n="link"></span><input type="color" id="link"></label>
-        <label><span data-i18n="visited"></span><input type="color" id="visited"></label>
+        <label><span data-i18n="background"></span><span class="color-input"><input type="color" id="background"><input type="text" id="background-code"></span></label>
+        <label><span data-i18n="surface"></span><span class="color-input"><input type="color" id="surface"><input type="text" id="surface-code"></span></label>
+        <label><span data-i18n="text"></span><span class="color-input"><input type="color" id="text"><input type="text" id="text-code"></span></label>
+        <label><span data-i18n="link"></span><span class="color-input"><input type="color" id="link"><input type="text" id="link-code"></span></label>
+        <label><span data-i18n="visited"></span><span class="color-input"><input type="color" id="visited"><input type="text" id="visited-code"></span></label>
       </div>
     </fieldset>
     <fieldset>

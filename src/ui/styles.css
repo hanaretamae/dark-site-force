@@ -6,7 +6,7 @@
 }
 body { width: 336px; margin: 0; padding: 14px; font: inherit; }
 /* Phone popup panels are wider than a toolbar popup; use all of it. */
-@media (pointer: coarse) { body { width: 100%; } }
+@media (pointer: coarse) { body { width: 100%; box-sizing: border-box; } }
 .options body { width: min(38rem, 92%); margin: 2rem auto; padding: 0; }
 .options .popup-only, :root:not(.options) .options-only, #notice:empty { display: none; }
 [hidden] { display: none !important; }
@@ -14,6 +14,14 @@ h1 { margin: 0; font-size: 1.2rem; flex: 1; }
 .options h1 { font-size: 1.5rem; }
 #title-icon { width: 1.2rem; height: 1.2rem; }
 .options #title-icon { width: 1.5rem; height: 1.5rem; }
+#options, #help {
+  padding: 1px 6px;
+  border: 1px solid ButtonBorder;
+  border-radius: 3px;
+  background: ButtonFace;
+  color: ButtonText;
+  text-decoration: none;
+}
 main, fieldset { display: grid; gap: .8rem; }
 main { margin-top: 1rem; }
 footer { margin-top: 1rem; }
@@ -51,6 +59,8 @@ input { vertical-align: middle; }
 .colors { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
 .colors > * { display: grid; justify-items: start; gap: .25rem; font-size: .87rem; }
 .colors i { color-scheme: dark; width: 2.5rem; height: 1rem; border: 1px solid GrayText; }
+.color-input { display: flex; gap: .3rem; align-items: center; min-width: 0; }
+.color-input input[type=text] { flex: 1; min-width: 0; }
 .background { background-color: var(--background); }
 .surface { background-color: var(--surface); }
 .text { background-color: var(--text); }
