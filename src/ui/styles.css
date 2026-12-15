@@ -14,12 +14,12 @@ main, fieldset { display: grid; gap: .8rem; }
 main { margin-top: 1rem; }
 fieldset { margin: 0; padding: .8rem 1rem 1rem; min-width: 0; }
 legend { font-weight: bold; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 input { vertical-align: middle; }
 [type=checkbox], [type=radio] { margin: 0; }
 [type=color] { width: 2.7rem; }
-.row, .choices, li { display: flex; gap: .6rem; align-items: center; }
-.row, li { justify-content: space-between; }
+.row, .choices { display: flex; gap: .6rem; align-items: center; }
+.row { justify-content: space-between; }
 #schedule { justify-content: flex-start; gap: .8rem; flex-wrap: wrap; }
 .choices { flex-wrap: wrap; column-gap: 1rem; }
 .palettes, .colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
@@ -53,12 +53,9 @@ input { vertical-align: middle; }
 .visited { background-color: var(--visited); }
 button, label { flex-shrink: 0; }
 small { display: block; }
-summary { cursor: pointer; }
-#host, li { overflow-wrap: anywhere; }
-#domain { flex: 1; min-width: 0; }
-li input { flex: 1; min-width: 0; }
-details form { margin: .8rem 0 .4rem; }
-ul { list-style: none; padding: 0; margin: 0; max-height: 12rem; overflow-y: auto; }
-li { margin-top: .5rem; }
+#host { overflow-wrap: anywhere; }
+#shortcut-entry { flex: 1; min-width: 0; max-width: 16rem; }
+#list-name { margin-top: .2rem; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; resize: vertical; }
 dialog { max-width: min(32rem, 80%); }
 #error { font-weight: bold; }

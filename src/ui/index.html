@@ -80,15 +80,9 @@
       </div>
       <label><input id="separateWww" type="checkbox"> <span data-i18n="separateWww"></span></label>
       <label><input id="separateSubdomains" type="checkbox"> <span data-i18n="separateSubdomains"></span></label>
-      <details>
-        <summary id="list-name"></summary>
-        <form class="row" id="add-site">
-          <input id="domain" type="text" placeholder="example.com" data-i18n-label="siteInput" autocomplete="off" required>
-          <button data-i18n="add"></button>
-        </form>
-        <small data-i18n="hostHint"></small>
-        <ul></ul>
-      </details>
+      <strong id="list-name"></strong>
+      <textarea id="hosts" rows="6" data-i18n-label="siteInput"></textarea>
+      <small data-i18n="hostHint"></small>
     </fieldset>
     <fieldset class="options-only">
       <legend data-i18n="manage"></legend>
@@ -103,7 +97,7 @@
     </fieldset>
     <fieldset class="options-only">
       <legend data-i18n="shortcut"></legend>
-      <div class="row"><kbd id="shortcut"></kbd> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
+      <div class="row"><kbd id="shortcut"></kbd> <input id="shortcut-entry" type="text" hidden data-i18n-placeholder="shortcutExample" autocomplete="off"> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
       <small id="shortcut-hint" hidden data-i18n="shortcutHint"></small>
     </fieldset>
     <div id="error" role="alert" hidden></div>

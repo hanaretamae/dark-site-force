@@ -32,7 +32,7 @@ test('manifest, static labels, dialogs, and content statuses all have translatio
   const keys = new Set();
   for (const [, key] of manifest.matchAll(/__MSG_(\w+?)__/g)) keys.add(key);
   for (const file of ['ui/index.html', 'ui/help.html']) {
-    for (const [, key] of read(file).matchAll(/data-i18n(?:-label)?="(\w+)"/g)) keys.add(key);
+    for (const [, key] of read(file).matchAll(/data-i18n(?:-label|-placeholder)?="(\w+)"/g)) keys.add(key);
   }
   for (const file of ['ui/index.js', 'ui/i18n.js', 'ui/help.js']) {
     for (const [, key] of read(file).matchAll(/message\('(\w+)'\)/g)) keys.add(key);

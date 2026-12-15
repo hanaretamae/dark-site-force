@@ -6,6 +6,7 @@ const input = id => /** @type {HTMLInputElement} */ (byId(id));
 const choices = /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('input[type=radio]'));
 const customSample = document.querySelector('[name=palette][value=custom] ~ .sample');
 const toggle = /** @type {HTMLButtonElement} */ (byId('toggle'));
+const hosts = /** @type {HTMLTextAreaElement} */ (byId('hosts'));
 let config;
 let storageArea;
 let host = '';
@@ -77,19 +78,27 @@ function updateList(site, add) {
   save({ [key]: add ? [site, ...list] : list.filter(entry => entry !== site) });
 }
 
-function renameSite(before, value) {
-  const site = siteEntry(value);
-  if (!site) {
-    showError(message(/^\/.*\/$/.test(value.trim()) ? 'invalidPattern' : 'invalidSite'));
-    render();
-  } else if (site !== before && config[config.mode].includes(site)) {
-    showError(message('duplicateSite'));
-    render();
-  } else if (site !== before) {
-    save({ [config.mode]: config[config.mode].map(entry => entry === before ? site : entry) });
-  } else {
-    render();
+// One site per line, validated as a whole before saving anything.
+function saveHosts(text) {
+  const key = config.mode;
+  const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+  for (const line of lines) {
+    if (!siteEntry(line)) {
+      showError(message(/^\/.*\/$/.test(line) ? 'invalidPattern' : 'invalidSite'));
+      hosts.value = config[key].join('\n');
+      return;
+    }
   }
+  const entries = lines.map(line => siteEntry(line));
+  if (new Set(entries).size !== entries.length) {
+    showError(message('duplicateSite'));
+    hosts.value = config[key].join('\n');
+    return;
+  }
+  showError();
+  if (JSON.stringify(entries) === JSON.stringify(config[key])) return;
+  save({ [key]: entries });
+  hosts.value = entries.join('\n');
 }
 
 function setColors(element, colors) {
@@ -115,22 +124,7 @@ function render() {
   for (const choice of choices) choice.checked = config[choice.name] === choice.value;
   const list = config[config.mode];
   byId('list-name').textContent = message(config.mode === 'allow' ? 'allowList' : 'excludeList', String(list.length));
-  const ul = document.querySelector('ul');
-  ul.replaceChildren();
-  for (const site of list) {
-    const li = document.createElement('li');
-    const field = document.createElement('input');
-    field.type = 'text';
-    field.value = site;
-    field.setAttribute('aria-label', message('siteInput'));
-    field.onchange = () => renameSite(site, field.value);
-    const remove = document.createElement('button');
-    remove.textContent = message('remove');
-    remove.setAttribute('aria-label', message('removeSite', site));
-    remove.onclick = () => updateList(site, false);
-    li.append(field, remove);
-    ul.append(li);
-  }
+  if (document.activeElement !== hosts) hosts.value = list.join('\n');
   byId('host').textContent = host || message('currentSite');
   byId('host').title = host;
   toggle.hidden = !host;
@@ -187,6 +181,18 @@ function importConfig(json) {
   return clean;
 }
 
+// Accepts "Ctrl+Alt+K" style text and returns the canonical combo, or '' if invalid.
+function parseCombo(text) {
+  const parts = text.split('+').map(part => part.trim());
+  const key = parts.pop();
+  const mods = new Set(parts.map(part =>
+    /^ctrl$/i.test(part) ? 'Ctrl' : /^alt$/i.test(part) ? 'Alt' : /^shift$/i.test(part) ? 'Shift' : ''));
+  if (mods.has('') || !/^[a-z0-9]$/i.test(key)) return '';
+  const names = ['Ctrl', 'Alt', 'Shift'].filter(name => mods.has(name));
+  if (!names.includes('Ctrl') && !names.includes('Alt')) return '';
+  return [...names, key.toUpperCase()].join('+');
+}
+
 function manageSettings() {
   input('sync').onchange = changeSync;
   const showShortcut = commands => {
@@ -195,35 +201,41 @@ function manageSettings() {
   api.commands.getAll().then(showShortcut);
   // Chrome has no commands.update. Point to the browser page instead of an editor.
   const edit = /** @type {HTMLButtonElement} */ (byId('shortcut-edit'));
+  const entry = /** @type {HTMLInputElement} */ (byId('shortcut-entry'));
   const update = /** @type {any} */ (api.commands).update;
-  if (update) edit.hidden = false;
-  else byId('shortcut-hint').hidden = false;
+  if (update) {
+    edit.hidden = false;
+    entry.hidden = false;
+  } else byId('shortcut-hint').hidden = false;
+  const applyShortcut = combo => {
+    if (!combo) return showError(message('invalidShortcut'));
+    update({ name: 'settings', shortcut: combo }).then(() => {
+      showError();
+      byId('notice').textContent = message('shortcutSaved');
+      api.commands.getAll().then(showShortcut);
+    }, () => showError(message('invalidShortcut')));
+  };
+  entry.onchange = () => applyShortcut(parseCombo(entry.value));
   edit.onclick = () => {
     edit.disabled = true;
     edit.textContent = message('shortcutListening');
     const once = event => {
       event.preventDefault();
+      // Holding a modifier alone must not end the capture.
+      if (/^(?:Control|Shift|Alt|AltGraph|Meta|OS)(?:Left|Right|Graph)?$/.test(event.key)) return;
       document.removeEventListener('keydown', once, true);
       edit.disabled = false;
       edit.textContent = message('changeShortcut');
       if (event.key === 'Escape') return;
       // event.code stays stable under modifier keys, unlike event.key.
       const code = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(event.code);
-      const combo = [
+      if (!code || (!event.ctrlKey && !event.altKey)) return showError(message('invalidShortcut'));
+      applyShortcut([
         ...(event.ctrlKey ? ['Ctrl'] : []),
         ...(event.altKey ? ['Alt'] : []),
         ...(event.shiftKey ? ['Shift'] : []),
-        ...(code ? [code[1] ?? code[2]] : []),
-      ].join('+');
-      if (!code || (!event.ctrlKey && !event.altKey)) {
-        showError(message('invalidShortcut'));
-        return;
-      }
-      update({ name: 'settings', shortcut: combo }).then(() => {
-        showError();
-        byId('notice').textContent = message('shortcutSaved');
-        api.commands.getAll().then(showShortcut);
-      }, () => showError(message('invalidShortcut')));
+        code[1] ?? code[2],
+      ].join('+'));
     };
     document.addEventListener('keydown', once, true);
   };
@@ -311,14 +323,7 @@ async function init() {
     input(key).onchange = () => save({ custom: { ...config.custom, [key]: input(key).value } });
   }
   toggle.onclick = () => updateList(host, !config[config.mode].includes(host));
-  byId('add-site').onsubmit = event => {
-    event.preventDefault();
-    const value = input('domain').value;
-    const site = siteEntry(value);
-    if (!site) return showError(message(/^\/.*\/$/.test(value.trim()) ? 'invalidPattern' : 'invalidSite'));
-    input('domain').value = '';
-    updateList(site, true);
-  };
+  hosts.onchange = () => saveHosts(hosts.value);
 }
 
 init().catch(() => showError(message('loadError')));

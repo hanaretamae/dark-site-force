@@ -147,23 +147,8 @@
   "siteInput": {
     "message": "ホスト名または URL"
   },
-  "add": {
-    "message": "追加"
-  },
   "hostHint": {
     "message": "ホスト名は完全一致です。/ で囲むと正規表現として扱えます。"
-  },
-  "remove": {
-    "message": "削除"
-  },
-  "removeSite": {
-    "message": "$host$ を削除",
-    "placeholders": {
-      "host": {
-        "content": "$1",
-        "example": "example.com"
-      }
-    }
   },
   "manage": {
     "message": "設定の管理"
@@ -191,6 +176,9 @@
   },
   "changeShortcut": {
     "message": "変更"
+  },
+  "shortcutExample": {
+    "message": "Ctrl+Alt+K"
   },
   "shortcutSaved": {
     "message": "ショートカットを更新しました。"

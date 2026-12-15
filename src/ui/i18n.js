@@ -12,4 +12,7 @@ function localize(optionsPage) {
   for (const node of document.querySelectorAll('[data-i18n-label]')) {
     node.setAttribute('aria-label', message(node.getAttribute('data-i18n-label')));
   }
+  for (const node of document.querySelectorAll('[data-i18n-placeholder]')) {
+    node.setAttribute('placeholder', message(node.getAttribute('data-i18n-placeholder')));
+  }
 }

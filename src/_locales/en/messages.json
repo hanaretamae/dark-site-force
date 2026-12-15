@@ -147,23 +147,8 @@
   "siteInput": {
     "message": "Hostname or URL"
   },
-  "add": {
-    "message": "Add"
-  },
   "hostHint": {
     "message": "Hostnames match exactly. Wrap an entry in / to use a regular expression."
-  },
-  "remove": {
-    "message": "Remove"
-  },
-  "removeSite": {
-    "message": "Remove $host$",
-    "placeholders": {
-      "host": {
-        "content": "$1",
-        "example": "example.com"
-      }
-    }
   },
   "manage": {
     "message": "Manage settings"
@@ -191,6 +176,9 @@
   },
   "changeShortcut": {
     "message": "Change"
+  },
+  "shortcutExample": {
+    "message": "Ctrl+Alt+K"
   },
   "shortcutSaved": {
     "message": "Shortcut updated."
