@@ -44,10 +44,13 @@ function readSecrets() {
   try {
     // The key file is optional: only databases that actually use one need it,
     // and a wrong key file fails even with the correct password.
+    // stdin stays on the terminal so the password prompt works; the secret
+    // itself is captured on the pipe and never printed.
     const read = attribute => execFileSync('keepassxc-cli',
       keyFile
         ? ['show', '-k', keyFile, '-a', attribute, db, entry]
-        : ['show', '-a', attribute, db, entry], { encoding: 'utf8' }).trim();
+        : ['show', '-a', attribute, db, entry],
+      { encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] }).trim();
     return { key: read('Username'), secret: read('Password') };
   } catch {
     console.error(`Reading the KeePassXC entry "${entry}" failed. Check the entry name and fields.`);
