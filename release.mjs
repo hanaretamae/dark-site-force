@@ -17,7 +17,8 @@ if (!['listed', 'unlisted', 'status'].includes(mode)) {
 
 const keepass = args => execFileSync('keepassxc-cli',
   process.env.KEEPASSXC_KEY_FILE
-    ? ['-k', process.env.KEEPASSXC_KEY_FILE, ...args]
+    // Key-file flags belong to the subcommand, not to the top level.
+    ? [args[0], '-k', process.env.KEEPASSXC_KEY_FILE, ...args.slice(1)]
     : args,
   // The prompt needs the terminal on stdin; the secret stays on the pipe.
   { encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] });
