@@ -4,9 +4,9 @@
 
 HTTP(S) のトップ文書に document_end で静的 CSS とスクリプトを読み込む。拡張固有の属性がある場合だけ CSS が有効になる。CSS は @media screen に限定し、印刷時はサイト本来の配色に戻す。無効化で属性と配色変数を取り除く。ページ全体の反転や画像・動画・canvas へのフィルターは使用しない。ページ指定の背景画像とグラデーションは残る。背景を透過させる要素とリンクは影（box-shadow）も取り除き、面として塗る要素の影は残す。色は [settings.js](../src/shared/settings.js) のプリセットまたは検証した 6 桁の RGB 値を使う。
 
-ポップアップと設定画面の配色は color-scheme: light dark とブラウザ標準のフォーム部品に従う。ページの「ブラウザ色」はダーク時の Canvas、CanvasText、LinkText、VisitedText を使う。OLED の背景は黒、カスタムのリンク初期色は #8ab4f8。廃止した配色の保存値と旧 JSON はブラウザ色に読み替える。
+ポップアップと設定画面の配色は color-scheme: light dark とブラウザ標準のフォーム部品に従う。ページの「ブラウザ」はダーク時の Canvas、CanvasText、LinkText、VisitedText を使う。OLED の背景は黒、カスタムのリンク初期色は #8ab4f8。廃止した配色の保存値と旧 JSON は「ブラウザ」に読み替える。
 
-ページの地を背景色（background）、記事、カード、ナビゲーション、ダイアログやフォーム部品などの面を前景色（surface）で描画する。文字色（text）、リンク色（link）、訪問済みリンク色（visited）は独立して扱い、訪問済みには a:any-link:visited で visited を当てる。適用対象は [dark.css](../src/content/dark.css) のセレクターで定義する。ボタンとポップアウトの名前（class に btn、button、pill、dropdown、menu、popup、popout、popover、tooltip、toast、snackbar、drawer、sheet を含む要素と role="tooltip"）も前景色で塗り、リンクボタンやポップアウトが透過しないようにする。背景を暗くしただけでは面の見えない要素は、この限りではない。ブラウザ色の前景は背景に文字色を 7% 混ぜて作る。OLED は黒の背景に #101010 の前景を重ねる。旧設定と旧 JSON の pure は oled に読み替え、前景色と訪問済みリンク色がない場合はカスタムの初期値を補う。
+ページの地を背景色（background）、記事、カード、ナビゲーション、ダイアログやフォーム部品などの面を前景色（surface）で描画する。文字色（text）、リンク色（link）、訪問済みリンク色（visited）は独立して扱い、訪問済みには a:any-link:visited で visited を当てる。適用対象は [dark.css](../src/content/dark.css) のセレクターで定義する。ボタンとポップアウトの名前（class に btn、button、pill、dropdown、menu、popup、popout、popover、tooltip、toast、snackbar、drawer、sheet を含む要素と role="tooltip"）も前景色で塗り、リンクボタンやポップアウトが透過しないようにする。背景を暗くしただけでは面の見えない要素は、この限りではない。「ブラウザ」の前景は背景に文字色を 7% 混ぜて作る。OLED は黒の背景に #101010 の前景を重ねる。旧設定と旧 JSON の pure は oled に読み替え、前景色と訪問済みリンク色がない場合はカスタムの初期値を補う。
 
 3 種の CSS 見本は外側に背景色、内側に前景色を使い、実ページと共通の文字色・リンク色を表示する。配色の各色の一覧は設定画面にだけ表示し、ポップアップでは配色の選択と CSS 見本だけにする。カスタム選択時は各色の入力欄に切り替え、選択中は CSS 見本を更新し、確定時に設定を保存する。スケジュールの開始と終了は左揃えで 0.8rem の間隔を空ける。
 
