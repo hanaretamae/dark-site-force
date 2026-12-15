@@ -20,7 +20,7 @@ export default [
   },
   {
     files: ['src/content/content.js', 'src/ui/*.js'],
-    languageOptions: { globals: globals('api palettes defaults settings loadSettings siteHost siteEnabled schedule') },
+    languageOptions: { globals: globals('api palettes defaults settings loadSettings siteHost siteEntry siteEnabled entryMatches schedule') },
   },
   {
     files: ['src/ui/index.js', 'src/ui/help.js'],

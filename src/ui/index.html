@@ -13,6 +13,7 @@
 <body>
   <header class="row">
     <h1></h1>
+    <a id="help" href="help.html" target="_blank" data-i18n="helpLink"></a>
     <button id="options" class="popup-only" data-i18n="settingsButton"></button>
   </header>
   <main>
@@ -90,7 +91,6 @@
     <fieldset class="options-only">
       <legend data-i18n="manage"></legend>
       <label><input id="sync" type="checkbox"> <span data-i18n="sync"></span></label>
-      <small data-i18n="syncHint"></small>
       <div class="choices">
         <button id="export" data-i18n="exportSettings"></button>
         <button id="import" data-i18n="importSettings"></button>
@@ -102,7 +102,6 @@
     <div id="error" role="alert" hidden></div>
     <div class="options-only"><span data-i18n="shortcut"></span> <kbd id="shortcut"></kbd> <button id="shortcut-edit" hidden data-i18n="changeShortcut"></button></div>
     <div class="options-only"><small id="shortcut-hint" hidden data-i18n="shortcutHint"></small></div>
-    <div class="options-only"><a id="help" href="help.html" target="_blank" data-i18n="helpLink"></a></div>
   </main>
   <dialog id="conflict" aria-labelledby="question">
     <form method="dialog">

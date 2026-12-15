@@ -146,6 +146,7 @@ async function check(engine) {
       await preview.locator('#start').waitFor();
       assert.equal(await preview.locator('html').getAttribute('lang'), language);
       assert.equal(await preview.locator('#options').innerText(), messages.settingsButton.message);
+      assert.equal(await preview.locator('#help').innerText(), messages.helpLink.message);
       await checkSchedule(preview);
       await checkPreview(preview, 'browser');
       assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), 'VisitedText');
@@ -186,6 +187,7 @@ async function check(engine) {
     assert.equal(await popup.locator('html').getAttribute('lang'), language);
     assert.equal(await popup.locator('#status').innerText(), messages.status_active.message);
     assert.equal(await popup.locator('#options').innerText(), messages.settingsButton.message);
+    assert.equal(await popup.locator('#help').innerText(), messages.helpLink.message);
     assert.equal(await popup.locator('#list-name').innerText(), messages.excludeList.message.replace('$count$', '0'));
     assert.equal(await popup.evaluate(() => globalThis.chrome.runtime.getManifest().description),
       messages.extensionDescription.message);
@@ -296,14 +298,19 @@ async function check(engine) {
       messages.removeSite.message.replace('$host$', 'sample.test'));
     await options.locator('summary').click();
     const entry = options.locator('li input').first();
-    await entry.fill('https://EDITED.test/path');
+    await entry.fill('/^.*\\.test$/');
     await entry.dispatchEvent('change');
-    await options.waitForFunction(() => document.querySelector('li input')?.value === 'edited.test');
-    assert.deepEqual(await options.evaluate(() => globalThis.chrome.storage.local.get('allow')), { allow: ['edited.test'] });
+    await options.waitForFunction(() => document.querySelector('li input')?.value === '/^.*\\.test$/');
+    assert.deepEqual(await options.evaluate(() => globalThis.chrome.storage.local.get('allow')), { allow: ['/^.*\\.test$/'] });
+    await active.waitFor();
     await entry.fill('not a host');
     await entry.dispatchEvent('change');
-    await options.waitForFunction(() => document.querySelector('li input')?.value === 'edited.test');
+    await options.waitForFunction(() => document.querySelector('li input')?.value === '/^.*\\.test$/');
     assert.equal(await options.locator('#error').innerText(), messages.invalidSite.message);
+    await entry.fill('/(/');
+    await entry.dispatchEvent('change');
+    await options.waitForFunction(() => document.querySelector('li input')?.value === '/^.*\\.test$/');
+    assert.equal(await options.locator('#error').innerText(), messages.invalidPattern.message);
     await entry.fill('sample.test');
     await entry.dispatchEvent('change');
     await options.waitForFunction(() => document.querySelector('li input')?.value === 'sample.test');

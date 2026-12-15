@@ -28,7 +28,10 @@ function settings(raw) {
     if (typeof raw[key] === 'boolean') result[key] = raw[key];
   }
   for (const key of ['exclude', 'allow']) {
-    if (Array.isArray(raw[key])) result[key] = raw[key].filter(x => typeof x === 'string');
+    if (Array.isArray(raw[key])) {
+      // Synchronized data may hold anything. Keep whole hosts and valid patterns only.
+      result[key] = raw[key].filter(x => typeof x === 'string' && x !== '' && siteEntry(x) === x);
+    }
   }
   if (raw.mode === 'allow') result.mode = 'allow';
   if (['system', 'schedule'].includes(raw.activation)) result.activation = raw.activation;
@@ -57,8 +60,26 @@ function siteHost(input) {
   }
 }
 
+// A list entry is a whole hostname or a slash-delimited regular expression.
+function siteEntry(input) {
+  const value = input.trim();
+  const pattern = /^\/(.+)\/$/.exec(value);
+  if (pattern) {
+    try { new RegExp(pattern[1]); } catch { return ''; }
+    return value;
+  }
+  return siteHost(value);
+}
+
+function entryMatches(entry, host) {
+  const pattern = /^\/(.+)\/$/.exec(entry);
+  return pattern ? new RegExp(pattern[1]).test(host) : entry === host;
+}
+
 function siteEnabled(config, host) {
-  return config.mode === 'allow' ? config.allow.includes(host) : !config.exclude.includes(host);
+  const hit = (config.mode === 'allow' ? config.allow : config.exclude)
+    .some(entry => entryMatches(entry, host));
+  return config.mode === 'allow' ? hit : !hit;
 }
 
 // Start inclusive, end exclusive. Equal boundaries mean a full day.

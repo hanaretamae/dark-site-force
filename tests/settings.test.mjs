@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const source = readFileSync('src/shared/settings.js', 'utf8');
-const { settings, siteHost, siteEnabled, schedule, palettes } = runInNewContext(
-  source + '\n({ settings, siteHost, siteEnabled, schedule, palettes })', { URL, browser: {} },
+const { settings, siteHost, siteEntry, siteEnabled, schedule, palettes } = runInNewContext(
+  source + '\n({ settings, siteHost, siteEntry, siteEnabled, schedule, palettes })', { URL, browser: {} },
 );
 
 test('browser colors and OLED are separate presets', () => {
@@ -86,6 +86,17 @@ test('lists are independent and match whole hosts', () => {
   assert.equal(siteEnabled(config, 'a.test'), true);
   assert.equal(siteEnabled(config, 'sub.a.test'), false);
   assert.equal(siteEnabled(settings({ mode: 'allow' }), 'a.test'), false);
+});
+
+test('list entries match hosts exactly or by regular expression', () => {
+  const config = settings({ exclude: ['a.test', '/^www\\./'] });
+  assert.equal(siteEnabled(config, 'a.test'), false);
+  assert.equal(siteEnabled(config, 'www.b.test'), false);
+  assert.equal(siteEnabled(config, 'b.test'), true);
+  assert.equal(siteEntry('https://Example.COM/path'), 'example.com');
+  assert.equal(siteEntry('/^www\\..*$/'), '/^www\\..*$/');
+  assert.equal(siteEntry('/(/'), '');
+  assert.deepEqual(settings({ exclude: ['Foo.Bar', '/(/', 'ok.test'] }).exclude, ['ok.test']);
 });
 
 test('malformed synchronized data cannot inject colors or invalid times', () => {

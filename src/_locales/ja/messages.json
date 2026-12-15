@@ -165,8 +165,8 @@
   "sync": {
     "message": "ブラウザで設定を同期する"
   },
-  "syncHint": {
-    "message": "配色や動作設定、登録したサイトを同じブラウザの端末間で共有します。"
+  "invalidPattern": {
+    "message": "正規表現が正しくありません。"
   },
   "exportSettings": {
     "message": "エクスポート"
@@ -271,7 +271,7 @@
     "message": "対象になるサイト"
   },
   "helpSitesText": {
-    "message": "サイトはホスト名の完全一致で判断します。正規表現やワイルドカードは使えません。入力は小文字に正規化し、URL を貼り付けるとホスト名だけを取り出します。example.com と www.example.com は別々に扱います。"
+    "message": "サイトはホスト名の完全一致で判断します。項目を / で囲むと正規表現として扱います。例: /^www\\..*\\.example$/。それ以外の入力は小文字に正規化し、URL を貼り付けるとホスト名だけを取り出します。example.com と www.example.com は別々に扱います。"
   },
   "helpPalette": {
     "message": "配色"

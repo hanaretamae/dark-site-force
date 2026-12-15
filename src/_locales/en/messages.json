@@ -165,8 +165,8 @@
   "sync": {
     "message": "Sync settings through the browser"
   },
-  "syncHint": {
-    "message": "Share colors, preferences, and site lists across devices using the same browser."
+  "invalidPattern": {
+    "message": "The regular expression is not valid."
   },
   "exportSettings": {
     "message": "Export"
@@ -271,7 +271,7 @@
     "message": "Which sites are affected"
   },
   "helpSitesText": {
-    "message": "Sites match by exact hostname. Regular expressions and wildcards are not supported. Entries are normalized to lowercase, and pasting a URL keeps only the hostname. example.com and www.example.com are separate entries."
+    "message": "Sites match by exact hostname. Entries wrapped in / slashes work as regular expressions, for example /^www\\..*\\.example$/. Other entries are normalized to lowercase, and pasting a URL keeps only the hostname. example.com and www.example.com are separate entries."
   },
   "helpPalette": {
     "message": "Colors"

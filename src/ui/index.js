@@ -78,9 +78,9 @@ function updateList(site, add) {
 }
 
 function renameSite(before, value) {
-  const site = siteHost(value);
+  const site = siteEntry(value);
   if (!site) {
-    showError(message('invalidSite'));
+    showError(message(/^\/.*\/$/.test(value.trim()) ? 'invalidPattern' : 'invalidSite'));
     render();
   } else if (site !== before && config[config.mode].includes(site)) {
     showError(message('duplicateSite'));
@@ -176,7 +176,7 @@ function importConfig(json) {
     } else if (JSON.stringify(value) !== JSON.stringify(data[key])) throw new Error();
   }
   for (const list of [clean.exclude, clean.allow]) {
-    if (list.some(site => !site || site !== siteHost(site)) || list.length !== new Set(list).size) {
+    if (list.some(site => !site || site !== siteEntry(site)) || list.length !== new Set(list).size) {
       throw new Error();
     }
   }
@@ -297,8 +297,9 @@ async function init() {
   toggle.onclick = () => updateList(host, !config[config.mode].includes(host));
   byId('add-site').onsubmit = event => {
     event.preventDefault();
-    const site = siteHost(input('domain').value);
-    if (!site) return showError(message('invalidSite'));
+    const value = input('domain').value;
+    const site = siteEntry(value);
+    if (!site) return showError(message(/^\/.*\/$/.test(value.trim()) ? 'invalidPattern' : 'invalidSite'));
     input('domain').value = '';
     updateList(site, true);
   };
