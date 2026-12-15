@@ -1,0 +1,246 @@
+{
+  "languageCode": {
+    "message": "en",
+    "description": "Language tag of this translation for the HTML lang attribute."
+  },
+  "extensionName": {
+    "message": "Dark Site Force"
+  },
+  "extensionDescription": {
+    "message": "Lightweight dark mode for bright pages. Keep existing dark themes, choose colors, and control which sites to change."
+  },
+  "openSettings": {
+    "message": "Open Dark Site Force settings"
+  },
+  "settingsTitle": {
+    "message": "Dark Site Force settings"
+  },
+  "settingsButton": {
+    "message": "Settings"
+  },
+  "currentSite": {
+    "message": "Current site"
+  },
+  "status_loading": {
+    "message": "Checking…"
+  },
+  "status_disabled": {
+    "message": "Extension is off"
+  },
+  "status_system": {
+    "message": "Paused in light mode"
+  },
+  "status_schedule": {
+    "message": "Outside scheduled hours"
+  },
+  "status_excluded": {
+    "message": "Not applied to this site"
+  },
+  "status_forced": {
+    "message": "Using forced colors"
+  },
+  "status_native": {
+    "message": "Using the site’s dark theme"
+  },
+  "status_active": {
+    "message": "Dark mode applied"
+  },
+  "status_error": {
+    "message": "Could not load settings"
+  },
+  "status_unavailable": {
+    "message": "This page is restricted or needs a reload."
+  },
+  "excludeSite": {
+    "message": "Exclude"
+  },
+  "allowSite": {
+    "message": "Allow"
+  },
+  "behavior": {
+    "message": "Activation"
+  },
+  "enabled": {
+    "message": "Enabled"
+  },
+  "activationMode": {
+    "message": "Activation mode"
+  },
+  "always": {
+    "message": "Always on"
+  },
+  "system": {
+    "message": "Follow system"
+  },
+  "schedule": {
+    "message": "Schedule"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "end": {
+    "message": "End"
+  },
+  "scheduleNote": {
+    "message": "Times are local. Use the same start and end time for all-day activation."
+  },
+  "detect": {
+    "message": "Skip pages that are already dark"
+  },
+  "palette": {
+    "message": "Colors"
+  },
+  "browserColors": {
+    "message": "Browser"
+  },
+  "oled": {
+    "message": "OLED"
+  },
+  "custom": {
+    "message": "Custom"
+  },
+  "sampleLink": {
+    "message": "Link"
+  },
+  "background": {
+    "message": "Background"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "sites": {
+    "message": "Sites"
+  },
+  "excludeMode": {
+    "message": "All except excluded"
+  },
+  "allowMode": {
+    "message": "Allowed only"
+  },
+  "excludeList": {
+    "message": "Excluded sites ($count$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "allowList": {
+    "message": "Allowed sites ($count$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "siteInput": {
+    "message": "Hostname or URL"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "hostHint": {
+    "message": "Only exact hostnames match."
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removeSite": {
+    "message": "Remove $host$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manage": {
+    "message": "Manage settings"
+  },
+  "sync": {
+    "message": "Sync settings through the browser"
+  },
+  "syncHint": {
+    "message": "Share colors, preferences, and site lists across devices using the same browser."
+  },
+  "exportSettings": {
+    "message": "Export"
+  },
+  "importSettings": {
+    "message": "Import"
+  },
+  "reset": {
+    "message": "Restore defaults"
+  },
+  "shortcut": {
+    "message": "Settings shortcut"
+  },
+  "unassigned": {
+    "message": "Not assigned"
+  },
+  "conflictQuestion": {
+    "message": "Settings on this device differ from your synced settings. Which do you want to keep?"
+  },
+  "conflictWarning": {
+    "message": "Your choice replaces the other settings and both site lists."
+  },
+  "useSynced": {
+    "message": "Synced settings"
+  },
+  "useLocal": {
+    "message": "This device"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "resetConfirm": {
+    "message": "Clear both site lists and restore the default settings?"
+  },
+  "resetSyncConfirm": {
+    "message": "Clear both site lists and restore defaults on all synced devices? This will also turn off sync on this device."
+  },
+  "resetSuccess": {
+    "message": "Default settings restored."
+  },
+  "resetSyncError": {
+    "message": "Settings were reset, but sync could not be turned off."
+  },
+  "importConfirm": {
+    "message": "Replace the current settings and site lists with the contents of this file?"
+  },
+  "importSyncConfirm": {
+    "message": "Replace settings and site lists on all synced devices with the contents of this file?"
+  },
+  "importSuccess": {
+    "message": "Settings imported."
+  },
+  "importError": {
+    "message": "Choose a valid Dark Site Force JSON file no larger than 128 KB."
+  },
+  "saveError": {
+    "message": "Could not save settings. Check your site lists and available storage."
+  },
+  "loadError": {
+    "message": "Could not load settings."
+  },
+  "syncError": {
+    "message": "Could not change sync preferences. Check browser settings and sync storage limits."
+  },
+  "duplicateSite": {
+    "message": "This site is already on the list."
+  },
+  "invalidSite": {
+    "message": "Enter a hostname or an HTTP or HTTPS URL."
+  },
+  "surface": {
+    "message": "Surface"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "surfaceHint": {
+    "message": "Surface color applies to articles, cards, and dialogs."
+  }
+}

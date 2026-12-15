@@ -1,0 +1,254 @@
+const byId = id => document.getElementById(id);
+const optionsPage = location.search !== '?popup';
+document.documentElement.classList.toggle('options', optionsPage);
+const activation = /** @type {HTMLSelectElement} */ (byId('activation'));
+const input = id => /** @type {HTMLInputElement} */ (byId(id));
+const choices = /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('input[type=radio]'));
+const customSample = document.querySelector('[name=palette][value=custom] ~ .sample');
+const toggle = /** @type {HTMLButtonElement} */ (byId('toggle'));
+let config;
+let storageArea;
+let host = '';
+let tabId;
+let revision = 0;
+
+function showError(message = '') {
+  byId('error').textContent = message;
+  byId('error').hidden = !message;
+}
+
+async function save(patch) {
+  showError();
+  byId('notice').textContent = '';
+  try {
+    await api.storage[storageArea].set(patch);
+    return true;
+  } catch {
+    showError(message('saveError'));
+    render();
+    return false;
+  }
+}
+
+async function chooseSettings() {
+  const dialog = /** @type {HTMLDialogElement} */ (byId('conflict'));
+  dialog.returnValue = 'cancel';
+  dialog.showModal();
+  return new Promise(resolve => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue), { once: true });
+  });
+}
+
+async function changeSync() {
+  const checkbox = input('sync');
+  checkbox.disabled = true;
+  showError();
+  byId('notice').textContent = '';
+  try {
+    if (checkbox.checked) {
+      const saved = await api.storage.sync.get(null);
+      const exists = Object.keys(defaults).some(key => Object.hasOwn(saved, key));
+      const same = JSON.stringify(config) === JSON.stringify(settings(saved));
+      const source = !exists ? 'local' : same ? 'sync' : await chooseSettings();
+      if (source === 'cancel') return;
+      if (source === 'local') await api.storage.sync.set(config);
+      await api.storage.local.set({ syncEnabled: true });
+    } else {
+      // Save a complete snapshot and switch to it in one local write.
+      const latest = settings(await api.storage.sync.get(null));
+      await api.storage.local.set({ ...latest, syncEnabled: false });
+    }
+    await refresh();
+  } catch {
+    showError(message('syncError'));
+  } finally {
+    checkbox.checked = storageArea === 'sync';
+    checkbox.disabled = false;
+  }
+}
+
+function updateList(site, add) {
+  const key = config.mode;
+  const list = config[key];
+  if (add && list.includes(site)) {
+    showError(message('duplicateSite'));
+    return;
+  }
+  save({ [key]: add ? [site, ...list] : list.filter(entry => entry !== site) });
+}
+
+function setColors(element, colors) {
+  for (const [key, value] of Object.entries(colors)) element.style.setProperty('--' + key, value);
+}
+
+function render() {
+  input('enabled').checked = config.enabled;
+  activation.value = config.activation;
+  activation.disabled = !config.enabled;
+  input('sync').checked = storageArea === 'sync';
+  byId('schedule').hidden = config.activation !== 'schedule';
+  byId('schedule-note').hidden = !optionsPage || config.activation !== 'schedule';
+  for (const key of ['start', 'end']) input(key).value = config[key];
+  input('detect').checked = config.detect;
+  byId('custom').hidden = config.palette !== 'custom';
+  byId('swatches').hidden = config.palette === 'custom';
+  if (config.palette !== 'custom') setColors(byId('swatches'), palettes[config.palette]);
+  setColors(customSample, config.custom);
+  for (const [key, color] of Object.entries(config.custom)) input(key).value = color;
+  for (const choice of choices) choice.checked = config[choice.name] === choice.value;
+  const list = config[config.mode];
+  byId('list-name').textContent = message(config.mode === 'allow' ? 'allowList' : 'excludeList', String(list.length));
+  const ul = document.querySelector('ul');
+  ul.replaceChildren();
+  for (const site of list) {
+    const li = document.createElement('li');
+    const remove = document.createElement('button');
+    remove.textContent = message('remove');
+    remove.setAttribute('aria-label', message('removeSite', site));
+    remove.onclick = () => updateList(site, false);
+    li.append(site, remove);
+    ul.append(li);
+  }
+  byId('host').textContent = host || message('currentSite');
+  byId('host').title = host;
+  toggle.hidden = !host;
+  toggle.disabled = !host;
+  toggle.textContent = siteEnabled(config, host) ? message('excludeSite') : message('allowSite');
+}
+
+async function refresh() {
+  const current = ++revision;
+  const saved = await loadSettings();
+  let page;
+  try {
+    if (!optionsPage) page = await api.tabs.sendMessage(tabId, 'status');
+  } catch {
+    // Restricted browser pages do not have a content script.
+  }
+  if (current !== revision) return;
+  config = saved.config;
+  storageArea = saved.area;
+  host = page?.host || '';
+  const state = page?.state || 'unavailable';
+  byId('status').dataset.state = state;
+  byId('status').textContent = message('status_' + state);
+  render();
+  if (state === 'loading' && current < 5) setTimeout(refresh, 100);
+}
+
+function importConfig(json) {
+  const parsed = JSON.parse(json);
+  if (parsed?.format !== 'dark-site-force/1' || !parsed.settings) throw new Error();
+  const data = parsed.settings;
+  // Retired presets in v1.0 backups fall back to browser colors.
+  if (data.palette === 'night' || data.palette === 'coffee') data.palette = 'browser';
+  if (data.palette === 'pure') data.palette = 'oled';
+  if (data.custom && typeof data.custom === 'object' && !Object.hasOwn(data.custom, 'surface')) {
+    data.custom.surface = defaults.custom.surface;
+  }
+  const clean = settings(data);
+  for (const [key, value] of Object.entries(clean)) {
+    if (key === 'custom') {
+      for (const name of Object.keys(value)) {
+        if (value[name] !== data.custom?.[name]) throw new Error();
+      }
+    } else if (JSON.stringify(value) !== JSON.stringify(data[key])) throw new Error();
+  }
+  for (const list of [clean.exclude, clean.allow]) {
+    if (list.some(site => !site || site !== siteHost(site)) || list.length !== new Set(list).size) {
+      throw new Error();
+    }
+  }
+  return clean;
+}
+
+function manageSettings() {
+  input('sync').onchange = changeSync;
+  api.commands.getAll().then(commands => {
+    byId('shortcut').textContent = commands.find(c => c.name === 'settings')?.shortcut || message('unassigned');
+  });
+  byId('reset').onclick = async () => {
+    const synced = storageArea === 'sync';
+    if (!confirm(synced ? message('resetSyncConfirm') : message('resetConfirm'))) return;
+    if (!await save(defaults)) return;
+    if (synced) {
+      try {
+        await api.storage.local.set({ ...defaults, syncEnabled: false });
+      } catch {
+        showError(message('resetSyncError'));
+        return;
+      }
+    }
+    byId('notice').textContent = message('resetSuccess');
+  };
+  byId('export').onclick = () => {
+    const json = JSON.stringify({ format: 'dark-site-force/1', settings: config }, null, 2);
+    const link = document.createElement('a');
+    link.download = 'dark-site-force.json';
+    link.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  };
+  const fileInput = input('file');
+  byId('import').onclick = () => fileInput.click();
+  fileInput.onchange = async () => {
+    const file = fileInput.files[0];
+    fileInput.value = '';
+    if (!file) return;
+    byId('notice').textContent = '';
+    try {
+      if (file.size > 128 * 1024) throw new Error();
+      const clean = importConfig(await file.text());
+      if (!confirm(storageArea === 'sync' ? message('importSyncConfirm') : message('importConfirm'))) return;
+      if (await save(clean)) byId('notice').textContent = message('importSuccess');
+    } catch {
+      showError(message('importError'));
+    }
+  };
+}
+
+async function init() {
+  localize(optionsPage);
+  for (const [key, colors] of Object.entries(palettes)) {
+    setColors(document.querySelector(`[name=palette][value=${key}] ~ .sample`), colors);
+  }
+  if (!optionsPage) {
+    const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+    tabId = tab?.id;
+  }
+  api.storage.onChanged.addListener((changes, area) => {
+    if (!storageArea || area === storageArea || (area === 'local' && changes.syncEnabled)) {
+      refresh().catch(() => showError(message('loadError')));
+    }
+  });
+  await refresh();
+  if (optionsPage) manageSettings();
+  byId('options').onclick = () => api.runtime.openOptionsPage();
+  activation.onchange = () => save({ activation: activation.value });
+  for (const key of ['start', 'end']) {
+    input(key).onchange = () => {
+      if (input(key).validity.valid) save({ [key]: input(key).value });
+      else input(key).value = config[key];
+    };
+  }
+  for (const key of ['enabled', 'detect']) {
+    input(key).onchange = () => save({ [key]: input(key).checked });
+  }
+  for (const choice of choices) {
+    choice.onchange = () => save({ [choice.name]: choice.value });
+  }
+  for (const key of Object.keys(defaults.custom)) {
+    input(key).oninput = () => setColors(customSample, { [key]: input(key).value });
+    input(key).onchange = () => save({ custom: { ...config.custom, [key]: input(key).value } });
+  }
+  toggle.onclick = () => updateList(host, !config[config.mode].includes(host));
+  byId('add-site').onsubmit = event => {
+    event.preventDefault();
+    const site = siteHost(input('domain').value);
+    if (!site) return showError(message('invalidSite'));
+    input('domain').value = '';
+    updateList(site, true);
+  };
+}
+
+init().catch(() => showError(message('loadError')));

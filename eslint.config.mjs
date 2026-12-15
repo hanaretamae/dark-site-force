@@ -1,0 +1,33 @@
+import js from '@eslint/js';
+
+function globals(names) {
+  return Object.fromEntries(names.split(' ').map(name => [name, 'readonly']));
+}
+
+export default [
+  { ignores: ['dist/**'] },
+  js.configs.recommended,
+  {
+    files: ['src/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: globals('chrome HTMLHtmlElement document window getComputedStyle location innerWidth innerHeight matchMedia setTimeout clearTimeout MutationObserver URL Blob confirm'),
+    },
+  },
+  {
+    files: ['src/shared/settings.js', 'src/ui/i18n.js'],
+    rules: { 'no-unused-vars': ['error', { vars: 'local' }] },
+  },
+  {
+    files: ['src/content/content.js', 'src/ui/*.js'],
+    languageOptions: { globals: globals('api palettes defaults settings loadSettings siteHost siteEnabled schedule') },
+  },
+  {
+    files: ['src/ui/index.js'],
+    languageOptions: { globals: globals('message localize') },
+  },
+  {
+    files: ['**/*.mjs'],
+    languageOptions: { globals: globals('console process Buffer Event URL document getComputedStyle') },
+  },
+];

@@ -1,0 +1,41 @@
+/* The marker gates every rule. No page-wide filter or media inversion. */
+html[data-dark-site-force] {
+  color-scheme: dark !important;
+  --dsf-line: color-mix(in srgb, var(--dsf-text) 25%, var(--dsf-background));
+}
+
+html[data-dark-site-force],
+html[data-dark-site-force] body {
+  background-color: var(--dsf-background) !important;
+  color: var(--dsf-text) !important;
+}
+
+html[data-dark-site-force] :is(main, section, div,
+  form, fieldset, label, legend, h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd,
+  table, thead, tbody, tr, td, th, blockquote, pre, code, summary, details, figure,
+  figcaption, small, strong, em, b, time, span, font, hr) {
+  color: inherit !important;
+  background-color: transparent !important;
+  border-color: var(--dsf-line) !important;
+}
+
+html[data-dark-site-force] :is(a:any-link, [role="link"]) {
+  color: var(--dsf-link) !important;
+  background-color: transparent !important;
+}
+
+/* Keep the canvas visible between distinct content surfaces. */
+html[data-dark-site-force] :is(article, [role="article"], aside, header, footer, nav,
+  .card, .panel, .modal-content, [role="alertdialog"], [aria-modal="true"],
+  button, select, textarea, option,
+  input:not([type="color"], [type="image"], [type="range"], [type="checkbox"], [type="radio"]),
+  dialog, [popover], [role="dialog"], [role="menu"], [role="button"], [role="listbox"],
+  pre, code, th, mark, kbd) {
+  background-color: var(--dsf-surface) !important;
+  color: var(--dsf-text) !important;
+  border-color: var(--dsf-line) !important;
+}
+
+html[data-dark-site-force] :is(button, [role="button"], input[type="submit"]):hover {
+  background-color: var(--dsf-line) !important;
+}

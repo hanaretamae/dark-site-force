@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title></title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/settings.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header class="row">
+    <h1></h1>
+    <button id="options" class="popup-only" data-i18n="settingsButton"></button>
+  </header>
+  <main>
+    <section class="row popup-only">
+      <div>
+        <strong id="host" data-i18n="currentSite"></strong>
+        <small id="status" role="status" data-i18n="status_loading"></small>
+      </div>
+      <button id="toggle" disabled data-i18n="excludeSite"></button>
+    </section>
+    <fieldset>
+      <legend data-i18n="behavior"></legend>
+      <div class="row">
+        <label><input id="enabled" type="checkbox"> <span data-i18n="enabled"></span></label>
+        <select id="activation" data-i18n-label="activationMode">
+          <option value="always" data-i18n="always"></option>
+          <option value="system" data-i18n="system"></option>
+          <option value="schedule" data-i18n="schedule"></option>
+        </select>
+      </div>
+      <div id="schedule" class="row" hidden>
+        <label><span data-i18n="start"></span> <input id="start" type="time" required></label>
+        <label><span data-i18n="end"></span> <input id="end" type="time" required></label>
+      </div>
+      <small id="schedule-note" hidden data-i18n="scheduleNote"></small>
+      <label><input id="detect" type="checkbox"> <span data-i18n="detect"></span></label>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="palette"></legend>
+      <div class="palettes">
+        <label>
+          <input type="radio" name="palette" value="browser"> <span data-i18n="browserColors"></span>
+          <span class="sample" aria-hidden="true"><span>Aa <u data-i18n="sampleLink"></u></span></span>
+        </label>
+        <label>
+          <input type="radio" name="palette" value="oled"> <span data-i18n="oled"></span>
+          <span class="sample" aria-hidden="true"><span>Aa <u data-i18n="sampleLink"></u></span></span>
+        </label>
+        <label>
+          <input type="radio" name="palette" value="custom"> <span data-i18n="custom"></span>
+          <span class="sample" aria-hidden="true"><span>Aa <u data-i18n="sampleLink"></u></span></span>
+        </label>
+      </div>
+      <div id="swatches" class="colors">
+        <span><span data-i18n="background"></span><i class="background"></i></span>
+        <span><span data-i18n="surface"></span><i class="surface"></i></span>
+        <span><span data-i18n="text"></span><i class="text"></i></span>
+        <span><span data-i18n="link"></span><i class="link"></i></span>
+      </div>
+      <div id="custom" class="colors" hidden>
+        <label><span data-i18n="background"></span><input type="color" id="background"></label>
+        <label><span data-i18n="surface"></span><input type="color" id="surface"></label>
+        <label><span data-i18n="text"></span><input type="color" id="text"></label>
+        <label><span data-i18n="link"></span><input type="color" id="link"></label>
+      </div>
+      <small data-i18n="surfaceHint"></small>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="sites"></legend>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="exclude"> <span data-i18n="excludeMode"></span></label>
+        <label><input type="radio" name="mode" value="allow"> <span data-i18n="allowMode"></span></label>
+      </div>
+      <details>
+        <summary id="list-name"></summary>
+        <form class="row" id="add-site">
+          <input id="domain" type="text" placeholder="example.com" data-i18n-label="siteInput" autocomplete="off" required>
+          <button data-i18n="add"></button>
+        </form>
+        <small data-i18n="hostHint"></small>
+        <ul></ul>
+      </details>
+    </fieldset>
+    <fieldset class="options-only">
+      <legend data-i18n="manage"></legend>
+      <label><input id="sync" type="checkbox"> <span data-i18n="sync"></span></label>
+      <small data-i18n="syncHint"></small>
+      <div class="choices">
+        <button id="export" data-i18n="exportSettings"></button>
+        <button id="import" data-i18n="importSettings"></button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+        <button id="reset" data-i18n="reset"></button>
+      </div>
+      <p id="notice" role="status"></p>
+    </fieldset>
+    <div id="error" role="alert" hidden></div>
+    <div class="options-only"><span data-i18n="shortcut"></span> <kbd id="shortcut"></kbd></div>
+  </main>
+  <dialog id="conflict" aria-labelledby="question">
+    <form method="dialog">
+      <p id="question" data-i18n="conflictQuestion"></p>
+      <p data-i18n="conflictWarning"></p>
+      <div class="choices">
+        <button value="sync" data-i18n="useSynced"></button>
+        <button value="local" data-i18n="useLocal"></button>
+        <button value="cancel" autofocus data-i18n="cancel"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

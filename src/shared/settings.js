@@ -1,0 +1,74 @@
+// Shared by the popup and the isolated content script.
+const api = globalThis.browser ?? chrome;
+const palettes = {
+  browser: {
+    background: 'Canvas', surface: 'color-mix(in srgb, CanvasText 7%, Canvas)',
+    text: 'CanvasText', link: 'LinkText',
+  },
+  oled: { background: '#000000', surface: '#101010', text: '#e8e8e8', link: '#94c4ff' },
+};
+const defaults = {
+  enabled: true, detect: true, mode: 'exclude', exclude: [], allow: [],
+  activation: 'always', start: '18:00', end: '07:00',
+  palette: 'browser',
+  custom: { background: '#191c20', surface: '#2b3038', text: '#e1e5ed', link: '#8ab4f8' },
+};
+
+// The choice of storage is private to this installation, including after an import.
+async function loadSettings() {
+  const local = await api.storage.local.get(null);
+  const area = local.syncEnabled === true ? 'sync' : 'local';
+  const config = settings(area === 'sync' ? await api.storage.sync.get(null) : local);
+  return { area, config };
+}
+
+function settings(raw) {
+  const result = { ...defaults, custom: { ...defaults.custom } };
+  for (const key of ['enabled', 'detect']) {
+    if (typeof raw[key] === 'boolean') result[key] = raw[key];
+  }
+  for (const key of ['exclude', 'allow']) {
+    if (Array.isArray(raw[key])) result[key] = raw[key].filter(x => typeof x === 'string');
+  }
+  if (raw.mode === 'allow') result.mode = 'allow';
+  if (['system', 'schedule'].includes(raw.activation)) result.activation = raw.activation;
+  for (const key of ['start', 'end']) {
+    if (typeof raw[key] === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(raw[key])) result[key] = raw[key];
+  }
+  if (typeof raw.palette === 'string' && (raw.palette === 'custom' || Object.hasOwn(palettes, raw.palette))) {
+    result.palette = raw.palette;
+  }
+  if (raw.palette === 'pure') result.palette = 'oled';
+  for (const key of Object.keys(defaults.custom)) {
+    const value = raw.custom?.[key];
+    if (typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value)) result.custom[key] = value;
+  }
+  return result;
+}
+
+function siteHost(input) {
+  const value = input.trim();
+  if (!value || /[\s@*\\]/.test(value)) return '';
+  try {
+    const url = new URL(/^[a-z]+:\/\//i.test(value) ? value : 'https://' + value);
+    return /^https?:$/.test(url.protocol) ? url.hostname.replace(/\.$/, '') : '';
+  } catch {
+    return '';
+  }
+}
+
+function siteEnabled(config, host) {
+  return config.mode === 'allow' ? config.allow.includes(host) : !config.exclude.includes(host);
+}
+
+// Start inclusive, end exclusive. Equal boundaries mean a full day.
+function schedule(config, now) {
+  const { start, end } = config;
+  const time = now.toTimeString().slice(0, 5);
+  const active = start < end ? time >= start && time < end : time >= start || time < end;
+  const boundary = new Date(now);
+  const [hours, minutes] = (active ? end : start).split(':').map(Number);
+  boundary.setHours(hours, minutes, 0, 0);
+  if (boundary <= now) boundary.setDate(boundary.getDate() + 1);
+  return { active, delay: boundary.getTime() - now.getTime() };
+}

@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  color: CanvasText;
+  background: Canvas;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+body { width: 336px; margin: 0; padding: 14px; font: inherit; }
+.options body { width: min(38rem, 92%); margin: 2rem auto; padding: 0; }
+.options .popup-only, :root:not(.options) .options-only, #notice:empty { display: none; }
+[hidden] { display: none !important; }
+h1 { margin: 0; font-size: 1.2rem; }
+.options h1 { font-size: 1.5rem; }
+main, fieldset { display: grid; gap: .8rem; }
+main { margin-top: 1rem; }
+fieldset { margin: 0; padding: .8rem 1rem 1rem; min-width: 0; }
+legend { font-weight: bold; }
+button, input, select { font: inherit; }
+input { vertical-align: middle; }
+[type=checkbox], [type=radio] { margin: 0; }
+[type=color] { width: 2.7rem; }
+.row, .choices, li { display: flex; gap: .6rem; align-items: center; }
+.row, li { justify-content: space-between; }
+#schedule { justify-content: flex-start; gap: .8rem; flex-wrap: wrap; }
+.choices { flex-wrap: wrap; column-gap: 1rem; }
+.palettes, .colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.palettes label { cursor: pointer; }
+.sample {
+  display: block;
+  margin-top: .4rem;
+  padding: .55rem;
+  font-size: 1.2rem;
+  color-scheme: dark;
+  color: var(--text);
+  background-color: var(--background);
+  border: 1px solid GrayText;
+}
+.sample > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .45rem 0;
+  background-color: var(--surface);
+}
+.sample u { color: var(--link); font-size: .9rem; }
+.colors { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.colors > * { display: grid; justify-items: start; gap: .25rem; font-size: .87rem; }
+.colors i { color-scheme: dark; width: 2.5rem; height: 1rem; border: 1px solid GrayText; }
+.background { background-color: var(--background); }
+.surface { background-color: var(--surface); }
+.text { background-color: var(--text); }
+.link { background-color: var(--link); }
+button, label { flex-shrink: 0; }
+small { display: block; }
+summary { cursor: pointer; }
+#host, li { overflow-wrap: anywhere; }
+#domain { flex: 1; min-width: 0; }
+details form { margin: .8rem 0 .4rem; }
+ul { list-style: none; padding: 0; margin: 0; max-height: 12rem; overflow-y: auto; }
+li { margin-top: .5rem; }
+dialog { max-width: min(32rem, 80%); }
+#error { font-weight: bold; }

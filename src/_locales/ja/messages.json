@@ -1,0 +1,246 @@
+{
+  "languageCode": {
+    "message": "ja",
+    "description": "Language tag of this translation for the HTML lang attribute."
+  },
+  "extensionName": {
+    "message": "Dark Site Force"
+  },
+  "extensionDescription": {
+    "message": "明るいページを軽量な CSS でダーク配色に変更します。自動判定、サイト別の対象設定、配色のカスタマイズに対応。"
+  },
+  "openSettings": {
+    "message": "Dark Site Force の設定を開く"
+  },
+  "settingsTitle": {
+    "message": "Dark Site Force の設定"
+  },
+  "settingsButton": {
+    "message": "設定"
+  },
+  "currentSite": {
+    "message": "現在のサイト"
+  },
+  "status_loading": {
+    "message": "確認中…"
+  },
+  "status_disabled": {
+    "message": "拡張機能はオフです"
+  },
+  "status_system": {
+    "message": "システムがライトのため停止中"
+  },
+  "status_schedule": {
+    "message": "スケジュール時間外"
+  },
+  "status_excluded": {
+    "message": "適用対象外"
+  },
+  "status_forced": {
+    "message": "強制カラーモードを優先"
+  },
+  "status_native": {
+    "message": "サイトのダーク配色を使用中"
+  },
+  "status_active": {
+    "message": "ダーク配色を適用中"
+  },
+  "status_error": {
+    "message": "設定を取得できません"
+  },
+  "status_unavailable": {
+    "message": "対象外のページ、または再読み込みが必要です"
+  },
+  "excludeSite": {
+    "message": "除外"
+  },
+  "allowSite": {
+    "message": "許可"
+  },
+  "behavior": {
+    "message": "動作"
+  },
+  "enabled": {
+    "message": "有効にする"
+  },
+  "activationMode": {
+    "message": "動作モード"
+  },
+  "always": {
+    "message": "常に有効"
+  },
+  "system": {
+    "message": "システムに連動"
+  },
+  "schedule": {
+    "message": "スケジュール"
+  },
+  "start": {
+    "message": "開始"
+  },
+  "end": {
+    "message": "終了"
+  },
+  "scheduleNote": {
+    "message": "現地時刻で指定します。開始と終了が同じ場合は終日有効です。"
+  },
+  "detect": {
+    "message": "すでに暗いページは変更しない"
+  },
+  "palette": {
+    "message": "配色"
+  },
+  "browserColors": {
+    "message": "ブラウザ色"
+  },
+  "oled": {
+    "message": "OLED"
+  },
+  "custom": {
+    "message": "カスタム"
+  },
+  "sampleLink": {
+    "message": "リンク"
+  },
+  "background": {
+    "message": "背景色"
+  },
+  "link": {
+    "message": "リンク色"
+  },
+  "sites": {
+    "message": "適用するサイト"
+  },
+  "excludeMode": {
+    "message": "除外リスト以外"
+  },
+  "allowMode": {
+    "message": "許可リストのみ"
+  },
+  "excludeList": {
+    "message": "除外リスト（$count$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "allowList": {
+    "message": "許可リスト（$count$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "siteInput": {
+    "message": "ホスト名または URL"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "hostHint": {
+    "message": "ホスト名が完全に一致するサイトに適用します。"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "removeSite": {
+    "message": "$host$ を削除",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manage": {
+    "message": "設定の管理"
+  },
+  "sync": {
+    "message": "ブラウザで設定を同期する"
+  },
+  "syncHint": {
+    "message": "配色や動作設定、登録したサイトを同じブラウザの端末間で共有します。"
+  },
+  "exportSettings": {
+    "message": "エクスポート"
+  },
+  "importSettings": {
+    "message": "インポート"
+  },
+  "reset": {
+    "message": "初期設定に戻す"
+  },
+  "shortcut": {
+    "message": "設定を開くショートカット"
+  },
+  "unassigned": {
+    "message": "未割り当て"
+  },
+  "conflictQuestion": {
+    "message": "この端末と同期先に異なる設定があります。どちらを使いますか？"
+  },
+  "conflictWarning": {
+    "message": "選んだ設定で、もう一方の設定とサイトリストを上書きします。"
+  },
+  "useSynced": {
+    "message": "同期先の設定"
+  },
+  "useLocal": {
+    "message": "この端末の設定"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "resetConfirm": {
+    "message": "両方のサイトリストを消去し、設定を初期値に戻しますか？"
+  },
+  "resetSyncConfirm": {
+    "message": "両方のサイトリストを消去し、同期先も含めて設定を初期値に戻しますか？ この端末の同期もオフになります。"
+  },
+  "resetSuccess": {
+    "message": "初期設定に戻しました。"
+  },
+  "resetSyncError": {
+    "message": "設定は初期化されましたが、同期をオフにできませんでした。"
+  },
+  "importConfirm": {
+    "message": "現在の設定とサイトリストをこのファイルの内容で上書きしますか？"
+  },
+  "importSyncConfirm": {
+    "message": "同期先も含めて、設定とサイトリストをこのファイルの内容で上書きしますか？"
+  },
+  "importSuccess": {
+    "message": "設定を読み込みました。"
+  },
+  "importError": {
+    "message": "ファイルを確認してください。対応形式は Dark Site Force の JSON（128 KB 以下）です。"
+  },
+  "saveError": {
+    "message": "保存できませんでした。リストの件数や保存容量を確認してください。"
+  },
+  "loadError": {
+    "message": "設定を読み込めませんでした。"
+  },
+  "syncError": {
+    "message": "同期を切り替えられませんでした。ブラウザの設定と同期容量を確認してください。"
+  },
+  "duplicateSite": {
+    "message": "登録済みのサイトです。"
+  },
+  "invalidSite": {
+    "message": "ホスト名または HTTP / HTTPS の URL を入力してください。"
+  },
+  "surface": {
+    "message": "前景色"
+  },
+  "text": {
+    "message": "文字色"
+  },
+  "surfaceHint": {
+    "message": "前景色は記事やカード、ダイアログなどの面に使います。"
+  }
+}
