@@ -40,10 +40,14 @@ function readSecrets() {
   const db = process.env.KEEPASSXC_DATABASE;
   const keyFile = process.env.KEEPASSXC_KEY_FILE;
   const entry = process.env.AMO_ENTRY ?? 'AMO API';
-  if (!db || !keyFile) return null;
+  if (!db) return null;
   try {
+    // The key file is optional: only databases that actually use one need it,
+    // and a wrong key file fails even with the correct password.
     const read = attribute => execFileSync('keepassxc-cli',
-      ['show', '-k', keyFile, '-a', attribute, db, entry], { encoding: 'utf8' }).trim();
+      keyFile
+        ? ['show', '-k', keyFile, '-a', attribute, db, entry]
+        : ['show', '-a', attribute, db, entry], { encoding: 'utf8' }).trim();
     return { key: read('Username'), secret: read('Password') };
   } catch {
     console.error(`Reading the KeePassXC entry "${entry}" failed. Check the entry name and fields.`);

@@ -44,8 +44,7 @@ WEB_EXT_API_KEY=... WEB_EXT_API_SECRET=... node release.mjs listed
 
 # KeePassXC のエントリから読む（データベースのパスワードは対話入力）
 export KEEPASSXC_DATABASE=/path/to/password.kdbx
-export KEEPASSXC_KEY_FILE=/path/to/keyfile
 node release.mjs listed
 ```
 
-KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` でエントリ名を変更できる）。`listed` はAMO掲載として審査へ提出する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。
+KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` でエントリ名を変更できる）。データベースが鍵ファイルを使う場合のみ `KEEPASSXC_KEY_FILE` も渡す。鍵ファイルは省略できる。`listed` はAMO掲載として審査へ提出する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。
