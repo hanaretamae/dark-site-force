@@ -36,6 +36,25 @@ html[data-dark-site-force] :is(article, [role="article"], aside, header, footer,
   border-color: var(--dsf-line) !important;
 }
 
+/* Site popouts and link buttons own their backdrop. Restore it as a surface. */
+html[data-dark-site-force] :is([role="tooltip"],
+  [class*="btn" i], [class*="button" i], [class*="pill" i],
+  [class*="dropdown" i], [class*="menu" i], [class*="popup" i], [class*="popout" i],
+  [class*="popover" i], [class*="tooltip" i], [class*="toast" i], [class*="snackbar" i],
+  [class*="drawer" i], [class*="sheet" i]) {
+  background-color: var(--dsf-surface) !important;
+  color: var(--dsf-text) !important;
+  border-color: var(--dsf-line) !important;
+}
+
+/* The link rule outranks a plain class selector. Match its specificity, then win. */
+html[data-dark-site-force] :is(a:any-link, [role="link"]):is(
+  [class*="btn" i], [class*="button" i], [class*="pill" i]) {
+  background-color: var(--dsf-surface) !important;
+  color: var(--dsf-text) !important;
+  border-color: var(--dsf-line) !important;
+}
+
 html[data-dark-site-force] :is(button, [role="button"], input[type="submit"]):hover {
   background-color: var(--dsf-line) !important;
 }

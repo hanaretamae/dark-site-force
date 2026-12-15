@@ -61,7 +61,8 @@ async function check(engine) {
         img{display:block;position:absolute;left:100px;top:120px} header{background:#000} main{height:95vh}
         a{color:blue} span{color:#111}
         </style><header>Header</header><main><article><p>Test</p><a href="/"><span>Link</span></a></article>
-        <div class="card">Card</div><dialog>Dialog</dialog><button>Send</button><img alt="photo" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='orange'/%3E%3C/svg%3E"></main>`,
+        <div class="card">Card</div><a class="btn" href="/"><span>Link button</span></a><div class="dropdown">Popout</div>
+        <dialog>Dialog</dialog><button>Send</button><img alt="photo" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='orange'/%3E%3C/svg%3E"></main>`,
     }));
     await page.bringToFront();
     await page.goto('https://sample.test/');
@@ -74,8 +75,9 @@ async function check(engine) {
     assert.equal(await css('html', 'filter'), 'none');
     assert.equal(await css('body', 'colorScheme'), 'dark');
     console.log(engine, 'browser colors', await css('body', 'backgroundColor'),
-      await css('p', 'color'), await css('a', 'color'));
+      await css('p', 'color'), await css('a:not([class])', 'color'));
     assert.notEqual(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');
+    assert.equal(await css('a:not([class])', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
     await page.evaluate(() => document.documentElement.className = 'dark');
     await active.waitFor({ state: 'detached' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(18, 18, 18)');
@@ -97,9 +99,13 @@ async function check(engine) {
     });
     const checkPreview = async (view, name) => {
       const actual = [await css('body', 'backgroundColor'), await css('article', 'backgroundColor'),
-        await css('p', 'color'), await css('a', 'color')];
+        await css('p', 'color'), await css('a:not([class])', 'color')];
       assert.notEqual(actual[0], actual[1]);
       assert.equal(await css('.card', 'backgroundColor'), actual[1]);
+      assert.equal(await css('.btn', 'backgroundColor'), actual[1]);
+      assert.equal(await css('.btn', 'color'), actual[2]);
+      assert.equal(await css('.dropdown', 'backgroundColor'), actual[1]);
+      assert.equal(await css('.dropdown', 'color'), actual[2]);
       assert.equal(await css('dialog', 'backgroundColor'), actual[1]);
       assert.deepEqual(await previewColors(view, name), actual);
       if (name !== 'custom') {
@@ -185,7 +191,7 @@ async function check(engine) {
     await popup.selectOption('#activation', 'always');
     await popup.locator('[value="custom"]').click();
     await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(25, 28, 32)');
-    assert.equal(await css('span', 'color'), 'rgb(138, 180, 248)');
+    assert.equal(await css('a:not([class]) span', 'color'), 'rgb(138, 180, 248)');
     await checkPreview(popup, 'custom');
     assert.equal(await popup.locator('#swatches').isVisible(), false);
     await popup.locator('#text').evaluate(el => {
