@@ -8,11 +8,13 @@ HTTP(S) のトップ文書に document_end で静的 CSS とスクリプトを�
 
 ページの地を背景色（background）、記事、カード、ナビゲーション、ダイアログやフォーム部品などの面を前景色（surface）で描画する。文字色（text）、リンク色（link）、訪問済みリンク色（visited）は独立して扱い、訪問済みには a:any-link:visited で visited を当てる。適用対象は [dark.css](../src/content/dark.css) のセレクターで定義する。ボタンとポップアウトの名前（class に btn、button、pill、dropdown、menu、popup、popout、popover、tooltip、toast、snackbar、drawer、sheet を含む要素と role="tooltip"）も前景色で塗り、リンクボタンやポップアウトが透過しないようにする。背景を暗くしただけでは面の見えない要素は、この限りではない。「ブラウザ」の前景は背景に文字色を 7% 混ぜて作る。OLED は黒の背景に #101010 の前景を重ねる。旧設定と旧 JSON の pure は oled に読み替え、前景色と訪問済みリンク色がない場合はカスタムの初期値を補う。
 
+mask-image を背景色で塗るアイコンは背景の透過で消えるため、span、i、button、a、svg と class または inline style に icon・mask を含む要素に限定して検出し、背景画像がなく背景色が透明でないものを currentColor で塗り直す。適用解除時は元の inline style を復元する。全 DOM 走査は行わない。
+
 3 種の CSS 見本は外側に背景色、内側に前景色を使い、実ページと共通の文字色・リンク色を表示する。配色の各色の一覧は設定画面にだけ表示し、ポップアップでは配色の選択と CSS 見本だけにする。カスタム選択時は各色の入力欄に切り替え、色の選択と #rgb、#rrggbb の入力のどちらでも指定できる。選択中は CSS 見本を更新し、確定時に設定を保存する。スケジュールの開始と終了は左揃えで 0.8rem の間隔を空ける。
 
 自動判定は画面内の 3 点で、それぞれ最大 5 要素の背景を調べる。不透明度が 0.5 未満の場合は親にさかのぼる。判別できない場合は body、html、color-scheme の順に参照する。RGB の重み付き明度が 115 未満の地点が過半数なら暗いとする。Lab、LCH 系も明度で判定する。アプリケーション全体の画像解析や Shadow DOM 内の探索は行わない。
 
-テーマ変更の監視は html と body の class、data-theme、data-color-mode、data-bs-theme のみ。120 ms 待って連続する変更をまとめる。再判定前に拡張の色を解除する。初期描画で元の色が短時間見える場合がある。
+テーマ変更の監視は html と body の class、data-theme、data-color-mode、data-bs-theme、body の inline style、stylesheet の load、popstate、hashchange に限定する。拡張自身が書き換える html の inline style は監視しない。120 ms 待って連続する変更をまとめる。再判定前に拡張の色を解除する。document_end 後に到着する CSS やテーマ用スクリプトを扱うため、拡張を適用中のページは window の load でも一度だけ再判定する。初期描画で元の色が短時間見える場合がある。
 
 ## R3・R5 動作の優先順位
 

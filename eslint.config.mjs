@@ -11,7 +11,7 @@ export default [
     files: ['src/**/*.js'],
     languageOptions: {
       sourceType: 'script',
-      globals: globals('chrome HTMLHtmlElement document window getComputedStyle location innerWidth innerHeight matchMedia setTimeout clearTimeout MutationObserver URL Blob confirm fetch navigator'),
+      globals: globals('chrome HTMLHtmlElement HTMLElement HTMLLinkElement SVGElement document window getComputedStyle location innerWidth innerHeight matchMedia setTimeout clearTimeout MutationObserver URL Blob confirm fetch navigator'),
     },
   },
   {

@@ -61,7 +61,8 @@ async function check(engine) {
         .dark body, .dark main{background:#121212;color:white}
         img{display:block;position:absolute;left:100px;top:120px} header{background:#000} main{height:95vh}
         a{color:blue} span{color:#111}
-        </style><header>Header</header><main><article><p>Test</p><a href="/"><span>Link</span></a></article>
+        .mask-icon{display:inline-block;width:16px;height:16px;background-color:#111;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3C/svg%3E")}
+        </style><header>Header</header><main><article><p>Test</p><a href="/"><span>Link</span></a></article><span class="mask-icon"></span>
         <div class="card">Card</div><a class="btn" href="/"><span>Link button</span></a><div class="dropdown">Popout</div>
         <div class="ghost" style="position:fixed;right:0;bottom:0;box-shadow:0 8px 12px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08)">Ghost card</div>
         <dialog>Dialog</dialog><button>Send</button><img alt="photo" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='orange'/%3E%3C/svg%3E"></main>`,
@@ -82,6 +83,7 @@ async function check(engine) {
     assert.equal(await css('a:not([class])', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
     assert.equal(await css('.ghost', 'backgroundColor'), 'rgba(0, 0, 0, 0)');
     assert.equal(await css('.ghost', 'boxShadow'), 'none');
+    assert.equal(await css('.mask-icon', 'backgroundColor'), await css('p', 'color'));
     // Printing keeps the site palette; browsers drop dark backgrounds by default.
     await page.emulateMedia({ media: 'print' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(255, 255, 255)');
@@ -91,10 +93,60 @@ async function check(engine) {
     await page.evaluate(() => document.documentElement.className = 'dark');
     await active.waitFor({ state: 'detached' });
     assert.equal(await css('body', 'backgroundColor'), 'rgb(18, 18, 18)');
+    assert.equal(await css('.mask-icon', 'backgroundColor'), 'rgb(17, 17, 17)');
     assert.deepEqual(await page.locator('img').screenshot(), photo);
     await page.evaluate(() => document.documentElement.className = '');
     await active.waitFor();
     console.log(engine, 'page OK');
+    const late = await context.newPage();
+    await late.route('https://late.test/late.css', async route => {
+      await new Promise(resolve => setTimeout(resolve, 800));
+      await route.fulfill({ contentType: 'text/css', body: 'body{background:#121212;color:white}' });
+    });
+    await late.route('https://late.test/', route => route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><style>body{background:white;color:black}</style><link rel="stylesheet" href="/late.css"><main>Late theme</main>',
+    }));
+    await late.goto('https://late.test/', { waitUntil: 'domcontentloaded' });
+    const lateActive = late.locator('html[data-dark-site-force]');
+    await lateActive.waitFor();
+    // The stylesheet arrives after document_end; the load recheck must detect native dark.
+    await lateActive.waitFor({ state: 'detached' });
+    assert.equal(await late.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(18, 18, 18)');
+    await late.close();
+    const inline = await context.newPage();
+    await inline.route('https://inline.test/', route => route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><style>body{background:white;color:black}</style><main>Inline theme</main>',
+    }));
+    await inline.goto('https://inline.test/');
+    const inlineActive = inline.locator('html[data-dark-site-force]');
+    await inlineActive.waitFor();
+    await inline.evaluate(() => { document.body.style.background = '#121212'; });
+    await inlineActive.waitFor({ state: 'detached' });
+    assert.equal(await inline.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(18, 18, 18)');
+    await inline.close();
+    const dynamic = await context.newPage();
+    await dynamic.route('https://dynamic.test/', route => route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><style>body{background:white;color:black}</style><main>Dynamic theme</main>',
+    }));
+    await dynamic.route('https://dynamic.test/dynamic.css', route => route.fulfill({
+      contentType: 'text/css', body: 'body{background:#121212;color:white}',
+    }));
+    await dynamic.goto('https://dynamic.test/');
+    const dynamicActive = dynamic.locator('html[data-dark-site-force]');
+    await dynamicActive.waitFor();
+    await dynamic.evaluate(() => new Promise(resolve => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/dynamic.css';
+      link.onload = resolve;
+      document.head.append(link);
+    }));
+    await dynamicActive.waitFor({ state: 'detached' });
+    assert.equal(await dynamic.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(18, 18, 18)');
+    await dynamic.close();
     const uiColors = async (view, scheme) => {
       await view.emulateMedia({ colorScheme: scheme });
       return view.evaluate(() => {

@@ -10,6 +10,7 @@
   let storageArea;
   let state = 'loading';
   let boundaryTimer;
+  let masked = [];
 
   // Only inspect a small fixed number of surfaces. A dark header alone is not a dark page.
   function isDarkPage() {
@@ -54,9 +55,33 @@
   }
 
   function clear() {
+    for (const [node, value, priority] of masked) {
+      if (value) node.style.setProperty('background-color', value, priority);
+      else node.style.removeProperty('background-color');
+    }
+    masked = [];
     if (!root.hasAttribute(marker)) return;
     root.removeAttribute(marker);
     for (const key of Object.keys(palettes.browser)) root.style.removeProperty('--dsf-' + key);
+  }
+
+  function paintMaskIcons() {
+    // mask-image icons use background-color as their fill, which the palette erases.
+    // Inspect likely icon elements only, and leave masked photos and gradients alone.
+    const candidates = 'span, i, button, a, svg, [class*="icon" i], [class*="mask" i], [style*="mask" i]';
+    const found = [];
+    for (const node of document.querySelectorAll(candidates)) {
+      if (!(node instanceof HTMLElement) && !(node instanceof SVGElement)) continue;
+      const style = getComputedStyle(node);
+      const mask = style.maskImage && style.maskImage !== 'none' ? style.maskImage : style.webkitMaskImage;
+      if (!mask || mask === 'none') continue;
+      if (style.backgroundImage !== 'none') continue;
+      if (style.backgroundColor === 'transparent' || style.backgroundColor === 'rgba(0, 0, 0, 0)') continue;
+      found.push([node, node.style.getPropertyValue('background-color'), node.style.getPropertyPriority('background-color')]);
+    }
+    // Write after all reads so each icon does not invalidate the next computed style.
+    for (const [node] of found) node.style.setProperty('background-color', 'currentColor', 'important');
+    masked = found;
   }
 
   function apply() {
@@ -81,6 +106,7 @@
       for (const [key, value] of Object.entries(colors)) {
         root.style.setProperty('--dsf-' + key, value, 'important');
       }
+      paintMaskIcons();
       root.setAttribute(marker, '');
       state = 'active';
     }
@@ -126,16 +152,24 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) refresh();
   });
-
-  // Observe theme flags on two elements only, never the subtree or animation styles.
+  // Re-evaluate only on bounded theme signals, never by polling or subtree observation.
   let timer;
-  const observer = new MutationObserver(() => {
+  function queueApply() {
     if (!config?.detect || (state !== 'active' && state !== 'native')) return;
     clearTimeout(timer);
     timer = setTimeout(apply, 120);
-  });
-  for (const node of [root, document.body]) {
-    observer.observe(node, { attributeFilter: ['class', 'data-theme', 'data-color-mode', 'data-bs-theme'] });
   }
+  window.addEventListener('load', queueApply, { once: true });
+  document.addEventListener('load', event => {
+    if (event.target instanceof HTMLLinkElement && event.target.relList.contains('stylesheet')) queueApply();
+  }, true);
+  window.addEventListener('popstate', queueApply);
+  window.addEventListener('hashchange', queueApply);
+
+  // Body inline styles can carry the theme. Root styles are ours, so ignore them.
+  const observer = new MutationObserver(queueApply);
+  const themeAttributes = ['class', 'data-theme', 'data-color-mode', 'data-bs-theme'];
+  observer.observe(root, { attributeFilter: themeAttributes });
+  observer.observe(document.body, { attributeFilter: [...themeAttributes, 'style'] });
   refresh();
 })();
