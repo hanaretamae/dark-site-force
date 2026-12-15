@@ -19,4 +19,4 @@ Firefox と Chrome 向けの軽量なダークモード拡張です。既存の�
 
 ## ライセンス
 
-このプロジェクトは [MIT License](LICENSE) のもとで公開します。
+このプロジェクトは GNU General Public License v3.0 のもとで公開します。[LICENSE](LICENSE) を参照してください。

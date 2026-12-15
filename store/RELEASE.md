@@ -30,5 +30,5 @@ Dark Site Force は、普段読む Web ページの背景や文字を暗い画�
 1. [開発ガイド](../docs/DEVELOPMENT.md)に従ってビルド、単体テスト、静的検査とブラウザテストを実施する。
 2. 実際の Firefox と Chrome で一般の HTTP(S) ページを開き、ツールバー、Alt + Shift + K、両リスト、OLED、システム連動、日をまたぐスケジュール、確認のキャンセルと復元を確認する。競合時はショートカットを再登録する。
 3. 同種ブラウザの別端末で同じ配布 ID の拡張を使い、両端末で同期をオンにして変更と削除を確認する。片方をオフにした後は設定が連動しないことを確認する。異なるブラウザ間は JSON で確認する。
-4. 公開者の連絡先と公開範囲を確定する。配布ライセンスは [MIT](../LICENSE)。プライバシーポリシーを公開し、審査用に上記の手順と制約を添える。
+4. 公開者の連絡先と公開範囲を確定する。配布ライセンスは [GPL-3.0](../LICENSE)。プライバシーポリシーを公開し、審査用に上記の手順と制約を添える。
 5. 公開者本人のアカウントで [Chrome ウェブストア](https://developer.chrome.com/docs/webstore/publish/) と [Firefox Add-ons](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/) に提出する。承認後はストア版でもインストールと設定移行を確認する。
