@@ -61,6 +61,10 @@ input { vertical-align: middle; }
 .colors i { color-scheme: dark; width: 2.5rem; height: 1rem; border: 1px solid GrayText; }
 .color-input { display: flex; gap: .3rem; align-items: center; min-width: 0; }
 .color-input input[type=text] { flex: 1; min-width: 0; }
+/* The custom editor is one full-width row per color, not a five column strip. */
+#custom { grid-template-columns: 1fr; gap: .5rem; }
+#custom > * { display: flex; align-items: center; justify-content: space-between; }
+#custom .color-input { flex: 1; max-width: 18rem; }
 .background { background-color: var(--background); }
 .surface { background-color: var(--surface); }
 .text { background-color: var(--text); }
