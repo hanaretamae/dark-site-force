@@ -274,42 +274,42 @@
     "message": "Overview"
   },
   "helpOverviewText": {
-    "message": "Dark Site Force turns bright pages dark with CSS. Images and videos keep their colors. Sites that are already dark are left as they are."
+    "message": "Turns bright pages into colors that suit a dark screen.\n\nImages and videos keep their colors. Pages that are already dark are left as they are."
   },
   "helpSites": {
     "message": "Which sites are affected"
   },
   "helpSitesText": {
-    "message": "Sites match by exact hostname. Entries wrapped in / slashes work as regular expressions, for example /^www\\..*\\.example$/. Other entries are normalized to lowercase, and pasting a URL keeps only the hostname. By default www.example.com and example.com are the same site, and sub.example.com is a separate site. Both can be changed on the settings page."
+    "message": "The exclusion list and the allow list decide which sites are affected.\n\nWrite one site per line. Hostnames match exactly. Pasting a URL keeps only the hostname.\n\nWrap an entry in / to use a regular expression.\nExample: /^www\\..*\\.example$/\n\nBy default www.example.com and example.com are the same site, and sub.example.com is a separate site. Both can be changed on the settings page."
   },
   "helpPalette": {
     "message": "Colors"
   },
   "helpPaletteText": {
-    "message": "Choose Browser, OLED, or Custom. Browser follows the colors the browser defines for dark pages, OLED uses a black background with dark gray surfaces, and Custom sets the background, surface, text, link, and visited colors individually."
+    "message": "Choose from Browser, OLED, and Custom.\n\nBrowser follows the colors the browser defines for dark pages. OLED uses a black background with dark gray surfaces. Custom sets the background, surface, text, link, and visited colors individually."
   },
   "helpBehavior": {
     "message": "When it runs"
   },
   "helpBehaviorText": {
-    "message": "Choose Always on, Follow system, or a daily schedule. While the option to skip sites that already use dark mode is on, those sites keep their own colors."
+    "message": "Pick always on, follow system, or a daily schedule.\n\nWhile the option to skip sites that already use dark mode is on, those sites keep their own colors."
   },
   "helpSync": {
     "message": "Sync and migration"
   },
   "helpSyncText": {
-    "message": "Settings are stored on this device by default. Devices using the same browser can sync them. To move between browsers or keep a backup, use the JSON export and import on the settings page."
+    "message": "Settings are stored on this device by default.\n\nDevices using the same browser can share them through sync. To move between browsers or keep a backup, use the JSON export and import on the settings page."
   },
   "helpShortcut": {
     "message": "Shortcut"
   },
   "helpShortcutText": {
-    "message": "The default is Alt + Shift + K. On Firefox you can change it on the settings page. On Chrome, change it at chrome://extensions/shortcuts."
+    "message": "The default is Alt + Shift + K.\n\nOn Firefox you can change it on the settings page. On Chrome, change it at chrome://extensions/shortcuts."
   },
   "helpLimits": {
     "message": "Limitations"
   },
   "helpLimitsText": {
-    "message": "Background images and gradients remain. Popouts without recognizable names may lose their backdrop. Printing keeps the site's own colors."
+    "message": "Background images and gradients remain.\n\nPopouts without recognizable names may lose their backdrop. Printing keeps the site's own colors."
   }
 }

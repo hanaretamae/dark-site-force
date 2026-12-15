@@ -56,6 +56,7 @@ input { vertical-align: middle; }
 .visited { background-color: var(--visited); }
 button, label { flex-shrink: 0; }
 small { display: block; }
+.help-text { white-space: pre-line; }
 #host { overflow-wrap: anywhere; }
 #shortcut-entry { flex: 1; min-width: 0; max-width: 16rem; }
 #list-name { margin-top: .2rem; }
