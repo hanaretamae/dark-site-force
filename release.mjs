@@ -119,6 +119,9 @@ async function submitChrome() {
     console.log('or a KeePassXC entry with the service account key as an attachment.');
     return;
   }
+  const check = (result, action) => {
+    if (result.error) throw new Error(`Chrome ${action} failed: ${result.error.message}`);
+  };
   try {
     const authorize = { Authorization: await mintChromeToken(secrets) };
     const resource = `publishers/${secrets.publisher}/items/${secrets.item}`;
@@ -127,12 +130,14 @@ async function submitChrome() {
       { method: 'POST', headers: { ...authorize, 'Content-Type': 'application/zip' },
         body: readFileSync('dist/dark-site-force-chrome.zip') }).then(response => response.json());
     console.log('chrome upload:', JSON.stringify(upload));
+    check(upload, 'upload');
     if (String(upload.uploadState).includes('FAILED')) throw new Error('the upload failed');
     if (String(upload.uploadState).includes('IN_PROGRESS')) {
       for (let attempt = 0; attempt < 24; attempt++) {
         await new Promise(resolve => setTimeout(resolve, 5000));
         const status = await fetch(`https://chromewebstore.googleapis.com/v2/${resource}:fetchStatus`,
           { headers: authorize }).then(response => response.json());
+        check(status, 'status check');
         const state = String(status.lastAsyncUploadState ?? '');
         console.log('chrome upload state:', state);
         if (state.includes('SUCCEEDED')) break;
@@ -143,6 +148,7 @@ async function submitChrome() {
       { method: 'POST', headers: { ...authorize, 'Content-Type': 'application/json' },
         body: JSON.stringify({ publishType: 'DEFAULT_PUBLISH' }) }).then(response => response.json());
     console.log('chrome publish:', JSON.stringify(publish));
+    check(publish, 'publish');
   } finally {
     dropChromeKey(secrets);
   }
