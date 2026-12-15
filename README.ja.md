@@ -4,7 +4,16 @@
   <img src="src/icons/128.png" width="96" height="96" alt="Dark Site Force のロゴ">
 </p>
 
-[![English](docs/assets/lang-en.svg)](README.md) [![日本語](docs/assets/lang-ja.svg)](README.ja.md)
+<p align="center">
+  <a href="README.md">English</a> | 日本語
+</p>
+
+<!-- ストア掲載後にコメントを外し、URL を確定する
+<p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox Add-ons" src="https://img.shields.io/badge/Firefox%20Add--ons-Get%20the%20add--on-FF7139?logo=firefoxbrowser&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/EXTENSION_ID"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white"></a>
+</p>
+-->
 
 Firefox と Chrome 向けの軽量なダークモード拡張です。既存のダークサイトを自動判定し、明るいページに CSS で配色を適用します。ブラウザの表示言語に合わせて日本語と英語に対応します。
 

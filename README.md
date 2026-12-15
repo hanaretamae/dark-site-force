@@ -4,7 +4,16 @@
   <img src="src/icons/128.png" width="96" height="96" alt="Dark Site Force logo">
 </p>
 
-[![English](docs/assets/lang-en.svg)](README.md) [![日本語](docs/assets/lang-ja.svg)](README.ja.md)
+<p align="center">
+  English | <a href="README.ja.md">日本語</a>
+</p>
+
+<!-- Uncomment and set the final URLs after the store listings are published.
+<p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox Add-ons" src="https://img.shields.io/badge/Firefox%20Add--ons-Get%20the%20add--on-FF7139?logo=firefoxbrowser&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/EXTENSION_ID"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white"></a>
+</p>
+-->
 
 A lightweight dark-mode extension for Firefox and Chrome. It detects pages that are already dark and applies a CSS palette to bright ones, so images and video keep their colors.
 
