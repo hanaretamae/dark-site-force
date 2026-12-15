@@ -169,6 +169,7 @@ async function check(engine) {
       await help.evaluate(words => {
         globalThis.browser = {
           i18n: { getMessage: key => words[key].message },
+          runtime: { getManifest: () => ({ version: '0' }) },
           storage: { local: { get: async () => ({}) } },
         };
       }, messages);
@@ -192,9 +193,8 @@ async function check(engine) {
     await popup.waitForFunction(() => document.querySelector('#status').dataset.state === 'active');
     assert.equal(await popup.locator('html').getAttribute('lang'), language);
     assert.equal(await popup.locator('#title-icon').evaluate(img => img.naturalWidth), 32);
-    assert.equal(await popup.locator('#identity').innerText(), messages.extensionName.message + ' ' + version);
-    assert.equal(await popup.locator('#repository').getAttribute('href'), 'https://github.com/hanaretamae/dark-site-force');
-    assert.equal(await popup.locator('#repository').innerText(), messages.repository.message);
+    assert.equal(await popup.locator('#identity').isVisible(), false);
+    assert.equal(await popup.locator('#repository').isVisible(), false);
     assert.equal(await popup.locator('#status').innerText(), messages.status_active.message);
     assert.equal(await popup.locator('#options').innerText(), messages.settingsButton.message);
     assert.equal(await popup.locator('#help').innerText(), messages.helpLink.message);
@@ -365,6 +365,8 @@ async function check(engine) {
     await help.waitForFunction(title => document.title === title, messages.helpTitle.message);
     assert.equal(await help.locator('html').getAttribute('lang'), language);
     assert.equal(await help.locator('h1').innerText(), messages.helpTitle.message);
+    assert.equal(await help.locator('#identity').innerText(), messages.extensionName.message + ' ' + version);
+    assert.equal(await help.locator('#repository').innerText(), messages.repository.message);
     assert.ok((await help.locator('p').first().innerText()).length > 20);
     await help.close();
     const exported = options.waitForEvent('download');

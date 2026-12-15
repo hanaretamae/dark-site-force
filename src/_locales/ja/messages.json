@@ -13,7 +13,7 @@
     "message": "Dark Site Force の設定を開く"
   },
   "settingsTitle": {
-    "message": "Dark Site Force の設定"
+    "message": "Dark Site Force 設定"
   },
   "settingsButton": {
     "message": "設定"
@@ -127,7 +127,7 @@
     "message": "サブドメインを別に扱う"
   },
   "excludeList": {
-    "message": "除外リスト（$count$ 件）",
+    "message": "除外リスト （$count$ 件）",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -136,7 +136,7 @@
     }
   },
   "allowList": {
-    "message": "許可リスト（$count$ 件）",
+    "message": "許可リスト （$count$ 件）",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -181,7 +181,7 @@
     "message": "初期値に戻す"
   },
   "repository": {
-    "message": "リポジトリ"
+    "message": "ソースコード"
   },
   "language": {
     "message": "表示言語"
@@ -268,7 +268,7 @@
     "message": "ヘルプ"
   },
   "helpTitle": {
-    "message": "Dark Site Force の使い方"
+    "message": "Dark Site Force 使い方"
   },
   "helpOverview": {
     "message": "概要"

@@ -6,6 +6,8 @@ const applyLanguage = async () => {
   document.documentElement.lang = message('languageCode');
   document.title = message('helpTitle');
   document.querySelector('h1').textContent = document.title;
+  document.getElementById('identity').textContent =
+    message('extensionName') + ' ' + api.runtime.getManifest().version;
   for (const node of document.querySelectorAll('[data-i18n]')) {
     node.textContent = message(node.getAttribute('data-i18n'));
   }
