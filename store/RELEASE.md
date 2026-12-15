@@ -2,18 +2,37 @@
 
 ## 掲載文案
 
+### 日本語
+
 **概要**　明るいページをダークモードに。ブラウザ標準の配色と OLED 向けの黒背景を選べます。画像や動画に暗くするフィルターをかけません。
 
 **説明**
 
 Dark Site Force は、普段読む Web ページの背景や文字を暗い画面に合う色に変えます。すでに暗いページでは、サイトの配色をそのまま使います。
 
-- ブラウザ、OLED、カスタムから選べます。背景・文字・リンク・訪問済みリンクの色も個別に調整できます。
+- ブラウザ、OLED、カスタムから選べます。背景・前景・文字・リンク・訪問済みリンクの色も個別に調整できます。
 - 手動切り替え、システムテーマへの連動、夜間だけのスケジュールに対応します。
-- 使わないサイトを除外するか、許可したサイトだけに適用できます。
+- 使わないサイトを除外するか、許可したサイトだけに適用できます。リストにはホスト名か正規表現を書け、www やサブドメインの扱いも選べます。
 - 初期状態では端末内に保存します。設定画面でブラウザ同期を有効にできます。別のブラウザへの移行には JSON を使えます。
+- 表示は日本語と英語で、ブラウザに従うか固定できます。
 
 複雑なページでは元の色が残る場合があります。ツールバーのボタンからそのサイトだけ除外できます。
+
+### English
+
+**Summary**　Turns bright pages dark. Choose the browser's own dark palette or a true black OLED background. Images and video keep their colors.
+
+**Description**
+
+Dark Site Force recolors the pages you read so they suit a dark screen. Pages that are already dark keep their own colors.
+
+- Pick Browser, OLED, or Custom, and adjust the background, surface, text, link, and visited colors individually.
+- Switch manually, follow the system theme, or run on a nightly schedule.
+- Exclude the sites you don't want, or allow only the sites you choose. Entries accept hostnames or regular expressions, and you decide how www and subdomains are handled.
+- Settings stay on your device by default. Turn on browser sync when you want it, and move between browsers with a JSON export.
+- The interface speaks Japanese and English, following the browser or your own choice.
+
+On complex pages, some original colors may remain. You can exclude just the current site from the toolbar.
 
 ## 権限と審査向け説明
 
