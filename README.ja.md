@@ -1,8 +1,14 @@
 # Dark Site Force
 
+<p align="center">
+  <img src="src/icons/128.png" width="96" height="96" alt="Dark Site Force のロゴ">
+</p>
+
+[![English](docs/assets/lang-en.svg)](README.md) [![日本語](docs/assets/lang-ja.svg)](README.ja.md)
+
 Firefox と Chrome 向けの軽量なダークモード拡張です。既存のダークサイトを自動判定し、明るいページに CSS で配色を適用します。ブラウザの表示言語に合わせて日本語と英語に対応します。
 
-英語版の README は [README.md](README.md) にあります。
+![ページへの適用例: 左が適用前、右が適用後](store/page-comparison.png)
 
 - [導入と使い方](docs/GUIDE.md) に一時インストール、配色、リスト、同期の手順があります。
 - [開発ガイド](docs/DEVELOPMENT.md) にビルドと検証の手順があります。基本コマンドは `node build.mjs` と `node --test tests/*.test.mjs` です。

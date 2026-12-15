@@ -1,8 +1,16 @@
 # Dark Site Force
 
+<p align="center">
+  <img src="src/icons/128.png" width="96" height="96" alt="Dark Site Force logo">
+</p>
+
+[![English](docs/assets/lang-en.svg)](README.md) [![日本語](docs/assets/lang-ja.svg)](README.ja.md)
+
 A lightweight dark-mode extension for Firefox and Chrome. It detects pages that are already dark and applies a CSS palette to bright ones, so images and video keep their colors.
 
-The interface follows the browser language and supports Japanese and English. A Japanese version of this README is available at [README.ja.md](README.ja.md). The linked guides and specs below are written in Japanese; the privacy policy is in English with a Japanese version alongside.
+![A page before and after Dark Site Force: light on the left, dark on the right](store/page-comparison.png)
+
+The interface follows the browser language and supports Japanese and English. The linked guides and specs below are written in Japanese; the privacy policy is in English with a Japanese version alongside.
 
 - [Setup and usage](docs/GUIDE.md) covers temporary installation, colors, lists, and sync.
 - [Development guide](docs/DEVELOPMENT.md) explains how to build and verify. The basic commands are `node build.mjs` and `node --test tests/*.test.mjs`.
