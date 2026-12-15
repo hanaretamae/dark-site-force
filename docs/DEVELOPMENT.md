@@ -2,7 +2,7 @@
 
 ## ビルド
 
-プロジェクト直下で Node.js 24 と Info-ZIP 3.0 の `zip` を使う。実行時の外部依存、バンドルや圧縮のための npm パッケージは不要。
+プロジェクト直下で Node.js 24 と Info-ZIP 3.0 の `zip` を使う。実行時の外部依存、バンドルや圧縮のための npm パッケージは不要。NixOS では `nix-shell` で両方が揃う（[shell.nix](../shell.nix)）。
 
 ```sh
 node build.mjs

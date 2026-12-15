@@ -26,7 +26,15 @@ for (const browser of ['chrome', 'firefox']) {
   const saveManifest = () => writeFileSync(join(cwd, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   saveManifest();
   const archive = '../dark-site-force-' + browser + '.zip';
-  execFileSync('zip', ['-q', '-X', '-FS', archive, 'manifest.json', ...files], { cwd });
+  try {
+    execFileSync('zip', ['-q', '-X', '-FS', archive, 'manifest.json', ...files], { cwd });
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      console.error('Info-ZIP zip was not found. Run inside nix-shell or install zip.');
+      process.exit(1);
+    }
+    throw error;
+  }
   // The Web Store assigns its own public key. Only unpacked development builds use ours.
   if (browser === 'chrome') {
     manifest.key = readFileSync('chrome-public-key.txt', 'utf8').trim();
