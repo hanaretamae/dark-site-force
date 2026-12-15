@@ -30,10 +30,34 @@ for (const [command, args] of checks) {
   console.log('$', command, ...args);
   execFileSync(command, args, { stdio: 'inherit' });
 }
-if (!process.env.WEB_EXT_API_KEY || !process.env.WEB_EXT_API_SECRET) {
-  console.log('AMO submission skipped. Set WEB_EXT_API_KEY and WEB_EXT_API_SECRET to submit.');
+// Reads the AMO credentials from the environment, or from a KeePassXC entry.
+// keepassxc-cli asks for the database password interactively, so the secrets
+// never appear in files, in arguments, or in this repository.
+function readSecrets() {
+  if (process.env.WEB_EXT_API_KEY && process.env.WEB_EXT_API_SECRET) {
+    return { key: process.env.WEB_EXT_API_KEY, secret: process.env.WEB_EXT_API_SECRET };
+  }
+  const db = process.env.KEEPASSXC_DATABASE;
+  const keyFile = process.env.KEEPASSXC_KEY_FILE;
+  const entry = process.env.AMO_ENTRY ?? 'AMO API';
+  if (!db || !keyFile) return null;
+  try {
+    const read = attribute => execFileSync('keepassxc-cli',
+      ['show', '-k', keyFile, '-a', attribute, db, entry], { encoding: 'utf8' }).trim();
+    return { key: read('Username'), secret: read('Password') };
+  } catch {
+    console.error(`Reading the KeePassXC entry "${entry}" failed. Check the entry name and fields.`);
+    process.exit(1);
+  }
+}
+
+const secrets = readSecrets();
+if (!secrets) {
+  console.log('AMO submission skipped. Set WEB_EXT_API_KEY and WEB_EXT_API_SECRET,');
+  console.log('or KEEPASSXC_DATABASE and KEEPASSXC_KEY_FILE to read them from KeePassXC.');
 } else {
   console.log('$ npx web-ext sign --source-dir dist/firefox --channel', channel);
   execFileSync('npx', ['web-ext', 'sign', '--source-dir', 'dist/firefox', '--channel', channel],
-    { stdio: 'inherit' });
+    { env: { ...process.env, WEB_EXT_API_KEY: secrets.key, WEB_EXT_API_SECRET: secrets.secret },
+      stdio: 'inherit' });
 }

@@ -34,10 +34,18 @@ node tests/browser.mjs firefox
 
 ## リリース
 
-`release.mjs` は上記のビルドと検証を一括で実行し、`WEB_EXT_API_KEY` と `WEB_EXT_API_SECRET` が環境変数にある場合は `dist/firefox` を [addons.mozilla.org](https://addons.mozilla.org/developers/) へ提出する。鍵は Developer Hub の自分の名前 →「API 認証情報を管理」で一度だけ生成し、秘密管理に保存する。リポジトリやコマンド引数には書かない。web-ext が環境変数から直接読む。
+`release.mjs` は上記のビルドと検証を一括で実行し、鍵があれば `dist/firefox` を [addons.mozilla.org](https://addons.mozilla.org/developers/) へ提出する。鍵は Developer Hub の自分の名前 →「API 認証情報を管理」で一度だけ生成し、秘密管理に保存する。リポジトリやコマンド引数には書かない。
+
+鍵の渡し方は2つある。
 
 ```sh
+# 環境変数で直接渡す
 WEB_EXT_API_KEY=... WEB_EXT_API_SECRET=... node release.mjs listed
+
+# KeePassXC のエントリから読む（データベースのパスワードは対話入力）
+export KEEPASSXC_DATABASE=/path/to/password.kdbx
+export KEEPASSXC_KEY_FILE=/path/to/keyfile
+node release.mjs listed
 ```
 
-`listed` はAMO掲載として審査へ提出する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。
+KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` でエントリ名を変更できる）。`listed` はAMO掲載として審査へ提出する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。
