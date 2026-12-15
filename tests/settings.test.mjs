@@ -113,6 +113,13 @@ test('www and subdomain handling follow the settings', () => {
   assert.equal(siteEnabled(sub, 'nota.test'), true);
 });
 
+test('the interface language follows the browser by default', () => {
+  assert.equal(settings({}).language, 'auto');
+  assert.equal(settings({ language: 'ja' }).language, 'ja');
+  assert.equal(settings({ language: 'en' }).language, 'en');
+  assert.equal(settings({ language: 'fr' }).language, 'auto');
+});
+
 test('malformed synchronized data cannot inject colors or invalid times', () => {
   const config = settings({ enabled: 'yes', detect: null, palette: '__proto__',
     custom: { text: 'url(test)', link: '#aAbb00' }, start: '24:01', end: '9:00' });

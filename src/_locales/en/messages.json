@@ -183,6 +183,12 @@
   "repository": {
     "message": "Repository"
   },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Follow browser"
+  },
   "shortcutExample": {
     "message": "Ctrl+Alt+K"
   },

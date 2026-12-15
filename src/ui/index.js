@@ -7,6 +7,7 @@ const choices = /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelec
 const customSample = document.querySelector('[name=palette][value=custom] ~ .sample');
 const toggle = /** @type {HTMLButtonElement} */ (byId('toggle'));
 const hosts = /** @type {HTMLTextAreaElement} */ (byId('hosts'));
+const language = /** @type {HTMLSelectElement} */ (byId('language'));
 let config;
 let storageArea;
 let host = '';
@@ -116,6 +117,7 @@ function render() {
   input('detect').checked = config.detect;
   input('separateWww').checked = config.separateWww;
   input('separateSubdomains').checked = config.separateSubdomains;
+  language.value = config.language;
   byId('custom').hidden = config.palette !== 'custom';
   byId('swatches').hidden = config.palette === 'custom';
   if (config.palette !== 'custom') setColors(byId('swatches'), palettes[config.palette]);
@@ -146,6 +148,8 @@ async function refresh() {
   storageArea = saved.area;
   host = page?.host || '';
   const state = page?.state || 'unavailable';
+  await setLanguage(config.language);
+  localize(optionsPage);
   byId('status').dataset.state = state;
   byId('status').textContent = message('status_' + state);
   render();
@@ -165,6 +169,7 @@ function importConfig(json) {
   }
   if (data.separateWww === undefined) data.separateWww = defaults.separateWww;
   if (data.separateSubdomains === undefined) data.separateSubdomains = defaults.separateSubdomains;
+  if (data.language === undefined) data.language = defaults.language;
   const clean = settings(data);
   for (const [key, value] of Object.entries(clean)) {
     if (key === 'custom') {
@@ -314,6 +319,7 @@ async function init() {
   byId('options').onclick = () => api.runtime.openOptionsPage();
   byId('help').onclick = () => api.tabs.create({ url: api.runtime.getURL('ui/help.html') });
   activation.onchange = () => save({ activation: activation.value });
+  language.onchange = () => save({ language: language.value });
   for (const key of ['start', 'end']) {
     input(key).onchange = () => {
       if (input(key).validity.valid) save({ [key]: input(key).value });

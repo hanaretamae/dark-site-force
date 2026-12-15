@@ -183,6 +183,12 @@
   "repository": {
     "message": "リポジトリ"
   },
+  "language": {
+    "message": "表示言語"
+  },
+  "languageAuto": {
+    "message": "ブラウザに従う"
+  },
   "shortcutExample": {
     "message": "Ctrl+Alt+K"
   },

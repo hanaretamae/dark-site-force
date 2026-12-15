@@ -8,6 +8,7 @@ const { connectWithMaxRetries, findFreeTcpPort } = await import(new URL('./lib/f
 const locale = process.env.TEST_LOCALE || 'ja_JP';
 const language = locale.startsWith('ja') ? 'ja' : 'en';
 const messages = JSON.parse(readFileSync(`src/_locales/${language}/messages.json`, 'utf8'));
+const altMessages = JSON.parse(readFileSync(`src/_locales/${language === 'ja' ? 'en' : 'ja'}/messages.json`, 'utf8'));
 
 async function launch(engine) {
   const dir = resolve('dist', engine);
@@ -166,11 +167,15 @@ async function check(engine) {
       await help.setContent(readFileSync('dist/firefox/ui/help.html', 'utf8'));
       await help.addStyleTag({ path: 'dist/firefox/ui/styles.css' });
       await help.evaluate(words => {
-        globalThis.browser = { i18n: { getMessage: key => words[key].message } };
+        globalThis.browser = {
+          i18n: { getMessage: key => words[key].message },
+          storage: { local: { get: async () => ({}) } },
+        };
       }, messages);
       await help.addScriptTag({ path: 'dist/firefox/shared/settings.js' });
       await help.addScriptTag({ path: 'dist/firefox/ui/i18n.js' });
       await help.addScriptTag({ path: 'dist/firefox/ui/help.js' });
+      await help.waitForFunction(title => document.title === title, messages.helpTitle.message);
       assert.equal(await help.locator('html').getAttribute('lang'), language);
       assert.equal(await help.locator('h1').innerText(), messages.helpTitle.message);
       await help.close();
@@ -301,6 +306,11 @@ async function check(engine) {
     assert.equal(await options.locator('#title-icon').evaluate(img => img.naturalWidth), 32);
     assert.equal(await options.locator('#identity').innerText(), messages.extensionName.message + ' ' + version);
     assert.equal(await options.locator('#repository').getAttribute('href'), 'https://github.com/hanaretamae/dark-site-force');
+    assert.equal(await options.locator('#language').inputValue(), 'auto');
+    await options.selectOption('#language', language === 'ja' ? 'en' : 'ja');
+    await options.waitForFunction(title => document.title === title, altMessages.settingsTitle.message);
+    await options.selectOption('#language', 'auto');
+    await options.waitForFunction(title => document.title === title, messages.settingsTitle.message);
     assert.equal(await options.locator('#hosts').getAttribute('aria-label'), messages.siteInput.message);
     const hosts = options.locator('#hosts');
     await hosts.fill('/^.*\\.test$/');
@@ -352,6 +362,7 @@ async function check(engine) {
     const helpOpened = context.waitForEvent('page');
     await options.locator('#help').click();
     const help = await helpOpened;
+    await help.waitForFunction(title => document.title === title, messages.helpTitle.message);
     assert.equal(await help.locator('html').getAttribute('lang'), language);
     assert.equal(await help.locator('h1').innerText(), messages.helpTitle.message);
     assert.ok((await help.locator('p').first().innerText()).length > 20);

@@ -12,6 +12,7 @@ const defaults = {
   activation: 'always', start: '18:00', end: '07:00',
   palette: 'browser',
   separateWww: false, separateSubdomains: true,
+  language: 'auto',
   custom: { background: '#191c20', surface: '#2b3038', text: '#e1e5ed', link: '#8ab4f8', visited: '#8f9be8' },
 };
 
@@ -35,6 +36,7 @@ function settings(raw) {
     }
   }
   if (raw.mode === 'allow') result.mode = 'allow';
+  if (['auto', 'ja', 'en'].includes(raw.language)) result.language = raw.language;
   if (['system', 'schedule'].includes(raw.activation)) result.activation = raw.activation;
   for (const key of ['start', 'end']) {
     if (typeof raw[key] === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(raw[key])) result[key] = raw[key];

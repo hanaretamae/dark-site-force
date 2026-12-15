@@ -11,7 +11,7 @@ export default [
     files: ['src/**/*.js'],
     languageOptions: {
       sourceType: 'script',
-      globals: globals('chrome HTMLHtmlElement document window getComputedStyle location innerWidth innerHeight matchMedia setTimeout clearTimeout MutationObserver URL Blob confirm'),
+      globals: globals('chrome HTMLHtmlElement document window getComputedStyle location innerWidth innerHeight matchMedia setTimeout clearTimeout MutationObserver URL Blob confirm fetch'),
     },
   },
   {
@@ -24,7 +24,7 @@ export default [
   },
   {
     files: ['src/ui/index.js', 'src/ui/help.js'],
-    languageOptions: { globals: globals('message localize') },
+    languageOptions: { globals: globals('message localize setLanguage') },
   },
   {
     files: ['**/*.mjs'],
