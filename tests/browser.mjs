@@ -229,7 +229,12 @@ async function check(engine) {
     assert.notDeepEqual(await uiColors(popup, 'dark'), await uiColors(popup, 'light'));
     await checkPreview(popup, 'browser');
     assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), 'VisitedText');
-    if (process.env.SNAPSHOT) await popup.locator('body').screenshot({ path: process.env.SNAPSHOT + engine + '.png' });
+    if (process.env.SNAPSHOT) {
+      // Store material shows the dark UI of the extension itself.
+      await popup.emulateMedia({ colorScheme: 'dark' });
+      await popup.locator('body').screenshot({ path: process.env.SNAPSHOT + engine + '.png' });
+      await popup.emulateMedia({ colorScheme: 'light' });
+    }
     assert.equal(await popup.locator('#host').textContent(), 'sample.test');
     await popup.locator('[value="oled"] ~ .sample').click();
     await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(0, 0, 0)');
