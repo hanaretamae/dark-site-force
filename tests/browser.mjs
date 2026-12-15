@@ -111,13 +111,6 @@ async function check(engine) {
       assert.equal(await css('.dropdown', 'color'), actual[2]);
       assert.equal(await css('dialog', 'backgroundColor'), actual[1]);
       assert.deepEqual(await previewColors(view, name), actual);
-      if (name !== 'custom') {
-        const chips = await view.locator('#swatches i').evaluateAll(items =>
-          items.map(item => getComputedStyle(item).backgroundColor));
-        assert.deepEqual(chips.slice(0, 4), actual);
-        assert.ok(chips[4] && chips[4] !== 'rgba(0, 0, 0, 0)', 'visited swatch is painted');
-        if (name === 'oled') assert.equal(chips[4], 'rgb(143, 155, 232)');
-      }
     };
     const checkSchedule = async view => {
       const bounds = await view.locator('#schedule, #schedule label').evaluateAll(items =>
@@ -156,6 +149,10 @@ async function check(engine) {
       await checkSchedule(preview);
       assert.equal(await preview.locator('#sync').isVisible(), true);
       assert.notDeepEqual(await uiColors(preview, 'dark'), await uiColors(preview, 'light'));
+      const fixtureChips = await preview.locator('#swatches i').evaluateAll(items =>
+        items.map(item => getComputedStyle(item).backgroundColor));
+      assert.equal(fixtureChips.length, 5);
+      assert.ok(fixtureChips[4] !== 'rgba(0, 0, 0, 0)', 'visited swatch is painted');
       console.log('firefox UI colors OK');
       return;
     }
@@ -178,6 +175,7 @@ async function check(engine) {
     assert.equal(await popup.locator('#sync').isVisible(), false);
     assert.equal(await popup.locator('#schedule').isVisible(), false);
     assert.equal(await popup.locator('#custom').isVisible(), false);
+    assert.equal(await popup.locator('#swatches').isVisible(), false);
     assert.notDeepEqual(await uiColors(popup, 'dark'), await uiColors(popup, 'light'));
     await checkPreview(popup, 'browser');
     assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), 'VisitedText');
@@ -330,6 +328,9 @@ async function check(engine) {
     assert.equal(await options.locator('#surface').inputValue(), '#2b3038');
     assert.equal(await options.locator('#text').inputValue(), '#ffeedd');
     assert.equal(await options.locator('#visited').inputValue(), '#8f9be8');
+    assert.deepEqual(await options.locator('#swatches i').evaluateAll(items =>
+      items.map(item => getComputedStyle(item).backgroundColor)),
+      ['rgb(0, 0, 0)', 'rgb(16, 16, 16)', 'rgb(232, 232, 232)', 'rgb(148, 196, 255)', 'rgb(143, 155, 232)']);
     options.once('dialog', d => d.accept());
     await options.locator('#file').setInputFiles(backup);
     await active.waitFor({ state: 'detached' });
