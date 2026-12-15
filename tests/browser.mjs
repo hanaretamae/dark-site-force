@@ -140,8 +140,7 @@ async function check(engine) {
       await preview.addScriptTag({ path: 'dist/firefox/ui/index.js' });
       await preview.locator('#start').waitFor();
       assert.equal(await preview.locator('html').getAttribute('lang'), language);
-      assert.equal(await preview.locator('#options').getAttribute('aria-label'), messages.settingsButton.message);
-      assert.ok(await preview.locator('#options svg').isVisible());
+      assert.equal(await preview.locator('#options').innerText(), messages.settingsButton.message);
       await checkSchedule(preview);
       await checkPreview(preview, 'browser');
       assert.notDeepEqual(await uiColors(preview, 'light'), await uiColors(preview, 'dark'));
@@ -163,8 +162,7 @@ async function check(engine) {
     await popup.waitForFunction(() => document.querySelector('#status').dataset.state === 'active');
     assert.equal(await popup.locator('html').getAttribute('lang'), language);
     assert.equal(await popup.locator('#status').innerText(), messages.status_active.message);
-    assert.equal(await popup.locator('#options').getAttribute('aria-label'), messages.settingsButton.message);
-    assert.ok(await popup.locator('#options svg').isVisible());
+    assert.equal(await popup.locator('#options').innerText(), messages.settingsButton.message);
     assert.equal(await popup.locator('#list-name').innerText(), messages.excludeList.message.replace('$count$', '0'));
     assert.equal(await popup.evaluate(() => globalThis.chrome.runtime.getManifest().description),
       messages.extensionDescription.message);
