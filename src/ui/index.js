@@ -200,7 +200,11 @@ function parseCombo(text) {
 
 function manageSettings() {
   input('sync').onchange = changeSync;
+  // Firefox for Android ships no commands API and has no keyboard shortcuts.
+  const hasCommands = typeof api.commands?.getAll === 'function';
   const entry = /** @type {HTMLInputElement} */ (byId('shortcut-entry'));
+  const edit = /** @type {HTMLButtonElement} */ (byId('shortcut-edit'));
+  const update = /** @type {any} */ (hasCommands ? api.commands : {}).update;
   const defaultShortcut = () =>
     /** @type {{ default?: string }} */ (api.runtime.getManifest().commands.settings.suggested_key).default;
   const showShortcut = commands => {
@@ -208,17 +212,6 @@ function manageSettings() {
     entry.value = shortcut || '';
     entry.placeholder = message(shortcut ? 'shortcutExample' : 'unassigned');
   };
-  api.commands.getAll().then(showShortcut);
-  // Chrome has no commands.update. Keep the key visible but read-only there.
-  const edit = /** @type {HTMLButtonElement} */ (byId('shortcut-edit'));
-  const update = /** @type {any} */ (api.commands).update;
-  if (update) {
-    edit.hidden = false;
-    byId('shortcut-reset').hidden = false;
-  } else {
-    entry.readOnly = true;
-    byId('shortcut-hint').hidden = false;
-  }
   const applyShortcut = combo => {
     if (!combo) return showError(message('invalidShortcut'));
     update({ name: 'settings', shortcut: combo }).then(() => {
@@ -227,32 +220,45 @@ function manageSettings() {
       api.commands.getAll().then(showShortcut);
     }, () => showError(message('invalidShortcut')));
   };
-  entry.onchange = () => applyShortcut(parseCombo(entry.value));
-  byId('shortcut-reset').onclick = () => applyShortcut(defaultShortcut());
-  edit.onclick = () => {
-    byId('shortcut-notice').textContent = '';
-    edit.disabled = true;
-    edit.textContent = message('shortcutListening');
-    const once = event => {
-      event.preventDefault();
-      // Holding a modifier alone must not end the capture.
-      if (/^(?:Control|Shift|Alt|AltGraph|Meta|OS)(?:Left|Right|Graph)?$/.test(event.key)) return;
-      document.removeEventListener('keydown', once, true);
-      edit.disabled = false;
-      edit.textContent = message('changeShortcut');
-      if (event.key === 'Escape') return;
-      // event.code stays stable under modifier keys, unlike event.key.
-      const code = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(event.code);
-      if (!code || (!event.ctrlKey && !event.altKey)) return showError(message('invalidShortcut'));
-      applyShortcut([
-        ...(event.ctrlKey ? ['Ctrl'] : []),
-        ...(event.altKey ? ['Alt'] : []),
-        ...(event.shiftKey ? ['Shift'] : []),
-        code[1] ?? code[2],
-      ].join('+'));
-    };
-    document.addEventListener('keydown', once, true);
-  };
+  if (!hasCommands) {
+    byId('shortcut-settings').hidden = true;
+  } else {
+    api.commands.getAll().then(showShortcut);
+    // Chrome has no commands.update. Keep the key visible but read-only there.
+    if (update) {
+      edit.hidden = false;
+      byId('shortcut-reset').hidden = false;
+      entry.onchange = () => applyShortcut(parseCombo(entry.value));
+      byId('shortcut-reset').onclick = () => applyShortcut(defaultShortcut());
+      edit.onclick = () => {
+        byId('shortcut-notice').textContent = '';
+        edit.disabled = true;
+        edit.textContent = message('shortcutListening');
+        const once = event => {
+          event.preventDefault();
+          // Holding a modifier alone must not end the capture.
+          if (/^(?:Control|Shift|Alt|AltGraph|Meta|OS)(?:Left|Right|Graph)?$/.test(event.key)) return;
+          document.removeEventListener('keydown', once, true);
+          edit.disabled = false;
+          edit.textContent = message('changeShortcut');
+          if (event.key === 'Escape') return;
+          // event.code stays stable under modifier keys, unlike event.key.
+          const code = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(event.code);
+          if (!code || (!event.ctrlKey && !event.altKey)) return showError(message('invalidShortcut'));
+          applyShortcut([
+            ...(event.ctrlKey ? ['Ctrl'] : []),
+            ...(event.altKey ? ['Alt'] : []),
+            ...(event.shiftKey ? ['Shift'] : []),
+            code[1] ?? code[2],
+          ].join('+'));
+        };
+        document.addEventListener('keydown', once, true);
+      };
+    } else {
+      entry.readOnly = true;
+      byId('shortcut-hint').hidden = false;
+    }
+  }
   byId('reset').onclick = async () => {
     const synced = storageArea === 'sync';
     if (!confirm(synced ? message('resetSyncConfirm') : message('resetConfirm'))) return;
@@ -316,8 +322,13 @@ async function init() {
   });
   await refresh();
   if (optionsPage) manageSettings();
-  byId('options').onclick = () => api.runtime.openOptionsPage();
-  byId('help').onclick = () => api.tabs.create({ url: api.runtime.getURL('ui/help.html') });
+  // Android opens created tabs in the background; ask for the foreground again.
+  const openInForeground = async path => {
+    const page = await api.tabs.create({ url: api.runtime.getURL(path), active: true });
+    if (page && !page.active) await api.tabs.update(page.id, { active: true }).catch(() => {});
+  };
+  byId('options').onclick = () => openInForeground('ui/index.html');
+  byId('help').onclick = () => openInForeground('ui/help.html');
   activation.onchange = () => save({ activation: activation.value });
   language.onchange = () => save({ language: language.value });
   for (const key of ['start', 'end']) {

@@ -180,6 +180,25 @@ async function check(engine) {
       assert.equal(await help.locator('html').getAttribute('lang'), language);
       assert.equal(await help.locator('h1').innerText(), messages.helpTitle.message);
       await help.close();
+      // Firefox for Android has no commands API. The settings page must still load.
+      const mobile = await context.newPage();
+      await mobile.goto('about:blank');
+      await mobile.setContent(readFileSync('dist/firefox/ui/index.html', 'utf8'));
+      await mobile.addStyleTag({ path: 'dist/firefox/ui/styles.css' });
+      await mobile.evaluate(words => {
+        globalThis.browser = {
+          i18n: { getMessage: (key, value) => words[key].message.replace('$count$', value) },
+          runtime: { getManifest: () => ({ version: '0' }) },
+          storage: { local: { get: async () => ({}) }, onChanged: { addListener() {} } },
+          tabs: { query: async () => [], sendMessage: async () => null },
+        };
+      }, messages);
+      await mobile.addScriptTag({ path: 'dist/firefox/shared/settings.js' });
+      await mobile.addScriptTag({ path: 'dist/firefox/ui/i18n.js' });
+      await mobile.addScriptTag({ path: 'dist/firefox/ui/index.js' });
+      await mobile.waitForFunction(() => document.querySelector('#shortcut-settings').hidden === true);
+      assert.equal(await mobile.locator('#error').isVisible(), false);
+      await mobile.close();
       console.log('firefox UI colors OK');
       return;
     }
