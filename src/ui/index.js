@@ -196,19 +196,22 @@ function manageSettings() {
   else byId('shortcut-hint').hidden = false;
   edit.onclick = () => {
     edit.disabled = true;
+    edit.textContent = message('shortcutListening');
     const once = event => {
       event.preventDefault();
       document.removeEventListener('keydown', once, true);
       edit.disabled = false;
+      edit.textContent = message('changeShortcut');
       if (event.key === 'Escape') return;
-      const key = /^[a-z0-9]$/i.test(event.key) ? event.key.toUpperCase() : '';
+      // event.code stays stable under modifier keys, unlike event.key.
+      const code = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(event.code);
       const combo = [
         ...(event.ctrlKey ? ['Ctrl'] : []),
         ...(event.altKey ? ['Alt'] : []),
         ...(event.shiftKey ? ['Shift'] : []),
-        ...(key ? [key] : []),
+        ...(code ? [code[1] ?? code[2]] : []),
       ].join('+');
-      if (!key || (!event.ctrlKey && !event.altKey)) {
+      if (!code || (!event.ctrlKey && !event.altKey)) {
         showError(message('invalidShortcut'));
         return;
       }
@@ -233,6 +236,14 @@ function manageSettings() {
       }
     }
     byId('notice').textContent = message('resetSuccess');
+    if (update) {
+      // The command belongs to the browser, not to the stored settings.
+      const suggested = /** @type {{ default?: string }} */ (
+        api.runtime.getManifest().commands.settings.suggested_key).default;
+      update({ name: 'settings', shortcut: suggested }).then(
+        () => api.commands.getAll().then(showShortcut),
+        () => showError(message('invalidShortcut')));
+    }
   };
   byId('export').onclick = () => {
     const json = JSON.stringify({ format: 'dark-site-force/1', settings: config }, null, 2);

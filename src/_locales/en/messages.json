@@ -192,6 +192,9 @@
   "invalidShortcut": {
     "message": "Combine Ctrl or Alt with a letter or a number."
   },
+  "shortcutListening": {
+    "message": "Press keys (Esc to cancel)"
+  },
   "shortcutHint": {
     "message": "On Chrome, change it at chrome://extensions/shortcuts."
   },

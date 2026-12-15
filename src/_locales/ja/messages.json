@@ -192,6 +192,9 @@
   "invalidShortcut": {
     "message": "Ctrl または Alt と、文字か数字を組み合わせたショートカットを指定してください。"
   },
+  "shortcutListening": {
+    "message": "キーを押してください（Esc で中止）"
+  },
   "shortcutHint": {
     "message": "Chrome では chrome://extensions/shortcuts で変更します。"
   },
