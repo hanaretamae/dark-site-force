@@ -21,7 +21,7 @@ node --test tests/*.test.mjs
 npm install --no-save --package-lock=false playwright@1.66.0 web-ext@10.10.0 @types/chrome@0.3.10 typescript@7.0.2 eslint@10.17.0 @eslint/js@9.39.4
 npx playwright install chromium firefox
 npx web-ext lint --warnings-as-errors -s dist/firefox
-npx eslint src tests build.mjs eslint.config.mjs
+npx eslint src tests build.mjs release.mjs eslint.config.mjs
 npx tsc --ignoreConfig --noEmit --checkJs --allowJs --target es2022 --types chrome --skipLibCheck --strict false src/*/*.js
 node tests/browser.mjs chrome
 node tests/browser.mjs firefox
@@ -31,3 +31,13 @@ node tests/browser.mjs firefox
 - [ブラウザテスト](../tests/browser.mjs) は R1・R2 の適用、テーマ切り替え、画像のピクセル保持を両ブラウザで検証する。画面のライト・ダークへの追従、配色見本とページの色の一致、時刻欄の配置も確認する。Firefox の画面は配布用 HTML、CSS、JavaScript を独立したページに読み込み、拡張 API の代わりにテスト用の設定を渡して検証する。Chrome で R3〜R6 のポップアップ、設定画面、保存先の切り替え、設定が競合した場合の選択、復元、初期化も検証する。Firefox は web-ext 10.10.0 の内部テスト用接続を使い、ローカルで一時インストールする。Firefox の専用バイナリは FIREFOX_BIN で指定可能。検証実績は Chrome for Testing 160 と Playwright 1.66.0、Firefox 157 と Playwright 1.64.1 の組み合わせ。
 - R7 は [content.js](../src/content/content.js) と [dark.css](../src/content/dark.css) の処理範囲を確認する。実ページでの CPU・メモリ比較は別途行う。
 - R8 と実アカウントを使う同期・ショートカットの確認項目は[公開手順](../store/RELEASE.md)に記載。
+
+## リリース
+
+`release.mjs` は上記のビルドと検証を一括で実行し、`WEB_EXT_API_KEY` と `WEB_EXT_API_SECRET` が環境変数にある場合は `dist/firefox` を [addons.mozilla.org](https://addons.mozilla.org/developers/) へ提出する。鍵は Developer Hub の自分の名前 →「API 認証情報を管理」で一度だけ生成し、秘密管理に保存する。リポジトリやコマンド引数には書かない。web-ext が環境変数から直接読む。
+
+```sh
+WEB_EXT_API_KEY=... WEB_EXT_API_SECRET=... node release.mjs listed
+```
+
+`listed` はAMO掲載として審査へ提出する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。

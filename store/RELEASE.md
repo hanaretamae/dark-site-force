@@ -46,7 +46,7 @@ On complex pages, some original colors may remain. You can exclude just the curr
 
 ## 公開前チェック
 
-1. [開発ガイド](../docs/DEVELOPMENT.md)に従ってビルド、単体テスト、静的検査とブラウザテストを実施する。
+1. [開発ガイド](../docs/DEVELOPMENT.md)に従ってビルド、単体テスト、静的検査とブラウザテストを実施する。一括実行は `node release.mjs listed`。
 2. 実際の Firefox と Chrome で一般の HTTP(S) ページを開き、ツールバー、Alt + Shift + K、両リスト、OLED、システム連動、日をまたぐスケジュール、確認のキャンセルと復元を確認する。競合時はショートカットを再登録する。
 3. 同種ブラウザの別端末で同じ配布 ID の拡張を使い、両端末で同期をオンにして変更と削除を確認する。片方をオフにした後は設定が連動しないことを確認する。異なるブラウザ間は JSON で確認する。Firefox for Android ではポップアップの幅、設定の保存、配色適用、タブの切り替えを確認する。
 4. 公開者の連絡先と公開範囲を確定する。配布ライセンスは [GPL-3.0](../LICENSE)。プライバシーポリシーを公開し、審査用に上記の手順と制約を添える。
