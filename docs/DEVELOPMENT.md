@@ -34,17 +34,37 @@ node tests/browser.mjs firefox
 
 ## リリース
 
-`release.mjs` は上記のビルドと検証を一括で実行し、鍵があれば `dist/firefox` を [addons.mozilla.org](https://addons.mozilla.org/developers/) へ提出する。鍵は Developer Hub の自分の名前 →「API 認証情報を管理」で一度だけ生成し、秘密管理に保存する。リポジトリやコマンド引数には書かない。
+`release.mjs` は上記のビルドと検証を一括で実行し、鍵があればパッケージを両ストアへ提出する。鍵は環境変数、または KeePassXC のエントリから読む。データベースのパスワードは対話入力で、リポジトリやコマンド引数には書かない。
 
-鍵の渡し方は2つある。
+### Firefox（addons.mozilla.org）
+
+Developer Hub の自分の名前 →「API 認証情報を管理」で一度だけ生成する。KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` で変更できる）。
 
 ```sh
 # 環境変数で直接渡す
 WEB_EXT_API_KEY=... WEB_EXT_API_SECRET=... node release.mjs listed
 
-# KeePassXC のエントリから読む（データベースのパスワードは対話入力）
+# KeePassXC のエントリから読む
 export KEEPASSXC_DATABASE=/path/to/password.kdbx
 node release.mjs listed
 ```
 
-KeePassXC のエントリは既定で名前「AMO API」、ユーザー名欄がキー、パスワード欄がシークレット（`AMO_ENTRY` でエントリ名を変更できる）。データベースが鍵ファイルを使う場合のみ `KEEPASSXC_KEY_FILE` も渡す。鍵ファイルは省略できる。`listed` はAMO掲載として審査へ提出する。この場合の承認は人が行うため数時間から数日かかり、スクリプトはアップロードの受付だけで終わる。結果は Developer Hub とメールで確認する。`unlisted` は自己配布用の署名のみ行う。鍵がなければ検証で終わる。
+`listed` はAMO掲載として審査へ提出する。承認は人が行うため数時間から数日かかり、スクリプトはアップロードの受付だけで終わる。結果は Developer Hub とメールで確認する。`unlisted` は自己配布用の署名のみ行う。
+
+### Chrome（Chrome ウェブストア API v2）
+
+初回の手動提出と掲載情報の入力が済んでいる前提で、以後の版を自動化する。サービスアカウントを使う（OAuthの同意画面がテスト状態のままだと更新トークンが7日で失効するため）。
+
+1. [Google Cloud Console](https://console.cloud.google.com/) でプロジェクトを作り、「Chrome Web Store API」を有効化する。
+2. IAM と管理 → サービスアカウント → サービスアカウントを作成する（権限の付与は不要）。
+3. キー → 新しいキーを追加 → JSON をダウンロードする。
+4. [デベロッパーダッシュボード](https://chrome.google.com/webstore/devconsole)のアカウント設定で、サービスアカウントのメールアドレスを登録する。
+5. ダッシュボードから公開元 ID（UUID）とアイテム ID（32文字の拡張 ID）を控える。
+6. KeePassXC にエントリ「CWS API」を作る。ユーザー名欄=公開元 ID、パスワード欄=アイテム ID、添付ファイル=ダウンロードした JSON キー（添付名は既定で service-account.json、`CWS_ATTACHMENT` で変更できる）。
+
+```sh
+export KEEPASSXC_DATABASE=/path/to/password.kdbx
+node release.mjs listed
+```
+
+Chrome の提出は ZIP のアップロードと審査への提出までを行う。マニフェストのバージョンを上げていない場合はアップロードが失敗する。

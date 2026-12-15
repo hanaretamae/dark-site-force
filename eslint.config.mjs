@@ -28,6 +28,6 @@ export default [
   },
   {
     files: ['**/*.mjs'],
-    languageOptions: { globals: globals('console process Buffer Event URL document getComputedStyle') },
+    languageOptions: { globals: globals('console process Buffer Event URL document getComputedStyle fetch URLSearchParams setTimeout') },
   },
 ];

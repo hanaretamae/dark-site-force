@@ -1,15 +1,71 @@
-// Runs the standard checks from docs/DEVELOPMENT.md, then signs and submits
-// the Firefox package to addons.mozilla.org when API keys are present.
-// Keys are read from the environment by web-ext itself and never appear in
-// command arguments or in this repository.
+// Runs the standard checks from docs/DEVELOPMENT.md, then submits the packages
+// to addons.mozilla.org and the Chrome Web Store when credentials are present.
+// Credentials are read from the environment, or from KeePassXC entries whose
+// database password is typed interactively. They never appear in command
+// arguments or in this repository.
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { createSign } from 'node:crypto';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 
 const channel = process.argv[2] ?? 'listed';
 if (!['listed', 'unlisted'].includes(channel)) {
   console.error('Usage: node release.mjs [listed|unlisted]');
   process.exit(1);
 }
+
+const keepass = args => execFileSync('keepassxc-cli',
+  process.env.KEEPASSXC_KEY_FILE
+    ? ['-k', process.env.KEEPASSXC_KEY_FILE, ...args]
+    : args,
+  // The prompt needs the terminal on stdin; the secret stays on the pipe.
+  { encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] });
+
+const keepassEntry = entry => {
+  const db = process.env.KEEPASSXC_DATABASE;
+  if (!db) return null;
+  return {
+    db,
+    entry,
+    read: attribute => keepass(['show', '-a', attribute, db, entry]).trim(),
+  };
+};
+
+function readAmoSecrets() {
+  if (process.env.WEB_EXT_API_KEY && process.env.WEB_EXT_API_SECRET) {
+    return { key: process.env.WEB_EXT_API_KEY, secret: process.env.WEB_EXT_API_SECRET };
+  }
+  const entry = keepassEntry(process.env.AMO_ENTRY ?? 'AMO API');
+  if (!entry) return null;
+  try {
+    return { key: entry.read('Username'), secret: entry.read('Password') };
+  } catch {
+    console.error(`Reading the KeePassXC entry "${entry.entry}" failed. Check the entry name and fields.`);
+    process.exit(1);
+  }
+}
+
+// The Chrome Web Store needs the service account key as a file, so an
+// attachment is exported to a private directory for the duration of the run.
+function readChromeSecrets() {
+  if (process.env.CWS_PUBLISHER_ID && process.env.CWS_ITEM_ID && process.env.CWS_KEY_FILE) {
+    return { publisher: process.env.CWS_PUBLISHER_ID, item: process.env.CWS_ITEM_ID,
+      keyPath: process.env.CWS_KEY_FILE };
+  }
+  const entry = keepassEntry(process.env.CWS_ENTRY ?? 'CWS API');
+  if (!entry) return null;
+  try {
+    const keyPath = mkdtempSync((process.env.XDG_RUNTIME_DIR ?? tmpdir()) + '/dark-site-force-cws.')
+      + '/service-account.json';
+    keepass(['attachment-export', entry.db, entry.entry,
+      process.env.CWS_ATTACHMENT ?? 'service-account.json', keyPath]);
+    return { publisher: entry.read('Username'), item: entry.read('Password'), keyPath };
+  } catch {
+    console.error(`Reading the KeePassXC entry "${entry.entry}" failed. Check the entry name, fields, and attachment.`);
+    process.exit(1);
+  }
+}
+
 const tests = readdirSync('tests')
   .filter(name => name.endsWith('.test.mjs'))
   .map(name => 'tests/' + name);
@@ -30,44 +86,76 @@ for (const [command, args] of checks) {
   console.log('$', command, ...args);
   execFileSync(command, args, { stdio: 'inherit' });
 }
-// Reads the AMO credentials from the environment, or from a KeePassXC entry.
-// keepassxc-cli asks for the database password interactively, so the secrets
-// never appear in files, in arguments, or in this repository.
-function readSecrets() {
-  if (process.env.WEB_EXT_API_KEY && process.env.WEB_EXT_API_SECRET) {
-    return { key: process.env.WEB_EXT_API_KEY, secret: process.env.WEB_EXT_API_SECRET };
-  }
-  const db = process.env.KEEPASSXC_DATABASE;
-  const keyFile = process.env.KEEPASSXC_KEY_FILE;
-  const entry = process.env.AMO_ENTRY ?? 'AMO API';
-  if (!db) return null;
-  try {
-    // The key file is optional: only databases that actually use one need it,
-    // and a wrong key file fails even with the correct password.
-    // stdin stays on the terminal so the password prompt works; the secret
-    // itself is captured on the pipe and never printed.
-    const read = attribute => execFileSync('keepassxc-cli',
-      keyFile
-        ? ['show', '-k', keyFile, '-a', attribute, db, entry]
-        : ['show', '-a', attribute, db, entry],
-      { encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] }).trim();
-    return { key: read('Username'), secret: read('Password') };
-  } catch {
-    console.error(`Reading the KeePassXC entry "${entry}" failed. Check the entry name and fields.`);
-    process.exit(1);
-  }
-}
 
-const secrets = readSecrets();
-if (!secrets) {
+const amo = readAmoSecrets();
+if (!amo) {
   console.log('AMO submission skipped. Set WEB_EXT_API_KEY and WEB_EXT_API_SECRET,');
-  console.log('or KEEPASSXC_DATABASE (and KEEPASSXC_KEY_FILE if the database uses one).');
+  console.log('or KEEPASSXC_DATABASE to read them from a KeePassXC entry.');
 } else {
   console.log('$ npx web-ext sign --source-dir dist/firefox --channel', channel);
   // A listed submission waits for a human review that takes hours or days.
   // Approval timeout 0 returns as soon as AMO accepts the upload.
   execFileSync('npx',
     ['web-ext', 'sign', '--source-dir', 'dist/firefox', '--channel', channel, '--approval-timeout=0'],
-    { env: { ...process.env, WEB_EXT_API_KEY: secrets.key, WEB_EXT_API_SECRET: secrets.secret },
+    { env: { ...process.env, WEB_EXT_API_KEY: amo.key, WEB_EXT_API_SECRET: amo.secret },
       stdio: 'inherit' });
 }
+
+async function submitChrome() {
+  const secrets = readChromeSecrets();
+  if (!secrets) {
+    console.log('Chrome submission skipped. Set CWS_PUBLISHER_ID, CWS_ITEM_ID, and CWS_KEY_FILE,');
+    console.log('or a KeePassXC entry with the service account key as an attachment.');
+    return;
+  }
+  try {
+    const account = JSON.parse(readFileSync(secrets.keyPath, 'utf8'));
+    const now = Math.floor(Date.now() / 1000);
+    const part = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+    const header = part({ alg: 'RS256', typ: 'JWT' });
+    const claim = part({ iss: account.client_email, aud: account.token_uri,
+      scope: 'https://www.googleapis.com/auth/chromewebstore', iat: now, exp: now + 3600 });
+    const signature = createSign('RSA-SHA256')
+      .update(header + '.' + claim)
+      .sign(account.private_key).toString('base64url');
+    const token = await fetch(account.token_uri, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        assertion: [header, claim, signature].join('.'),
+      }),
+    }).then(response => response.json());
+    if (!token.access_token) throw new Error('the service account did not return an access token');
+    const authorize = { Authorization: 'Bearer ' + token.access_token };
+    const resource = `publishers/${secrets.publisher}/items/${secrets.item}`;
+    const upload = await fetch(
+      `https://chromewebstore.googleapis.com/upload/v2/${resource}:upload?uploadType=media`,
+      { method: 'POST', headers: { ...authorize, 'Content-Type': 'application/zip' },
+        body: readFileSync('dist/dark-site-force-chrome.zip') }).then(response => response.json());
+    console.log('chrome upload:', JSON.stringify(upload));
+    if (String(upload.uploadState).includes('FAILED')) throw new Error('the upload failed');
+    if (String(upload.uploadState).includes('IN_PROGRESS')) {
+      for (let attempt = 0; attempt < 24; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        const status = await fetch(`https://chromewebstore.googleapis.com/v2/${resource}:fetchStatus`,
+          { headers: authorize }).then(response => response.json());
+        const state = String(status.lastAsyncUploadState ?? '');
+        console.log('chrome upload state:', state);
+        if (state.includes('SUCCEEDED')) break;
+        if (state.includes('FAILED')) throw new Error('the upload failed');
+      }
+    }
+    const publish = await fetch(`https://chromewebstore.googleapis.com/v2/${resource}:publish`,
+      { method: 'POST', headers: { ...authorize, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ publishType: 'DEFAULT_PUBLISH' }) }).then(response => response.json());
+    console.log('chrome publish:', JSON.stringify(publish));
+  } finally {
+    if (secrets.keyPath?.startsWith((process.env.XDG_RUNTIME_DIR ?? tmpdir()))) {
+      rmSync(secrets.keyPath, { force: true });
+      rmSync(new URL('file://' + secrets.keyPath).pathname.split('/').slice(0, -1).join('/'), { force: true });
+    }
+  }
+}
+
+await submitChrome();
