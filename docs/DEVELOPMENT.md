@@ -49,7 +49,7 @@ export KEEPASSXC_DATABASE=/path/to/password.kdbx
 node release.mjs listed
 ```
 
-`listed` はAMO掲載として審査へ提出する。承認は人が行うため数時間から数日かかり、スクリプトはアップロードの受付だけで終わる。結果は Developer Hub とメールで確認する。`unlisted` は自己配布用の署名のみ行う。
+`listed` はAMO掲載として審査へ提出する。承認は人が行うため数時間から数日かかり、スクリプトはアップロードの受付だけで終わる。結果は Developer Hub とメールで確認する。同じ版がすでにAMOへ提出済みの場合は重複エラーを無視し、後続のChromeの提出へ進む。`unlisted` は自己配布用の署名のみ行う。
 
 ### Chrome（Chrome ウェブストア API v2）
 

@@ -3,7 +3,7 @@
 // Credentials are read from the environment, or from KeePassXC entries whose
 // database password is typed interactively. They never appear in command
 // arguments or in this repository.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createSign } from 'node:crypto';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -164,10 +164,21 @@ async function submitAmo(channel) {
   console.log('$ npx web-ext sign --source-dir dist/firefox --channel', channel);
   // A listed submission waits for a human review that takes hours or days.
   // Approval timeout 0 returns as soon as AMO accepts the upload.
-  execFileSync('npx',
+  const result = spawnSync('npx',
     ['web-ext', 'sign', '--source-dir', 'dist/firefox', '--channel', channel, '--approval-timeout=0'],
     { env: { ...process.env, WEB_EXT_API_KEY: amo.key, WEB_EXT_API_SECRET: amo.secret },
-      stdio: 'inherit' });
+      encoding: 'utf8', stdio: ['inherit', 'pipe', 'pipe'] });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    const output = `${result.stdout ?? ''}\n${result.stderr ?? ''}`;
+    if (output.includes('This upload has already been submitted.')) {
+      console.log('AMO already has this version submitted; continuing with Chrome.');
+      return;
+    }
+    throw new Error(`AMO submission failed with exit code ${result.status}`);
+  }
 }
 
 if (mode === 'status') {
