@@ -8,10 +8,14 @@
   <a href="README.md">English</a> | 日本語
 </p>
 
-<!-- ストア掲載後にコメントを外し、URL を確定する
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white"></a>
+  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/hanaretamae/dark-site-force?label=GitHub%20Releases&logo=github"></a>
+</p>
+
+<!-- Firefox Add-ons の掲載後にコメントを外す
 <p align="center">
   <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox Add-ons" src="https://img.shields.io/badge/Firefox%20Add--ons-Get%20the%20add--on-FF7139?logo=firefoxbrowser&logoColor=white"></a>
-  <a href="https://chromewebstore.google.com/detail/EXTENSION_ID"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white"></a>
 </p>
 -->
 
