@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-000000?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
-  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/hanaretamae/dark-site-force?style=for-the-badge&label=GitHub%20Releases&labelColor=000000&color=1f1f1f&logo=github&logoColor=white" height="40"></a>
+  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-333333?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub" src="https://img.shields.io/github/v/release/hanaretamae/dark-site-force?style=for-the-badge&label=GitHub&labelColor=333333&color=444444&logo=github&logoColor=white" height="40"></a>
 </p>
 
 <!-- Firefox Add-ons の掲載後にコメントを外す
 <p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox Add-ons" src="https://img.shields.io/badge/Firefox%20Add--ons-000000?style=for-the-badge&logo=firefoxbrowser&logoColor=white" height="40"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox" src="https://img.shields.io/badge/Firefox-333333?style=for-the-badge&logo=firefoxbrowser&logoColor=white" height="40"></a>
 </p>
 -->
 
