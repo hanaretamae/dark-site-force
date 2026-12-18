@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-333333?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
-  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub" src="https://img.shields.io/github/v/release/hanaretamae/dark-site-force?style=for-the-badge&label=GitHub&labelColor=333333&color=444444&logo=github&logoColor=white" height="40"></a>
+  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Available in the Chrome Web Store" src="https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png" height="40"></a>
+  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="Get it on GitHub" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="60"></a>
 </p>
 
 <!-- Uncomment after the Firefox Add-ons listing is published.
 <p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox" src="https://img.shields.io/badge/Firefox-333333?style=for-the-badge&logo=firefoxbrowser&logoColor=white" height="40"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Get the add-on for Firefox" src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="40"></a>
 </p>
 -->
 
@@ -41,3 +41,5 @@ The interface follows the browser language and supports Japanese and English. Th
 ## License
 
 This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+
+The "Get it on GitHub" badge is adapted from F-Droid badge artwork by @flocke ([Kunzisoft/Github-badge](https://github.com/Kunzisoft/Github-badge)) and licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-333333?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
-  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub" src="https://img.shields.io/github/v/release/hanaretamae/dark-site-force?style=for-the-badge&label=GitHub&labelColor=333333&color=444444&logo=github&logoColor=white" height="40"></a>
+  <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome ウェブストアで入手" src="https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png" height="40"></a>
+  <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub で入手" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="60"></a>
 </p>
 
 <!-- Firefox Add-ons の掲載後にコメントを外す
 <p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox" src="https://img.shields.io/badge/Firefox-333333?style=for-the-badge&logo=firefoxbrowser&logoColor=white" height="40"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox アドオンを入手" src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="40"></a>
 </p>
 -->
 
@@ -39,3 +39,5 @@ Firefox と Chrome 向けの軽量なダークモード拡張です。既存の�
 ## ライセンス
 
 このプロジェクトは GNU General Public License v3.0 のもとで公開します。[LICENSE](LICENSE) を参照してください。
+
+「Get it on GitHub」バッジは @flocke による F-Droid バッジの artwork をもとにした [Kunzisoft/Github-badge](https://github.com/Kunzisoft/Github-badge) で、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) のもとで提供されています。
