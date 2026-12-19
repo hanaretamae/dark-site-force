@@ -10,14 +10,9 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Chrome ウェブストアで入手" src="https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png" height="40"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox アドオンを入手" src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="40"></a>
   <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="GitHub で入手" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="60"></a>
 </p>
-
-<!-- Firefox Add-ons の掲載後にコメントを外す
-<p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Firefox アドオンを入手" src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="40"></a>
-</p>
--->
 
 Firefox と Chrome 向けの軽量なダークモード拡張です。既存のダークサイトを自動判定し、明るいページに CSS で配色を適用します。ブラウザの表示言語に合わせて日本語と英語に対応します。
 

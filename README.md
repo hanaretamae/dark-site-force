@@ -10,14 +10,9 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/dark-site-force/gkoadbifcbdlhhhmigeffbiakknmjjjo"><img alt="Available in the Chrome Web Store" src="https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png" height="40"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Get the add-on for Firefox" src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="40"></a>
   <a href="https://github.com/hanaretamae/dark-site-force/releases/latest"><img alt="Get it on GitHub" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="60"></a>
 </p>
-
-<!-- Uncomment after the Firefox Add-ons listing is published.
-<p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/dark-site-force/"><img alt="Get the add-on for Firefox" src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="40"></a>
-</p>
--->
 
 A lightweight dark-mode extension for Firefox and Chrome. It detects pages that are already dark and applies a CSS palette to bright ones, so images and video keep their colors.
 

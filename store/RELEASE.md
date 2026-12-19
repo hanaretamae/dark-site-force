@@ -43,7 +43,7 @@ On complex pages, some original colors may remain. You can exclude just the curr
 - [Chrome 用 ZIP](../dist/dark-site-force-chrome.zip) と [Firefox 用 ZIP](../dist/dark-site-force-firefox.zip) をそれぞれのストアに使用する。どちらも未署名。検証用の展開フォルダを再圧縮しない。
 - [アイコン](../src/icons/128.png) と [設定画面のスクリーンショット](settings.png) を利用する。[ポップアップ画像](popup.png) は撮影後、ソフトな影とともに 1280x800 の台紙へ合成する（Chrome ウェブストアの寸法規定のため）。実際のページの適用例は [page-dark.png](page-dark.png)、適用前との比較は [page-comparison.png](page-comparison.png)（[適用前のみ](page-light.png)）。ストア提出用の PNG はアルファなしの 24 ビットに保つ。スクリーンショットは英語ロケールで作成する。
 - 英語版の[プライバシーポリシー](PRIVACY.md)（日本語版は[PRIVACY.ja.md](PRIVACY.ja.md)）を公開して恒久 URL として登録する。両ストアでデータ取扱いの申告を再確認する。ブラウザ管理の同期と利用者が登録したホスト名について明記する。
-- Chrome ウェブストアの掲載を [README.md](../README.md) と [README.ja.md](../README.ja.md) の Chrome ボタンに反映済み。Firefox Add-ons で掲載されたら、両 README のコメントアウトした Firefox ボタンを表示する。
+- Chrome ウェブストアと Firefox Add-ons の掲載を [README.md](../README.md) と [README.ja.md](../README.ja.md) のストアボタンに反映済み。
 
 ## 公開前チェック
 
