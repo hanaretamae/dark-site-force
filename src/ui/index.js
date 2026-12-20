@@ -1,6 +1,8 @@
 const byId = id => document.getElementById(id);
 const optionsPage = location.search !== '?popup';
 document.documentElement.classList.toggle('options', optionsPage);
+// Firefox for Android opens the popup as a whole page, not a panel sized to its content.
+document.documentElement.classList.toggle('fullpage', !optionsPage && navigator.userAgent.includes('Android'));
 const activation = /** @type {HTMLSelectElement} */ (byId('activation'));
 const input = id => /** @type {HTMLInputElement} */ (byId(id));
 const choices = /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('input[type=radio]'));

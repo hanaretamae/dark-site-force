@@ -201,6 +201,8 @@ async function check(engine) {
       assert.equal(await preview.locator('html').getAttribute('lang'), language);
       assert.equal(await preview.locator('#options').innerText(), messages.settingsButton.message);
       assert.equal(await preview.locator('#help').innerText(), messages.helpLink.message);
+      // A desktop toolbar popup keeps its fixed width (336px plus padding).
+      assert.equal(await preview.locator('body').evaluate(body => body.getBoundingClientRect().width), 364);
       await checkSchedule(preview);
       await checkPreview(preview, 'browser');
       assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dsf-visited')), 'VisitedText');
@@ -251,6 +253,35 @@ async function check(engine) {
       await mobile.waitForFunction(() => document.querySelector('#shortcut-settings').hidden === true);
       assert.equal(await mobile.locator('#error').isVisible(), false);
       await mobile.close();
+      // Firefox for Android shows the popup as a page: it follows the screen up to 38rem.
+      const phone = await context.newPage();
+      await phone.goto('about:blank?popup');
+      await phone.setContent(readFileSync('dist/firefox/ui/index.html', 'utf8'));
+      await phone.addStyleTag({ path: 'dist/firefox/ui/styles.css' });
+      await phone.evaluate(words => {
+        Object.defineProperty(globalThis.navigator, 'userAgent', { value: 'Mozilla/5.0 (Android 15; Mobile; rv:142.0) Gecko/142.0 Firefox/142.0' });
+        globalThis.browser = {
+          i18n: { getMessage: (key, value) => words[key].message.replace('$count$', value) },
+          runtime: { getManifest: () => ({ version: '0' }) },
+          storage: { local: { get: async () => ({}) }, onChanged: { addListener() {} } },
+          tabs: { query: async () => [], sendMessage: async () => null },
+        };
+      }, messages);
+      await phone.addScriptTag({ path: 'dist/firefox/shared/settings.js' });
+      await phone.addScriptTag({ path: 'dist/firefox/ui/i18n.js' });
+      await phone.addScriptTag({ path: 'dist/firefox/ui/index.js' });
+      const bodyBox = () => phone.locator('body').evaluate(body => body.getBoundingClientRect().toJSON());
+      const rem = await phone.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+      await phone.setViewportSize({ width: 360, height: 800 });
+      let box = await bodyBox();
+      assert.equal(box.left, 0);
+      assert.equal(box.width, 360);
+      assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth));
+      await phone.setViewportSize({ width: 950, height: 800 });
+      box = await bodyBox();
+      assert.equal(box.width, 38 * rem + 28);
+      assert.equal(box.left, (950 - box.width) / 2);
+      await phone.close();
       console.log('firefox UI colors OK');
       return;
     }
