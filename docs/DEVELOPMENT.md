@@ -2,7 +2,7 @@
 
 ## ビルド
 
-プロジェクト直下で Node.js 24 と Info-ZIP 3.0 の `zip` を使う。実行時の外部依存、バンドルや圧縮のための npm パッケージは不要。NixOS では `nix-shell` で両方が揃う（[shell.nix](../shell.nix)）。
+プロジェクト直下で Node.js 24 と Info-ZIP 3.0 の `zip` を使う。実行時の外部依存、バンドルや圧縮のための npm パッケージは不要。Nix では `nix develop` で両方が揃う（[flake.nix](../flake.nix)）。
 
 ```sh
 node build.mjs
@@ -15,11 +15,10 @@ node --test tests/*.test.mjs
 
 ## 検証
 
-次の追加ツールは開発時のみ使う。テスト用の新規プロファイルと合成ページを利用する。ブラウザバイナリは使用環境に合うものを選ぶ。Firefox は Playwright と互換性のある Juggler 対応版を使う。
+次の追加ツールは開発時のみ使う。テスト用の新規プロファイルと合成ページを利用する。`nix develop` は nixpkgs の playwright-driver が用意するブラウザを `PLAYWRIGHT_BROWSERS_PATH` に設定し、その版を `PLAYWRIGHT_VERSION` に入れる（`npx playwright install` が取得するブラウザは NixOS で動かないため）。npm の playwright はこの版に合わせる。版が異なる場合はシェルの起動時に警告する。Nix を使わない環境では同じ版の playwright を入れ、`npx playwright install chromium firefox` でブラウザを取得する。Firefox は Playwright と互換性のある Juggler 対応版を使う。
 
 ```sh
-npm install --no-save --package-lock=false playwright@1.66.0 web-ext@10.10.0 @types/chrome@0.3.10 typescript@7.0.2 eslint@10.17.0 @eslint/js@9.39.4
-npx playwright install chromium firefox
+npm install --no-save --package-lock=false playwright@$PLAYWRIGHT_VERSION web-ext@10.10.0 @types/chrome@0.3.10 typescript@7.0.2 eslint@10.17.0 @eslint/js@9.39.4
 npx web-ext lint --warnings-as-errors -s dist/firefox
 npx eslint src tests build.mjs release.mjs eslint.config.mjs
 npx tsc --ignoreConfig --noEmit --checkJs --allowJs --target es2022 --types chrome --skipLibCheck --strict false src/*/*.js
@@ -28,7 +27,7 @@ node tests/browser.mjs firefox
 ```
 
 - [単体テスト](../tests/settings.test.mjs) は R3〜R6 のホスト正規化、対象判定、既定配色、同期の初期状態、旧版からの移行、不正な同期値、時刻境界を検証する。
-- [ブラウザテスト](../tests/browser.mjs) は R1・R2 の適用、テーマ切り替え、画像のピクセル保持を両ブラウザで検証する。画面のライト・ダークへの追従、配色見本とページの色の一致、時刻欄の配置も確認する。Firefox の画面は配布用 HTML、CSS、JavaScript を独立したページに読み込み、拡張 API の代わりにテスト用の設定を渡して検証する。Chrome で R3〜R6 のポップアップ、設定画面、保存先の切り替え、設定が競合した場合の選択、復元、初期化も検証する。Firefox は web-ext 10.10.0 の内部テスト用接続を使い、ローカルで一時インストールする。Firefox の専用バイナリは FIREFOX_BIN で指定可能。検証実績は Chrome for Testing 160 と Playwright 1.66.0、Firefox 157 と Playwright 1.64.1 の組み合わせ。
+- [ブラウザテスト](../tests/browser.mjs) は R1・R2 の適用、テーマ切り替え、画像のピクセル保持を両ブラウザで検証する。画面のライト・ダークへの追従、配色見本とページの色の一致、時刻欄の配置も確認する。Firefox の画面は配布用 HTML、CSS、JavaScript を独立したページに読み込み、拡張 API の代わりにテスト用の設定を渡して検証する。ポップアップの幅は、ツールバーのパネルで固定幅、Android でページとして開く場合に画面幅への追従と上限を確認する。Chrome で R3〜R6 のポップアップ、設定画面、保存先の切り替え、設定が競合した場合の選択、復元、初期化も検証する。Firefox は web-ext 10.10.0 の内部テスト用接続を使い、ローカルで一時インストールする。Firefox の専用バイナリは FIREFOX_BIN で指定可能。検証実績は nixpkgs の playwright-driver 1.65.2 が用意する Chrome for Testing 159 と Firefox 159 の組み合わせ。
 - R7 は [content.js](../src/content/content.js) と [dark.css](../src/content/dark.css) の処理範囲を確認する。実ページでの CPU・メモリ比較は別途行う。
 - R8 と実アカウントを使う同期・ショートカットの確認項目は[公開手順](../store/RELEASE.md)に記載。
 

@@ -30,7 +30,7 @@ for (const browser of ['chrome', 'firefox']) {
     execFileSync('zip', ['-q', '-X', '-FS', archive, 'manifest.json', ...files], { cwd });
   } catch (error) {
     if (error.code === 'ENOENT') {
-      console.error('Info-ZIP zip was not found. Run inside nix-shell or install zip.');
+      console.error('Info-ZIP zip was not found. Run inside nix develop or install zip.');
       process.exit(1);
     }
     throw error;
